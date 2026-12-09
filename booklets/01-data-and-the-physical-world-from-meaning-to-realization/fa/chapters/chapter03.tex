@@ -228,36 +228,8 @@ H(X)={}&-\left(\frac12\log_2\frac12+\frac14\log_2\frac14\right.\\
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[x=1.12cm,y=1cm]
-  % Axes and reference ticks: x = p, y = H_2(p) in bits.
-  \draw[->,thick] (0,0) -- (5.45,0) node[below right,font=\small] {\(p\)};
-  \draw[->,thick] (0,0) -- (0,3.35);
-  \foreach \y/\lab in {0/۰,1.35/۰٫۵,2.70/۱} {
-    \draw[gray!45] (0,\y) -- (5.05,\y);
-    \node[anchor=east,font=\scriptsize] at (-0.12,\y) {\lab};
-  }
-  \foreach \x/\lab in {0/۰,0.5/۰٫۱,2.5/۰٫۵,4.5/۰٫۹,5/۱} {
-    \draw[gray!70] (\x,0) -- (\x,-0.06);
-    \node[below,font=\scriptsize] at (\x,-0.08) {\lab};
-  }
-  \node[rotate=90,font=\small] at (-0.72,1.55) {\(H_2(p)\) (بیت)};
-  \draw[genixblue,very thick,smooth] plot coordinates {
-    (0,0) (0.25,0.78) (0.50,1.27) (0.75,1.65) (1.00,1.95)
-    (1.25,2.19) (1.50,2.38) (1.75,2.50) (2.00,2.62)
-    (2.25,2.68) (2.50,2.70) (2.75,2.68) (3.00,2.62)
-    (3.25,2.50) (3.50,2.38) (3.75,2.19) (4.00,1.95)
-    (4.25,1.65) (4.50,1.27) (4.75,0.78) (5.00,0)
-  };
-  \draw[dashed,warncolor] (2.5,0) -- (2.5,2.70);
-  \fill[warncolor] (2.5,2.70) circle (2pt);
-  \fill[dikwteal] (0.5,1.27) circle (2pt);
-  \fill[dikwteal] (4.5,1.27) circle (2pt);
-  \node[font=\scriptsize,anchor=south west,text=warncolor] at (2.58,2.55) {بیشینه: ۱ بیت};
-  \node[font=\scriptsize,text=dikwteal,align=center] at (2.50,1.15)
-    {\(H_2(0.1)=H_2(0.9)\approx0.469\) bit};
-  \node[font=\small] at (2.5,-0.62) {احتمال یک نتیجه در منبع دودویی};
-\end{tikzpicture}
-\caption{تابع آنتروپی دودویی \(H_2(p)=-p\log_2p-(1-p)\log_2(1-p)\). منحنی نسبت به \(p=0.5\) متقارن است و در احتمال برابر، بیشینه‌ی یک بیت را دارد؛ مقدارهای روی نمودار گرد شده‌اند.}
+\includegraphics[width=0.82\textwidth]{../../shared/images/shannon-entropy-curve.png}
+\caption{منحنی آنتروپی شانون برای یک منبع دودویی. با نزدیک‌شدن احتمال دو نتیجه به یکدیگر، عدم‌قطعیت افزایش می‌یابد و در \(p=0.5\) به بیشینه‌ی یک بیت می‌رسد. نمودار: Geek3، Wikimedia Commons، مجوز \href{https://creativecommons.org/licenses/by/3.0/}{\lr{CC BY 3.0}}.}
 \label{fig:binary-entropy-curve}
 \end{figure}
 
