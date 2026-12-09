@@ -52,6 +52,13 @@
 \label{fig:communication-model}
 \end{figure}
 
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.78\textwidth,height=5.0cm,keepaspectratio]{../../shared/images/communication-letter.jpg}
+\caption{یک پیام نوشتاری در قالبی فیزیکی: نوشته روی کاغذ می‌ماند و می‌تواند از فرستنده به گیرنده برسد.}
+\label{fig:communication-letter}
+\end{figure}
+
 شاید این مدل در نگاه اول بیش از حد بدیهی به نظر برسد. مگر نه اینکه هر ارتباطی همین‌طور پیش می‌رود؟ اما اهمیت آن دقیقاً در جداکردن چیزهایی است که در گفت‌وگوی روزمره معمولاً آن‌ها را یکی می‌گیریم. وقتی می‌گوییم «پیام را فرستادم»، ممکن است هم‌زمان منظورمان این باشد که چیزی را در ذهن داشتم، آن را به جمله تبدیل کردم، جمله را از طریق تلفن فرستادم و شخص دیگری آن را فهمید. درحالی‌که هرکدام از این مراحل مسئله‌ی جداگانه‌ای دارند.
 
 \subsection{منبع، پیام و مقصد}
@@ -89,6 +96,13 @@
 \label{sec:uncertainty-and-information}
 
 یک سکه را در نظر بگیرید. آن را بالا می‌اندازید و منتظر می‌مانید تا روی زمین بیفتد. اگر سکه معمولی و منصفانه باشد، دو نتیجه‌ی ممکن داریم: شیر و خط. پیش از پرتاب نمی‌دانیم کدام نتیجه رخ می‌دهد و هر دو را به یک اندازه محتمل در نظر می‌گیریم. حالا سکه‌ای را تصور کنید که به‌شدت نامتوازن است و در نه مورد از هر ده پرتاب، شیر می‌آورد. باز هم دو نتیجه ممکن است، اما این بار احتمال شیر بسیار بیشتر از خط است.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.76\textwidth,height=5.2cm,keepaspectratio]{../../shared/images/coin-toss.jpg}
+\caption{پرتاب سکه نمونه‌ای ساده برای دیدن تفاوت میان نتیجه‌ی ممکن و احتمال رخ‌دادن آن است.}
+\label{fig:coin-uncertainty}
+\end{figure}
 
 در هر دو وضعیت، تعداد نتیجه‌های ممکن دو تاست. پس اگر فقط تعداد حالت‌ها را بشماریم، نمی‌توانیم تفاوت میان آن دو سکه را توضیح دهیم. بااین‌حال، تجربه‌ی ما می‌گوید که نتیجه‌ی سکه‌ی منصفانه از پیش کمتر قابل پیش‌بینی است؛ در سکه‌ی نامتوازن، انتظار داریم شیر بیاید و اگر خط بیاید، بیشتر غافلگیر می‌شویم. بنابراین برای اندازه‌گیری عدم‌قطعیت، تنها دانستن تعداد نتایج ممکن کافی نیست. باید بدانیم هر نتیجه با چه احتمالی رخ می‌دهد.
 
@@ -228,8 +242,28 @@ H(X)={}&-\left(\frac12\log_2\frac12+\frac14\log_2\frac14\right.\\
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.82\textwidth]{../../shared/images/shannon-entropy-curve.png}
-\caption{منحنی آنتروپی شانون برای یک منبع دودویی. با نزدیک‌شدن احتمال دو نتیجه به یکدیگر، عدم‌قطعیت افزایش می‌یابد و در \(p=0.5\) به بیشینه‌ی یک بیت می‌رسد. نمودار: Geek3، Wikimedia Commons، مجوز \href{https://creativecommons.org/licenses/by/3.0/}{\lr{CC BY 3.0}}.}
+\begin{tikzpicture}
+  \begin{axis}[
+    width=0.82\textwidth,height=5.2cm,
+    xmin=0,xmax=1,ymin=0,ymax=1.08,
+    xlabel={احتمال یکی از دو نتیجه، \(p\)},
+    ylabel={آنتروپی، \(H_2(p)\) (بیت)},
+    xtick={0,0.25,0.5,0.75,1},
+    ytick={0,0.25,0.5,0.75,1},
+    grid=major,
+    axis lines=left,
+    tick label style={font=\scriptsize},
+    label style={font=\small},
+    title={آنتروپی یک منبع دودویی}
+  ]
+    \addplot[very thick,genixblue,domain=0.001:0.999,samples=120]
+      {-x*ln(x)/ln(2)-(1-x)*ln(1-x)/ln(2)};
+    \addplot[only marks,mark=*,mark size=2.2pt,dikwteal]
+      coordinates {(0.5,1)};
+    \node[anchor=south west,font=\scriptsize] at (axis cs:0.52,0.96) {بیشینه: یک بیت};
+  \end{axis}
+\end{tikzpicture}
+\caption{منحنی آنتروپی شانون برای یک منبع دودویی؛ بیشترین عدم‌قطعیت زمانی رخ می‌دهد که دو نتیجه هم‌احتمال باشند.}
 \label{fig:binary-entropy-curve}
 \end{figure}
 
@@ -315,6 +349,27 @@ C=B\log_2\left(1+\frac{S}{N}\right),
 \[
 10110100101110001001011010010111.
 \]
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  panel/.style={draw=genixblue!55,rounded corners=2pt,inner sep=7pt},
+  heading/.style={font=\small\bfseries},
+  bits/.style={font=\ttfamily\small},
+  note/.style={font=\scriptsize,align=center,text width=5.3cm}
+]
+  \node[panel,minimum width=0.9\textwidth] (a) at (0,1.05) {};
+  \node[heading,anchor=north west] at (-6.0,1.72) {رشته‌ی تکراری};
+  \node[bits,anchor=north west] at (-6.0,1.25) {00000000000000000000000000000000};
+  \node[note,anchor=north west] at (-6.0,0.78) {توصیف کوتاه: «صفر را ۳۲ بار چاپ کن»};
+  \node[panel,minimum width=0.9\textwidth] (b) at (0,-1.05) {};
+  \node[heading,anchor=north west] at (-6.0,-0.38) {رشته‌ی بدون الگوی آشکار};
+  \node[bits,anchor=north west] at (-6.0,-0.85) {10110100101110001001011010010111};
+  \node[note,anchor=north west] at (-6.0,-1.32) {برای توصیف دقیق، ممکن است ناچار شویم بخش بزرگی از بیت‌ها را مشخص کنیم.};
+\end{tikzpicture}
+\caption{دو رشته با طول یکسان می‌توانند توصیف‌های بسیار متفاوتی داشته باشند؛ کوتاه‌بودن یک برنامه‌ی تولیدکننده، معیار اصلی در شهود پیچیدگی کولموگروف است.}
+\label{fig:kolmogorov-description}
+\end{figure}
 
 هر دو رشته در این مثال ۳۲ نماد دارند. اگر فقط طول آن‌ها را بشماریم، می‌گوییم هر دو ۳۲ بیت طول دارند. اما آیا برای توصیف این دو رشته به یک اندازه اطلاعات لازم است؟ احتمالاً نه. برای رشته‌ی اول کافی است بگوییم «عدد صفر را ۳۲ بار تکرار کن». اما برای رشته‌ی دوم شاید مجبور شویم تک‌تک بیت‌ها را مشخص کنیم، مگر آنکه الگویی کوتاه‌تر برای تولیدش پیدا کنیم\autocite{kolmogorov1965,livitanyi2008}.
 
