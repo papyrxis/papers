@@ -443,7 +443,11 @@ def _request_bytes(url: str, timeout: int = 60) -> bytes:
         headers={
             "User-Agent": "papyrxis-papers/1.0 (https://github.com/papyrxis/papers)",
             "Accept": "image/png,image/jpeg,image/webp,application/json,*/*",
-            "Referer": ("https://digital.sciencehistory.org/works/skau3rn"\n                        if "digital.sciencehistory.org" in url\n                        else "https://commons.wikimedia.org/"),
+            "Referer": (
+                "https://digital.sciencehistory.org/works/skau3rn"
+                if "digital.sciencehistory.org" in url
+                else "https://commons.wikimedia.org/",
+            ),
         },
     )
     with urllib.request.urlopen(request, timeout=timeout) as response:
