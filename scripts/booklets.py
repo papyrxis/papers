@@ -488,9 +488,12 @@ def _wellcome_photo51_png_url() -> str:
             info = _json_from_url(image_service + "/info.json")
             width = info.get("width", 0)
             height = info.get("height", 0)
-            if isinstance(width, int) and isinstance(height, int) and min(width, height) >= 1800:
-                return image_service + "/full/2400,/0/default.png"
-            if isinstance(width, int) and isinstance(height, int) and max(width, height) >= 2400:
+            if (
+                isinstance(width, int)
+                and isinstance(height, int)
+                and min(width, height) >= 1200
+                and max(width, height) >= 1800
+            ):
                 return image_service + "/full/2400,/0/default.png"
             raise RuntimeError(
                 f"Wellcome Photo 51 source is only {width}x{height}; "
@@ -623,7 +626,10 @@ def _ensure_visual_assets() -> bool:
         warn(f"Could not resolve the historical Photo 51 image: {exc}")
         return False
 
-    return _fetch_png_asset(image_dir, "photo-51.png", photo51_url, 1800, 1800)
+    # Photo 51 is a portrait archival plate, not a square image. Validate
+    # both axes against print-appropriate portrait dimensions instead of
+    # incorrectly requiring 1800 pixels on the shorter edge.
+    return _fetch_png_asset(image_dir, "photo-51.png", photo51_url, 1200, 1600)
 
 
 def _build_one_edition(slug: str, lang: str) -> bool:
