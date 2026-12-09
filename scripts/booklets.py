@@ -468,6 +468,111 @@ def _ensure_hippocampus_asset() -> bool:
         return False
 
 
+
+def _ensure_signal_and_entropy_assets() -> bool:
+    """Fetch openly licensed, real oscilloscope photographs and a published entropy plot."""
+    image_dir = SHARED_DIR / "images"
+    image_dir.mkdir(parents=True, exist_ok=True)
+
+    assets = [
+        {
+            "name": "analog-sine-oscilloscope.jpg",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Sine_wave_10_kHz_displayed_on_analog_oscilloscope.jpg",
+            "min_bytes": 250_000,
+            "max_bytes": 400_000,
+            "sha1": None,
+        },
+        {
+            "name": "digital-oscilloscope.jpg",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Digital_Oscilloscope.jpg",
+            "min_bytes": 450_000,
+            "max_bytes": 550_000,
+            "sha1": "a1e302b0eb859d28ed95e6f53afa4e1b10f91b10",
+        },
+    ]
+
+    for item in assets:
+        asset = image_dir / item["name"]
+        if asset.is_file():
+            data = asset.read_bytes()
+            valid = (
+                data.startswith(b"\\xff\\xd8\\xff")
+                and item["min_bytes"] <= len(data) <= item["max_bytes"]
+                and (item["sha1"] is None or hashlib.sha1(data).hexdigest() == item["sha1"])
+            )
+            if valid:
+                continue
+            asset.unlink(missing_ok=True)
+
+        temporary = asset.with_suffix(asset.suffix + ".tmp")
+        try:
+            request = urllib.request.Request(
+                item["url"],
+                headers={"User-Agent": "papyrxis-papers/1.0 (https://github.com/papyrxis/papers)"},
+            )
+            with urllib.request.urlopen(request, timeout=30) as response, temporary.open("wb") as output:
+                shutil.copyfileobj(response, output)
+            data = temporary.read_bytes()
+            digest = hashlib.sha1(data).hexdigest()
+            if (
+                not data.startswith(b"\\xff\\xd8\\xff")
+                or not item["min_bytes"] <= len(data) <= item["max_bytes"]
+                or (item["sha1"] is not None and digest != item["sha1"])
+            ):
+                temporary.unlink(missing_ok=True)
+                warn(f"Downloaded image failed validation: {item['name']} (SHA-1: {digest})")
+                return False
+            temporary.replace(asset)
+            log(f"Fetched and verified image asset: {item['name']}")
+        except Exception as exc:
+            temporary.unlink(missing_ok=True)
+            warn(f"Could not fetch image asset {item['name']}: {exc}")
+            return False
+
+    svg_asset = image_dir / "shannon-entropy-curve.svg"
+    png_asset = image_dir / "shannon-entropy-curve.png"
+    expected_svg_sha1 = "71f6ea0cda440365c203ecf300936be80c8860d0"
+    if not svg_asset.is_file() or hashlib.sha1(svg_asset.read_bytes()).hexdigest() != expected_svg_sha1:
+        temporary = svg_asset.with_suffix(".svg.tmp")
+        try:
+            request = urllib.request.Request(
+                "https://upload.wikimedia.org/wikipedia/commons/d/da/Mplwp_shannon_entropy.svg",
+                headers={"User-Agent": "papyrxis-papers/1.0 (https://github.com/papyrxis/papers)"},
+            )
+            with urllib.request.urlopen(request, timeout=30) as response, temporary.open("wb") as output:
+                shutil.copyfileobj(response, output)
+            digest = hashlib.sha1(temporary.read_bytes()).hexdigest()
+            if digest != expected_svg_sha1:
+                temporary.unlink(missing_ok=True)
+                warn(f"Shannon entropy plot checksum mismatch: {digest}")
+                return False
+            temporary.replace(svg_asset)
+        except Exception as exc:
+            temporary.unlink(missing_ok=True)
+            warn(f"Could not fetch the Shannon entropy plot: {exc}")
+            return False
+
+    if not png_asset.is_file() or png_asset.stat().st_mtime < svg_asset.stat().st_mtime:
+        try:
+            if _cairosvg is not None:
+                _cairosvg.svg2png(
+                    url=str(svg_asset), write_to=str(png_asset),
+                    output_width=1800, output_height=1200,
+                )
+            elif _RSVG:
+                subprocess.run(
+                    [_RSVG, "-w", "1800", "-h", "1200", "-o", str(png_asset), str(svg_asset)],
+                    check=True, capture_output=True, text=True,
+                )
+            else:
+                warn("Neither CairoSVG nor rsvg-convert is available for the entropy plot.")
+                return False
+        except Exception as exc:
+            warn(f"Could not rasterize the Shannon entropy plot: {exc}")
+            return False
+
+    return True
+
 def _build_one_edition(slug: str, lang: str) -> bool:
     conf_path = CONFIGS_BOOKLETS / f"{slug}-{lang}.conf"
     booklet_lang_dir = BOOKLETS_DIR / slug / lang
@@ -481,6 +586,8 @@ def _build_one_edition(slug: str, lang: str) -> bool:
 
     if slug == "01-data-and-the-physical-world-from-meaning-to-realization" and lang == "fa":
         if not _ensure_hippocampus_asset():
+            return False
+        if not _ensure_signal_and_entropy_assets():
             return False
 
     log(f"[{slug}:{lang}] generate main.tex + meta.tex")
