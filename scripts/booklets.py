@@ -491,6 +491,8 @@ def _ensure_educational_photo_assets() -> bool:
         ("peirce-icon-dog.jpg", "https://images.pexels.com/photos/322243/pexels-photo-322243.jpeg?auto=compress&cs=tinysrgb&w=1400", 100_000, 2_000_000),
         ("peirce-index-smoke.jpg", "https://images.pexels.com/photos/7506214/pexels-photo-7506214.jpeg?auto=compress&cs=tinysrgb&w=1400", 100_000, 2_000_000),
         ("peirce-symbol-stop-sign.jpg", "https://images.pexels.com/photos/5411576/pexels-photo-5411576.jpeg?auto=compress&cs=tinysrgb&w=1400", 100_000, 2_000_000),
+        ("analog-oscilloscope.jpg", "https://images.pexels.com/photos/7858294/pexels-photo-7858294.jpeg?auto=compress&cs=tinysrgb&w=1800", 120_000, 2_500_000),
+        ("digital-oscilloscope.jpg", "https://images.pexels.com/photos/18471567/pexels-photo-18471567.jpeg?auto=compress&cs=tinysrgb&w=1800", 120_000, 2_500_000),
     ]
 
     for name, url, min_bytes, max_bytes in assets:
