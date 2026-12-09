@@ -19,17 +19,17 @@
 \textcolor{accent}{\rule{0.35\textwidth}{1.2pt}}
 \vspace{0.8cm}
 
-\ifx\BookletSubtitle\empty\else
+\ifdefempty{\BookletSubtitle}{}{
 {\Large\itshape\color{textsecondary}\BookletSubtitle\par}
 \vspace{0.8cm}
-\fi
+}
 
 \vfill
 
 {\large\bfseries\BookletAuthor}\\[0.2em]
-\ifx\BookletAuthorHandle\empty\else
+\ifdefempty{\BookletAuthorHandle}{}{
 {\small\color{textsecondary}(\lr{\BookletAuthorHandle})}\\[0.2em]
-\fi
+}
 {\small\ttfamily\color{textsecondary}\lr{\BookletEmail}}
 
 \vspace{1.5cm}
