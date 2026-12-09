@@ -514,7 +514,24 @@ def _wellcome_photo51_png_url() -> str:
                 resource = images[0].get("resource", {})
                 image_url = resource.get("@id") if isinstance(resource, dict) else None
                 if isinstance(image_url, str) and "iiif.wellcomecollection.org/image/" in image_url:
-                    return image_url
+                    # Presentation manifests may expose a small canvas thumbnail
+                    # here rather than the image service's full-resolution endpoint.
+                    # Resolve the IIIF service and request its original full image.
+                    image_service = image_url.split("/full/", 1)[0].split("/info.json", 1)[0]
+                    info = _json_from_url(image_service + "/info.json")
+                    width = info.get("width", 0)
+                    height = info.get("height", 0)
+                    if (
+                        isinstance(width, int)
+                        and isinstance(height, int)
+                        and min(width, height) >= 1200
+                        and max(width, height) >= 1800
+                    ):
+                        return image_service + "/full/max/0/default.jpg"
+                    raise RuntimeError(
+                        f"Wellcome Photo 51 IIIF image is only {width}x{height}; "
+                        "a full-resolution source is required"
+                    )
 
     raise RuntimeError("Wellcome's catalogue did not expose a IIIF image for Photo 51.")
 
