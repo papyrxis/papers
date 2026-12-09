@@ -35,35 +35,35 @@
 
 \begin{figure}[p]
 \centering
-\begin{minipage}{0.94\textwidth}
+\begin{minipage}{0.92\textwidth}
   \centering
   {\large\bfseries مقطع آناتومیک مغز و جایگاه هیپوکامپ}\par\medskip
-  \includegraphics[width=10.4cm,height=8.8cm,keepaspectratio]{../../shared/images/hippocampus-temporal-lobe.png}
+  \includegraphics[width=9.0cm,height=7.6cm,keepaspectratio]{../../shared/images/hippocampus-temporal-lobe.png}
   \par\smallskip
   {\footnotesize ناحیه‌های تشکیل‌دهنده‌ی هیپوکامپ در دو سوی تصویر با نشان \lr{HF} مشخص شده‌اند.}
   \par
   {\scriptsize تصویر: Talbot و همکاران (۲۰۱۱)، بازنشر با مجوز \href{https://creativecommons.org/licenses/by/2.5/}{\lr{CC BY 2.5}}.}
 \end{minipage}
 
-\vspace{0.45cm}
-\begin{minipage}{0.88\textwidth}
+\vspace{0.2cm}
+\begin{minipage}{0.86\textwidth}
   \centering
-  {\large\bfseries حافظه به‌مثابه‌ی شبکه‌ای از نواحی}\par\medskip
+  {\large\bfseries حافظه به‌مثابه‌ی شبکه‌ای از نواحی}\par\smallskip
   \begin{tikzpicture}[
     net/.style={draw=genixblue!75,fill=genixblue!4,rounded corners=2pt,
-      text width=7.1cm,minimum height=0.76cm,align=center,font=\small,inner sep=5pt},
-    link/.style={draw=genixgray!85,<->,line width=0.8pt}
+      text width=6.8cm,minimum height=0.62cm,align=center,font=\small,inner sep=4pt},
+    link/.style={draw=genixgray!85,<->,line width=0.75pt}
   ]
     \node[net] (cortex) at (0,0) {ناحیه‌های قشری و بازنمایی‌های پراکنده};
-    \node[net] (entorhinal) at (0,-1.2) {قشر انتورینال و نواحی مجاور};
-    \node[net] (hippo) at (0,-2.4) {هیپوکامپ: پیونددهی و شاخص‌گذاری};
+    \node[net] (entorhinal) at (0,-0.95) {قشر انتورینال و نواحی مجاور};
+    \node[net] (hippo) at (0,-1.90) {هیپوکامپ: پیونددهی و شاخص‌گذاری};
     \draw[link] (cortex.south) -- (entorhinal.north);
     \draw[link] (entorhinal.south) -- (hippo.north);
   \end{tikzpicture}
   \par\smallskip
-  {\footnotesize این نمودار مفهومی است؛ حافظه در یک نقطه‌ی منفرد ذخیره نمی‌شود.}
+  {\scriptsize این نمودار مفهومی است؛ حافظه در یک نقطه‌ی منفرد ذخیره نمی‌شود.}
 \end{minipage}
-\caption{مقطع کرونال مغز انسان و جایگاه دوطرفه‌ی شکل‌گیری هیپوکامپ، در کنار نموداری مفهومی از شبکه‌ی دخیل در حافظه. تصویر آناتومیک از مقاله‌ی Talbot و همکاران (۲۰۱۱) گرفته شده است.}
+\caption{مقطع کرونال مغز انسان و جایگاه دوطرفه‌ی هیپوکامپ در شبکه‌ی حافظه.}
 \label{fig:hippocampus-memory-network}
 \end{figure}
 
