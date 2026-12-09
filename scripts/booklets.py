@@ -464,42 +464,41 @@ def _walk_dicts(value):
 
 
 def _wellcome_photo51_png_url() -> str:
-    """Resolve the openly accessible Wellcome IIIF image service for Photo 51."""
+    """Resolve Photo 51 through Wellcome's documented work → image → IIIF APIs."""
     work = _json_from_url(
-        "https://api.wellcomecollection.org/catalogue/v2/works/s2juwd5r?include=items"
+        "https://api.wellcomecollection.org/catalogue/v2/works/s2juwd5r?include=images,items"
     )
-    presentation_urls = []
+
+    # The work's images collection points to first-class /images API records.
+    for image_entry in work.get("images", []):
+        image_id = image_entry.get("id") if isinstance(image_entry, dict) else None
+        if not image_id:
+            continue
+        image_record = _json_from_url(
+            "https://api.wellcomecollection.org/catalogue/v2/images/" + image_id
+        )
+        thumbnail = image_record.get("thumbnail", {})
+        info_url = thumbnail.get("url") if isinstance(thumbnail, dict) else None
+        if isinstance(info_url, str) and info_url.endswith("info.json"):
+            return info_url[:-len("info.json")] + "full/2400,/0/default.png"
+
+    # Fallback for digitised works whose image is only exposed through a IIIF manifest.
     for node in _walk_dicts(work):
         location_type = node.get("locationType")
         location_id = location_type.get("id") if isinstance(location_type, dict) else location_type
-        location_url = node.get("url")
-        if location_id == "iiif-presentation" and isinstance(location_url, str):
-            presentation_urls.append(location_url)
-
-    for manifest_url in presentation_urls:
-        try:
-            manifest = _json_from_url(manifest_url)
-        except Exception:
+        manifest_url = node.get("url")
+        if location_id != "iiif-presentation" or not isinstance(manifest_url, str):
             continue
+        manifest = _json_from_url(manifest_url)
+        for canvas in _walk_dicts(manifest):
+            images = canvas.get("images")
+            if isinstance(images, list) and images:
+                resource = images[0].get("resource", {})
+                image_url = resource.get("@id") if isinstance(resource, dict) else None
+                if isinstance(image_url, str) and "iiif.wellcomecollection.org/image/" in image_url:
+                    return image_url
 
-        # IIIF Presentation 2 and 3 both expose an image service on the canvas body/resource.
-        for node in _walk_dicts(manifest):
-            service = node.get("service")
-            services = service if isinstance(service, list) else [service]
-            for item in services:
-                if not isinstance(item, dict):
-                    continue
-                candidate = item.get("@id") or item.get("id")
-                if isinstance(candidate, str) and "iiif.wellcomecollection.org/image/" in candidate:
-                    base = candidate.split("/info.json", 1)[0].split("/full/", 1)[0]
-                    return base.rstrip("/") + "/full/2400,/0/default.png"
-
-            candidate = node.get("@id") or node.get("id")
-            if isinstance(candidate, str) and "iiif.wellcomecollection.org/image/" in candidate:
-                base = candidate.split("/info.json", 1)[0].split("/full/", 1)[0]
-                return base.rstrip("/") + "/full/2400,/0/default.png"
-
-    raise RuntimeError("Wellcome's catalogue did not expose a IIIF image service for Photo 51.")
+    raise RuntimeError("Wellcome's catalogue did not expose a IIIF image for Photo 51.")
 
 
 def _png_is_valid(path: Path, min_width: int, min_height: int) -> bool:
