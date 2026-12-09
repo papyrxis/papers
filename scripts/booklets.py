@@ -31,13 +31,17 @@ only to change something ALL booklets in that language share.
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 import shutil
 import subprocess
 import sys
 import urllib.request
 from datetime import datetime, timezone
+from io import BytesIO
 from pathlib import Path
+
+from PIL import Image as _PILImage
 
 import shutil as _shutil
 _RSVG = _shutil.which("rsvg-convert")
@@ -433,96 +437,179 @@ def _generate_booklet_tex(slug: str, lang: str) -> None:
 
 # ── build ─────────────────────────────────────────────────────────────────────
 
-def _ensure_hippocampus_asset() -> bool:
-    """Fetch a CC0 hippocampus location illustration and rasterize it for print."""
-    image_dir = SHARED_DIR / "images"
-    svg_asset = image_dir / "hippocampus-location.svg"
-    png_asset = image_dir / "hippocampus-temporal-lobe.png"
-    expected_sha1 = "4ae4f5033761ee1bc43f1c2a001a6938148904aa"
-    image_dir.mkdir(parents=True, exist_ok=True)
+def _request_bytes(url: str, timeout: int = 60) -> bytes:
+    request = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": "papyrxis-papers/1.0 (https://github.com/papyrxis/papers)",
+            "Accept": "image/png,image/jpeg,image/webp,application/json,*/*",
+        },
+    )
+    with urllib.request.urlopen(request, timeout=timeout) as response:
+        return response.read()
 
-    if not svg_asset.is_file() or hashlib.sha1(svg_asset.read_bytes()).hexdigest() != expected_sha1:
-        temporary = svg_asset.with_suffix(".svg.tmp")
+
+def _json_from_url(url: str) -> dict:
+    return json.loads(_request_bytes(url).decode("utf-8"))
+
+
+def _walk_dicts(value):
+    if isinstance(value, dict):
+        yield value
+        for nested in value.values():
+            yield from _walk_dicts(nested)
+    elif isinstance(value, list):
+        for nested in value:
+            yield from _walk_dicts(nested)
+
+
+def _wellcome_photo51_png_url() -> str:
+    """Resolve the openly accessible Wellcome IIIF image service for Photo 51."""
+    work = _json_from_url(
+        "https://api.wellcomecollection.org/catalogue/v2/works/s2juwd5r?include=items"
+    )
+    presentation_urls = []
+    for node in _walk_dicts(work):
+        location_type = node.get("locationType")
+        location_id = location_type.get("id") if isinstance(location_type, dict) else location_type
+        location_url = node.get("url")
+        if location_id == "iiif-presentation" and isinstance(location_url, str):
+            presentation_urls.append(location_url)
+
+    for manifest_url in presentation_urls:
         try:
-            request = urllib.request.Request(
-                "https://upload.wikimedia.org/wikipedia/commons/4/4e/Hippocampus.svg",
-                headers={"User-Agent": "papyrxis-papers/1.0 (https://github.com/papyrxis/papers)"},
-            )
-            with urllib.request.urlopen(request, timeout=30) as response, temporary.open("wb") as output:
-                shutil.copyfileobj(response, output)
-            digest = hashlib.sha1(temporary.read_bytes()).hexdigest()
-            if digest != expected_sha1:
-                temporary.unlink(missing_ok=True)
-                warn(f"Hippocampus CC0 image checksum mismatch: {digest}")
+            manifest = _json_from_url(manifest_url)
+        except Exception:
+            continue
+
+        # IIIF Presentation 2 and 3 both expose an image service on the canvas body/resource.
+        for node in _walk_dicts(manifest):
+            service = node.get("service")
+            services = service if isinstance(service, list) else [service]
+            for item in services:
+                if not isinstance(item, dict):
+                    continue
+                candidate = item.get("@id") or item.get("id")
+                if isinstance(candidate, str) and "iiif.wellcomecollection.org/image/" in candidate:
+                    base = candidate.split("/info.json", 1)[0].split("/full/", 1)[0]
+                    return base.rstrip("/") + "/full/2400,/0/default.png"
+
+            candidate = node.get("@id") or node.get("id")
+            if isinstance(candidate, str) and "iiif.wellcomecollection.org/image/" in candidate:
+                base = candidate.split("/info.json", 1)[0].split("/full/", 1)[0]
+                return base.rstrip("/") + "/full/2400,/0/default.png"
+
+    raise RuntimeError("Wellcome's catalogue did not expose a IIIF image service for Photo 51.")
+
+
+def _png_is_valid(path: Path, min_width: int, min_height: int) -> bool:
+    try:
+        with _PILImage.open(path) as image:
+            if image.format != "PNG" or image.width < min_width or image.height < min_height:
                 return False
-            temporary.replace(svg_asset)
-        except Exception as exc:
-            temporary.unlink(missing_ok=True)
-            warn(f"Could not fetch the CC0 hippocampus image: {exc}")
-            return False
+            image.verify()
+        return True
+    except Exception:
+        return False
 
-    if not png_asset.is_file() or png_asset.stat().st_mtime < svg_asset.stat().st_mtime:
-        try:
-            if _cairosvg is not None:
-                _cairosvg.svg2png(url=str(svg_asset), write_to=str(png_asset), output_width=1400, output_height=1629)
-            elif _RSVG:
-                subprocess.run(
-                    [_RSVG, "-w", "1400", "-h", "1629", "-o", str(png_asset), str(svg_asset)],
-                    check=True, capture_output=True, text=True,
+
+def _fetch_png_asset(image_dir: Path, name: str, url: str, min_width: int, min_height: int) -> bool:
+    asset = image_dir / name
+    if asset.is_file() and _png_is_valid(asset, min_width, min_height):
+        return True
+
+    source_tmp = asset.with_suffix(".source.tmp")
+    png_tmp = asset.with_suffix(".png.tmp")
+    try:
+        source_data = _request_bytes(url)
+        with _PILImage.open(BytesIO(source_data)) as source:
+            source.load()
+            if source.width < min_width or source.height < min_height:
+                raise ValueError(
+                    f"image is only {source.width}x{source.height}; "
+                    f"minimum is {min_width}x{min_height}"
                 )
-            else:
-                warn("Neither CairoSVG nor rsvg-convert is available for the hippocampus image.")
-                return False
-        except Exception as exc:
-            warn(f"Could not rasterize the CC0 hippocampus image: {exc}")
-            return False
-    return True
+            # Normalize rotation and color mode; every asset committed to the build tree is a real PNG.
+            image = source.convert("RGB")
+            image.save(png_tmp, format="PNG", optimize=True)
+        if not _png_is_valid(png_tmp, min_width, min_height):
+            raise ValueError("converted PNG failed format or dimension validation")
+        png_tmp.replace(asset)
+        log(f"Fetched and converted print PNG: {name}")
+        return True
+    except Exception as exc:
+        source_tmp.unlink(missing_ok=True)
+        png_tmp.unlink(missing_ok=True)
+        warn(f"Could not prepare PNG image {name}: {exc}")
+        return False
+    finally:
+        source_tmp.unlink(missing_ok=True)
 
 
-def _ensure_educational_photo_assets() -> bool:
-    """Fetch print-resolution teaching photographs; the selected photo sources require no attribution."""
+def _ensure_visual_assets() -> bool:
+    """Fetch context-specific, print-resolution source images and normalize all of them to PNG."""
     image_dir = SHARED_DIR / "images"
     image_dir.mkdir(parents=True, exist_ok=True)
+
     assets = [
-        ("communication-letter-v2.jpg", "https://images.pexels.com/photos/6918481/pexels-photo-6918481.jpeg?auto=compress&cs=tinysrgb&w=1800", 120_000, 2_500_000),
-        ("coin-toss-v2.jpg", "https://images.pexels.com/photos/4029695/pexels-photo-4029695.jpeg?auto=compress&cs=tinysrgb&w=1800", 120_000, 2_500_000),
-        ("tree-rings-v2.jpg", "https://images.pexels.com/photos/37308882/pexels-photo-37308882.jpeg?auto=compress&cs=tinysrgb&w=1800", 120_000, 2_500_000),
-        ("dna-double-helix-v2.jpg", "https://upload.wikimedia.org/wikipedia/commons/1/13/DNA_Double_Helix_by_NHGRI.jpg", 200_000, 2_000_000),
-        ("peirce-icon-dog-v2.jpg", "https://images.pexels.com/photos/37716132/pexels-photo-37716132.jpeg?auto=compress&cs=tinysrgb&w=1400", 100_000, 2_000_000),
-        ("peirce-index-smoke-v3.jpg", "https://images.pexels.com/photos/8380585/pexels-photo-8380585.jpeg?auto=compress&cs=tinysrgb&w=1800", 100_000, 2_500_000),
-        ("peirce-symbol-stop-sign-v2.jpg", "https://images.pexels.com/photos/4061973/pexels-photo-4061973.jpeg?auto=compress&cs=tinysrgb&w=1400", 100_000, 2_000_000),
-        ("analog-oscilloscope-v2.jpg", "https://images.pexels.com/photos/7858253/pexels-photo-7858253.jpeg?auto=compress&cs=tinysrgb&w=1800", 120_000, 2_500_000),
-        ("digital-oscilloscope-v2.jpg", "https://upload.wikimedia.org/wikipedia/commons/f/f0/Digital_oscilloscope.jpg", 100_000, 300_000),
+        (
+            "hippocampus-histology.png",
+            "https://www.frontiersin.org/files/Articles/1114757/xml-images/fnana-17-1114757-g003.webp",
+            1000, 500,
+        ),
+        (
+            "schrodinger-portrait.png",
+            "https://upload.wikimedia.org/wikipedia/commons/0/0c/Erwin_Schr%C3%B6dinger_profile.jpg",
+            1000, 1300,
+        ),
+        (
+            "dna-double-helix.png",
+            "https://upload.wikimedia.org/wikipedia/commons/1/13/DNA_Double_Helix_by_NHGRI.jpg",
+            1100, 800,
+        ),
+        (
+            "ponderosa-pine.png",
+            "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/images/Dendro%201.jpg",
+            900, 600,
+        ),
+        (
+            "tree-rings.png",
+            "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/images/BQA05FS-Pano_forweb.jpg",
+            1000, 500,
+        ),
+        (
+            "oscilloscope-analog-device.png",
+            "https://upload.wikimedia.org/wikipedia/commons/e/ef/Analog_Oscilloscope_Philips_PM3267.jpg",
+            2500, 1200,
+        ),
+        (
+            "oscilloscope-analog-trace.png",
+            "https://upload.wikimedia.org/wikipedia/commons/5/52/1tt.jpg",
+            2200, 1200,
+        ),
+        (
+            "oscilloscope-digital-device.png",
+            "https://upload.wikimedia.org/wikipedia/commons/3/33/Modern_Digital_Oscilloscope.jpg",
+            1800, 1300,
+        ),
+        (
+            "oscilloscope-digital-trace.png",
+            "https://upload.wikimedia.org/wikipedia/commons/e/ed/Digital_Oscilloscope.jpg",
+            1700, 1200,
+        ),
     ]
 
-    for name, url, min_bytes, max_bytes in assets:
-        asset = image_dir / name
-        if asset.is_file():
-            data = asset.read_bytes()
-            if data.startswith(b"\xff\xd8\xff") and min_bytes <= len(data) <= max_bytes:
-                continue
-            asset.unlink(missing_ok=True)
-
-        temporary = asset.with_suffix(asset.suffix + ".tmp")
-        try:
-            request = urllib.request.Request(
-                url,
-                headers={"User-Agent": "papyrxis-papers/1.0 (https://github.com/papyrxis/papers)"},
-            )
-            with urllib.request.urlopen(request, timeout=45) as response, temporary.open("wb") as output:
-                shutil.copyfileobj(response, output)
-            data = temporary.read_bytes()
-            if not data.startswith(b"\xff\xd8\xff") or not min_bytes <= len(data) <= max_bytes:
-                temporary.unlink(missing_ok=True)
-                warn(f"Downloaded photo failed validation: {name} ({len(data)} bytes)")
-                return False
-            temporary.replace(asset)
-            log(f"Fetched teaching photograph: {name}")
-        except Exception as exc:
-            temporary.unlink(missing_ok=True)
-            warn(f"Could not fetch teaching photograph {name}: {exc}")
+    for name, url, min_width, min_height in assets:
+        if not _fetch_png_asset(image_dir, name, url, min_width, min_height):
             return False
-    return True
+
+    try:
+        photo51_url = _wellcome_photo51_png_url()
+    except Exception as exc:
+        warn(f"Could not resolve the historical Photo 51 image: {exc}")
+        return False
+
+    return _fetch_png_asset(image_dir, "photo-51.png", photo51_url, 1800, 1800)
 
 
 def _build_one_edition(slug: str, lang: str) -> bool:
@@ -537,9 +624,7 @@ def _build_one_edition(slug: str, lang: str) -> bool:
         return False
 
     if slug == "01-data-and-the-physical-world-from-meaning-to-realization" and lang == "fa":
-        if not _ensure_hippocampus_asset():
-            return False
-        if not _ensure_educational_photo_assets():
+        if not _ensure_visual_assets():
             return False
 
     log(f"[{slug}:{lang}] generate main.tex + meta.tex")
