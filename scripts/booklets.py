@@ -478,9 +478,24 @@ def _wellcome_photo51_png_url() -> str:
             "https://api.wellcomecollection.org/catalogue/v2/images/" + image_id
         )
         thumbnail = image_record.get("thumbnail", {})
-        info_url = thumbnail.get("url") if isinstance(thumbnail, dict) else None
-        if isinstance(info_url, str) and info_url.endswith("info.json"):
-            return info_url[:-len("info.json")] + "full/2400,/0/default.png"
+        thumbnail_url = thumbnail.get("url") if isinstance(thumbnail, dict) else None
+        if isinstance(thumbnail_url, str) and "iiif.wellcomecollection.org/image/" in thumbnail_url:
+            # The Catalogue API's thumbnail URL is often a deliberately tiny IIIF
+            # derivative (for Photo 51 it is only 159x200). Keep its image identifier,
+            # but discard the thumbnail size/region and request the full-resolution
+            # image from the same IIIF service.
+            image_service = thumbnail_url.split("/full/", 1)[0].split("/info.json", 1)[0]
+            info = _json_from_url(image_service + "/info.json")
+            width = info.get("width", 0)
+            height = info.get("height", 0)
+            if isinstance(width, int) and isinstance(height, int) and min(width, height) >= 1800:
+                return image_service + "/full/2400,/0/default.png"
+            if isinstance(width, int) and isinstance(height, int) and max(width, height) >= 2400:
+                return image_service + "/full/2400,/0/default.png"
+            raise RuntimeError(
+                f"Wellcome Photo 51 source is only {width}x{height}; "
+                "a full-resolution IIIF source is required"
+            )
 
     # Fallback for digitised works whose image is only exposed through a IIIF manifest.
     for node in _walk_dicts(work):
