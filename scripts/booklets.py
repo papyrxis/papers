@@ -484,15 +484,15 @@ def _ensure_educational_photo_assets() -> bool:
     image_dir = SHARED_DIR / "images"
     image_dir.mkdir(parents=True, exist_ok=True)
     assets = [
-        ("communication-letter.jpg", "https://images.pexels.com/photos/7318933/pexels-photo-7318933.jpeg?auto=compress&cs=tinysrgb&w=1800", 120_000, 2_500_000),
-        ("coin-toss.jpg", "https://images.pexels.com/photos/332304/pexels-photo-332304.jpeg?auto=compress&cs=tinysrgb&w=1800", 120_000, 2_500_000),
-        ("tree-rings.jpg", "https://images.pexels.com/photos/37308882/pexels-photo-37308882.jpeg?auto=compress&cs=tinysrgb&w=1800", 120_000, 2_500_000),
-        ("dna-double-helix.jpg", "https://upload.wikimedia.org/wikipedia/commons/1/13/DNA_Double_Helix_by_NHGRI.jpg", 200_000, 2_000_000),
-        ("peirce-icon-dog.jpg", "https://images.pexels.com/photos/322243/pexels-photo-322243.jpeg?auto=compress&cs=tinysrgb&w=1400", 100_000, 2_000_000),
-        ("peirce-index-smoke.jpg", "https://images.pexels.com/photos/7506214/pexels-photo-7506214.jpeg?auto=compress&cs=tinysrgb&w=1400", 100_000, 2_000_000),
-        ("peirce-symbol-stop-sign.jpg", "https://images.pexels.com/photos/5411576/pexels-photo-5411576.jpeg?auto=compress&cs=tinysrgb&w=1400", 100_000, 2_000_000),
-        ("analog-oscilloscope.jpg", "https://images.pexels.com/photos/7858294/pexels-photo-7858294.jpeg?auto=compress&cs=tinysrgb&w=1800", 120_000, 2_500_000),
-        ("digital-oscilloscope.jpg", "https://images.pexels.com/photos/18471567/pexels-photo-18471567.jpeg?auto=compress&cs=tinysrgb&w=1800", 120_000, 2_500_000),
+        ("communication-letter-v2.jpg", "https://images.pexels.com/photos/6918481/pexels-photo-6918481.jpeg?auto=compress&cs=tinysrgb&w=1800", 120_000, 2_500_000),
+        ("coin-toss-v2.jpg", "https://images.pexels.com/photos/4029695/pexels-photo-4029695.jpeg?auto=compress&cs=tinysrgb&w=1800", 120_000, 2_500_000),
+        ("tree-rings-v2.jpg", "https://images.pexels.com/photos/37308882/pexels-photo-37308882.jpeg?auto=compress&cs=tinysrgb&w=1800", 120_000, 2_500_000),
+        ("dna-double-helix-v2.jpg", "https://upload.wikimedia.org/wikipedia/commons/1/13/DNA_Double_Helix_by_NHGRI.jpg", 200_000, 2_000_000),
+        ("peirce-icon-dog-v2.jpg", "https://images.pexels.com/photos/37716132/pexels-photo-37716132.jpeg?auto=compress&cs=tinysrgb&w=1400", 100_000, 2_000_000),
+        ("peirce-index-smoke-v2.jpg", "https://images.pexels.com/photos/36245017/pexels-photo-36245017.jpeg?auto=compress&cs=tinysrgb&w=1400", 100_000, 2_000_000),
+        ("peirce-symbol-stop-sign-v2.jpg", "https://images.pexels.com/photos/4061973/pexels-photo-4061973.jpeg?auto=compress&cs=tinysrgb&w=1400", 100_000, 2_000_000),
+        ("analog-oscilloscope-v2.jpg", "https://images.pexels.com/photos/7858253/pexels-photo-7858253.jpeg?auto=compress&cs=tinysrgb&w=1800", 120_000, 2_500_000),
+        ("digital-oscilloscope-v2.jpg", "https://upload.wikimedia.org/wikipedia/commons/f/f0/Digital_oscilloscope.jpg", 100_000, 300_000),
     ]
 
     for name, url, min_bytes, max_bytes in assets:
