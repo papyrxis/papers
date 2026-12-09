@@ -448,7 +448,11 @@ def _ensure_hippocampus_asset() -> bool:
     temporary = asset.with_suffix(asset.suffix + ".tmp")
     url = "https://upload.wikimedia.org/wikipedia/commons/c/c0/Human_temporal_lobe_areas.png"
     try:
-        with urllib.request.urlopen(url, timeout=30) as response, temporary.open("wb") as output:
+        request = urllib.request.Request(
+            url,
+            headers={"User-Agent": "papyrxis-papers/1.0 (https://github.com/papyrxis/papers)"},
+        )
+        with urllib.request.urlopen(request, timeout=30) as response, temporary.open("wb") as output:
             shutil.copyfileobj(response, output)
         digest = hashlib.sha1(temporary.read_bytes()).hexdigest()
         if digest != expected_sha1:
