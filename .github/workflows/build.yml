@@ -37,16 +37,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
-      - name: Fetch and verify the licensed hippocampus anatomy image
-        shell: bash
-        run: |
-          set -euo pipefail
-          asset="booklets/shared/images/hippocampus-temporal-lobe.png"
-          mkdir -p "$(dirname "$asset")"
-          curl --fail --location --retry 3 --output "$asset" \
-            "https://upload.wikimedia.org/wikipedia/commons/c/c0/Human_temporal_lobe_areas.png"
-          echo "952d9e01a857998e6772c98b7bfa55107bda432f  $asset" | sha1sum --check -
         with:
           fetch-depth: 0
 
