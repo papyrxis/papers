@@ -242,26 +242,21 @@ H(X)={}&-\left(\frac12\log_2\frac12+\frac14\log_2\frac14\right.\\
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}
-  \begin{axis}[
-    width=0.82\textwidth,height=5.2cm,
-    xmin=0,xmax=1,ymin=0,ymax=1.08,
-    xlabel={احتمال یکی از دو نتیجه، \(p\)},
-    ylabel={آنتروپی، \(H_2(p)\) (بیت)},
-    xtick={0,0.25,0.5,0.75,1},
-    ytick={0,0.25,0.5,0.75,1},
-    grid=major,
-    axis lines=left,
-    tick label style={font=\scriptsize},
-    label style={font=\small},
-    title={آنتروپی یک منبع دودویی}
-  ]
-    \addplot[very thick,genixblue,domain=0.001:0.999,samples=120]
-      {-x*ln(x)/ln(2)-(1-x)*ln(1-x)/ln(2)};
-    \addplot[only marks,mark=*,mark size=2.2pt,dikwteal]
-      coordinates {(0.5,1)};
-    \node[anchor=south west,font=\scriptsize] at (axis cs:0.52,0.96) {بیشینه: یک بیت};
-  \end{axis}
+\begin{tikzpicture}[x=10cm,y=4.8cm]
+  \draw[->,genixgray] (0,0) -- (1.05,0) node[below right] {\(p\)};
+  \draw[->,genixgray] (0,0) -- (0,1.12) node[above left] {\(H_2(p)\)};
+  \foreach \x/\lab in {0/۰,0.25/۰٫۲۵,0.5/۰٫۵,0.75/۰٫۷۵,1/۱} {
+    \draw[genixgray!35] (\x,0) -- (\x,1.02);
+    \node[below,font=\scriptsize] at (\x,0) {\lab};
+  }
+  \foreach \y/\lab in {0/۰,0.25/۰٫۲۵,0.5/۰٫۵,0.75/۰٫۷۵,1/۱} {
+    \draw[genixgray!35] (0,\y) -- (1,\y);
+    \node[left,font=\scriptsize] at (0,\y) {\lab};
+  }
+  \draw[very thick,genixblue] plot[smooth] coordinates {(0.00,0.000) (0.05,0.286) (0.10,0.469) (0.15,0.610) (0.20,0.722) (0.25,0.811) (0.30,0.881) (0.35,0.934) (0.40,0.971) (0.45,0.993) (0.50,1.000) (0.55,0.993) (0.60,0.971) (0.65,0.934) (0.70,0.881) (0.75,0.811) (0.80,0.722) (0.85,0.610) (0.90,0.469) (0.95,0.286) (1.00,0.000)};
+  \fill[dikwteal] (0.5,1) circle (1.5pt);
+  \node[above right,font=\scriptsize] at (0.5,1) {بیشینه: یک بیت};
+  \node[below,font=\small] at (0.5,-0.17) {احتمال یکی از دو نتیجه};
 \end{tikzpicture}
 \caption{منحنی آنتروپی شانون برای یک منبع دودویی؛ بیشترین عدم‌قطعیت زمانی رخ می‌دهد که دو نتیجه هم‌احتمال باشند.}
 \label{fig:binary-entropy-curve}
@@ -352,20 +347,17 @@ C=B\log_2\left(1+\frac{S}{N}\right),
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[
-  panel/.style={draw=genixblue!55,rounded corners=2pt,inner sep=7pt},
-  heading/.style={font=\small\bfseries},
-  bits/.style={font=\ttfamily\small},
-  note/.style={font=\scriptsize,align=center,text width=5.3cm}
-]
-  \node[panel,minimum width=0.9\textwidth] (a) at (0,1.05) {};
-  \node[heading,anchor=north west] at (-6.0,1.72) {رشته‌ی تکراری};
-  \node[bits,anchor=north west] at (-6.0,1.25) {00000000000000000000000000000000};
-  \node[note,anchor=north west] at (-6.0,0.78) {توصیف کوتاه: «صفر را ۳۲ بار چاپ کن»};
-  \node[panel,minimum width=0.9\textwidth] (b) at (0,-1.05) {};
-  \node[heading,anchor=north west] at (-6.0,-0.38) {رشته‌ی بدون الگوی آشکار};
-  \node[bits,anchor=north west] at (-6.0,-0.85) {10110100101110001001011010010111};
-  \node[note,anchor=north west] at (-6.0,-1.32) {برای توصیف دقیق، ممکن است ناچار شویم بخش بزرگی از بیت‌ها را مشخص کنیم.};
+\begin{tikzpicture}
+  \node[draw=genixblue!55,rounded corners=2pt,inner sep=8pt,text width=0.82\textwidth,align=right] at (0,1.05) {
+    {\small\bfseries رشته‌ی تکراری}\\[3pt]
+    {\ttfamily\small 00000000000000000000000000000000}\\[5pt]
+    {\scriptsize توصیف کوتاه: «صفر را ۳۲ بار چاپ کن»}
+  };
+  \node[draw=dikwteal!65,rounded corners=2pt,inner sep=8pt,text width=0.82\textwidth,align=right] at (0,-0.65) {
+    {\small\bfseries رشته‌ی بدون الگوی آشکار}\\[3pt]
+    {\ttfamily\small 10110100101110001001011010010111}\\[5pt]
+    {\scriptsize برای توصیف دقیق، ممکن است ناچار شویم بخش بزرگی از بیت‌ها را مشخص کنیم.}
+  };
 \end{tikzpicture}
 \caption{دو رشته با طول یکسان می‌توانند توصیف‌های بسیار متفاوتی داشته باشند؛ کوتاه‌بودن یک برنامه‌ی تولیدکننده، معیار اصلی در شهود پیچیدگی کولموگروف است.}
 \label{fig:kolmogorov-description}
