@@ -33,33 +33,35 @@
 
 نمای میانی مغز و جایگاه هیپوکامپ در بخش داخلی لوب گیجگاهی، در کنار نمودار مفهومی شبکه‌ی حافظه، در شکل \ref{fig:hippocampus-memory-network} آمده است. هیپوکامپ با رنگ کهربایی مشخص شده؛ تصویر، تصویرسازی آموزشی است و اسکن بالینی محسوب نمی‌شود.
 
-\begin{figure}[htbp]
+\begin{figure}[p]
 \centering
-\begin{tikzpicture}[
-  brain/.style={draw=genixblue!80,fill=genixblue!8,line width=1pt},
-  net/.style={draw=genixblue!75,fill=genixblue!6,rounded corners=3pt,align=center,
-    text width=2.15cm,minimum height=0.85cm,font=\scriptsize,inner sep=4pt},
-  link/.style={draw=genixgray!85,<->,thick}
-]
-  % Anatomical view: sagittal brain illustration with the hippocampus highlighted.
-  \node[font=\small\bfseries] at (2.15,2.05) {جایگاه آناتومیک};
-  \node[inner sep=0pt] at (2.15,0.58) {
-    \includegraphics[width=4.3cm,height=2.8cm,keepaspectratio]{../../shared/images/hippocampus-sagittal.jpg}
-  };
-  \node[font=\scriptsize,align=center,text=genixgray,text width=4.1cm] at (2.15,-0.98)
-    {نمای میانی مغز؛ هیپوکامپ با رنگ کهربایی مشخص شده است.};
-  % Functional view: distributed network, not a single storage location.
-  \node[font=\small\bfseries] at (7.0,2.05) {نمای شبکه‌ای حافظه};
-  \node[net] (cortex) at (7.0,1.25) {ناحیه‌های قشری\\و بازنمایی‌های پراکنده};
-  \node[net] (entorhinal) at (5.5,-0.15) {قشر انتورینال\\و نواحی مجاور};
-  \node[net] (hippo) at (8.5,-0.15) {هیپوکامپ\\پیونددهی و شاخص‌گذاری};
-  \draw[link] (cortex.south west) -- (entorhinal.north);
-  \draw[link] (cortex.south east) -- (hippo.north);
-  \draw[link] (entorhinal.east) -- (hippo.west);
-  \node[font=\scriptsize,align=center,text=genixgray,text width=3.7cm] at (7.0,-1.05)
-    {تعامل شبکه‌ای؛ نه یک محل یگانه برای ذخیره‌ی خاطره‌ها};
-\end{tikzpicture}
-\caption{نمای میانی مغز؛ هیپوکامپ با رنگ کهربایی مشخص شده است. پنل راست نقش شبکه‌ای و پیوندی نواحی حافظه را به‌صورت مفهومی نشان می‌دهد.}
+\begin{minipage}{0.92\textwidth}
+  \centering
+  {\large\bfseries جایگاه آناتومیک هیپوکامپ}\par\medskip
+  \includegraphics[width=8.4cm,height=5.6cm,keepaspectratio]{../../shared/images/hippocampus-sagittal.jpg}
+  \par\smallskip
+  {\small نمای میانی مغز؛ ساختار خمیده‌ی کهربایی‌رنگ، هیپوکامپ است.}
+\end{minipage}
+
+\vspace{0.7cm}
+\begin{minipage}{0.88\textwidth}
+  \centering
+  {\large\bfseries حافظه به‌مثابه‌ی شبکه‌ای از نواحی}\par\medskip
+  \begin{tikzpicture}[
+    net/.style={draw=genixblue!75,fill=genixblue!6,rounded corners=4pt,
+      text width=7.1cm,minimum height=0.82cm,align=center,font=\small,inner sep=5pt},
+    link/.style={draw=genixgray!85,<->,line width=0.9pt}
+  ]
+    \node[net] (cortex) at (0,0) {ناحیه‌های قشری و بازنمایی‌های پراکنده};
+    \node[net] (entorhinal) at (0,-1.35) {قشر انتورینال و نواحی مجاور};
+    \node[net] (hippo) at (0,-2.70) {هیپوکامپ: پیونددهی و شاخص‌گذاری};
+    \draw[link] (cortex.south) -- (entorhinal.north);
+    \draw[link] (entorhinal.south) -- (hippo.north);
+  \end{tikzpicture}
+  \par\smallskip
+  {\small این نمودار مفهومی است؛ حافظه در یک نقطه‌ی منفرد ذخیره نمی‌شود.}
+\end{minipage}
+\caption{جایگاه آناتومیک هیپوکامپ و رابطه‌ی آن با شبکه‌ای گسترده از نواحی دخیل در حافظه. تصویر آناتومیک آموزشی است و اسکن بالینی نیست.}
 \label{fig:hippocampus-memory-network}
 \end{figure}
 
