@@ -486,7 +486,7 @@ def _ensure_educational_photo_assets() -> bool:
     assets = [
         ("communication-letter.jpg", "https://images.pexels.com/photos/7318933/pexels-photo-7318933.jpeg?auto=compress&cs=tinysrgb&w=1800", 120_000, 2_500_000),
         ("coin-toss.jpg", "https://images.pexels.com/photos/332304/pexels-photo-332304.jpeg?auto=compress&cs=tinysrgb&w=1800", 120_000, 2_500_000),
-        ("tree-rings.jpg", "https://images.pexels.com/photos/35229931/pexels-photo-35229931.jpeg?auto=compress&cs=tinysrgb&w=1800", 120_000, 2_500_000),
+        ("tree-rings.jpg", "https://images.pexels.com/photos/37308882/pexels-photo-37308882.jpeg?auto=compress&cs=tinysrgb&w=1800", 120_000, 2_500_000),
         ("dna-double-helix.jpg", "https://upload.wikimedia.org/wikipedia/commons/1/13/DNA_Double_Helix_by_NHGRI.jpg", 200_000, 2_000_000),
         ("peirce-icon-dog.jpg", "https://images.pexels.com/photos/322243/pexels-photo-322243.jpeg?auto=compress&cs=tinysrgb&w=1400", 100_000, 2_000_000),
         ("peirce-index-smoke.jpg", "https://images.pexels.com/photos/7506214/pexels-photo-7506214.jpeg?auto=compress&cs=tinysrgb&w=1400", 100_000, 2_000_000),
