@@ -14,7 +14,7 @@
   \setlength{\parskip}{0.38em}
   \setlength{\parindent}{0pt}
 
-  \textbf{\BookletAuthor} (\lr{\BookletAuthorHandle}) توسعه‌دهنده‌ی مستقل نرم‌افزار است. در پروژه‌های مستقل خود به برنامه‌نویسی سیستمی، طراحی زبان‌های برنامه‌نویسی، معماری سیستم‌عامل، هسته‌های سیستم و ابزارهای توسعه می‌پردازد.
+  \textbf{\BookletAuthor}\ifx\BookletAuthorHandle\empty\else{} (\lr{\BookletAuthorHandle})\fi{} توسعه‌دهنده‌ی مستقل نرم‌افزار است. در پروژه‌های مستقل خود به برنامه‌نویسی سیستمی، طراحی زبان‌های برنامه‌نویسی، معماری سیستم‌عامل، هسته‌های سیستم و ابزارهای توسعه می‌پردازد.
 
   دغدغه‌ی مشترک این حوزه‌ها، پیوند میان مفهوم و سازوکار است: یک ساختار انتزاعی چگونه به الگوریتمی قابل اجرا و سپس به رفتاری در یک سامانه‌ی واقعی تبدیل می‌شود؟ علاقه به سخت‌افزار و الکترونیک این پرسش را به لایه‌ی فیزیکی نیز می‌کشاند؛ جایی که داده در قالب نشانه، سیگنال و وضعیت‌های فیزیکی ذخیره، منتقل و پردازش می‌شود. این کتابچه بخشی از همین جست‌وجوی میان‌رشته‌ای درباره‌ی نسبت معنا، اطلاعات و جهان فیزیکی است.
 \end{minipage}
@@ -28,7 +28,8 @@
 \begin{center}
 \scriptsize
 \begin{tabular}{@{}r l@{}}
-  \textbf{تماس} & \href{mailto:\BookletEmail}{\lr{\BookletEmail}} \quad | \quad \textbf{اسم مستعار} \quad \lr{\BookletAuthorHandle} \\
+  \textbf{تماس} & \href{mailto:\BookletEmail}{\lr{\BookletEmail}} \\
+  \ifx\BookletAuthorHandle\empty\else\textbf{اسم مستعار} & \lr{\BookletAuthorHandle} \\\fi
   \textbf{مخزن پروژه} & \href{https://github.com/papyrxis/arliz}{\lr{github.com/papyrxis/arliz}} \\
 \end{tabular}
 \end{center}
