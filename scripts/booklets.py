@@ -30,10 +30,12 @@ only to change something ALL booklets in that language share.
 
 from __future__ import annotations
 
+import hashlib
 import re
 import shutil
 import subprocess
 import sys
+import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -431,6 +433,37 @@ def _generate_booklet_tex(slug: str, lang: str) -> None:
 
 # ── build ─────────────────────────────────────────────────────────────────────
 
+def _ensure_hippocampus_asset() -> bool:
+    """Fetch the pinned, openly licensed anatomical image used by booklet 01."""
+    asset = SHARED_DIR / "images" / "hippocampus-temporal-lobe.png"
+    expected_sha1 = "952d9e01a857998e6772c98b7bfa55107bda432f"
+    if asset.is_file():
+        digest = hashlib.sha1(asset.read_bytes()).hexdigest()
+        if digest == expected_sha1:
+            return True
+        warn(f"Existing hippocampus image failed SHA-1 verification: {asset}")
+        return False
+
+    asset.parent.mkdir(parents=True, exist_ok=True)
+    temporary = asset.with_suffix(asset.suffix + ".tmp")
+    url = "https://upload.wikimedia.org/wikipedia/commons/c/c0/Human_temporal_lobe_areas.png"
+    try:
+        with urllib.request.urlopen(url, timeout=30) as response, temporary.open("wb") as output:
+            shutil.copyfileobj(response, output)
+        digest = hashlib.sha1(temporary.read_bytes()).hexdigest()
+        if digest != expected_sha1:
+            temporary.unlink(missing_ok=True)
+            warn(f"Downloaded hippocampus image checksum mismatch: {digest}")
+            return False
+        temporary.replace(asset)
+        log("Fetched and verified the openly licensed hippocampus anatomy image.")
+        return True
+    except Exception as exc:
+        temporary.unlink(missing_ok=True)
+        warn(f"Could not fetch the hippocampus anatomy image: {exc}")
+        return False
+
+
 def _build_one_edition(slug: str, lang: str) -> bool:
     conf_path = CONFIGS_BOOKLETS / f"{slug}-{lang}.conf"
     booklet_lang_dir = BOOKLETS_DIR / slug / lang
@@ -441,6 +474,10 @@ def _build_one_edition(slug: str, lang: str) -> bool:
     if not booklet_lang_dir.exists():
         warn(f"Booklet directory not found: {booklet_lang_dir}")
         return False
+
+    if slug == "01-data-and-the-physical-world-from-meaning-to-realization" and lang == "fa":
+        if not _ensure_hippocampus_asset():
+            return False
 
     log(f"[{slug}:{lang}] generate main.tex + meta.tex")
     _generate_booklet_tex(slug, lang)
