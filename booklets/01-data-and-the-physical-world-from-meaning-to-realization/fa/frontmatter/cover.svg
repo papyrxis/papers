@@ -9,11 +9,9 @@
  <clipPath id="disc"><circle cx="500" cy="850" r="272"/></clipPath>
  <clipPath id="left"><rect x="228" y="578" width="272" height="544"/></clipPath>
  <clipPath id="right"><rect x="500" y="578" width="272" height="544"/></clipPath>
- <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="11"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .13"/></feComponentTransfer></filter>
  <filter id="soft"><feGaussianBlur stdDeviation="13"/></filter>
 </defs>
 <rect width="1000" height="1420" fill="url(#paper)"/>
-<rect width="1000" height="1420" filter="url(#grain)" opacity=".18"/>
 <path d="M54 54H946V1366H54Z" fill="none" stroke="#927b55" stroke-opacity=".55" stroke-width="1.15"/>
 <path d="M66 66H934V1354H66Z" fill="none" stroke="#927b55" stroke-opacity=".2" stroke-width=".8"/>
 <path d="M54 96V54H96M904 54H946V96M54 1324V1366H96M904 1366H946V1324" fill="none" stroke="#b49a6c" stroke-width="1.5" stroke-opacity=".7"/>
