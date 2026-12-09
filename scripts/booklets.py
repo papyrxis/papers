@@ -496,7 +496,7 @@ def _ensure_signal_and_entropy_assets() -> bool:
         if asset.is_file():
             data = asset.read_bytes()
             valid = (
-                data.startswith(b"\\xff\\xd8\\xff")
+                data.startswith(b"\xff\xd8\xff")
                 and item["min_bytes"] <= len(data) <= item["max_bytes"]
                 and (item["sha1"] is None or hashlib.sha1(data).hexdigest() == item["sha1"])
             )
@@ -515,7 +515,7 @@ def _ensure_signal_and_entropy_assets() -> bool:
             data = temporary.read_bytes()
             digest = hashlib.sha1(data).hexdigest()
             if (
-                not data.startswith(b"\\xff\\xd8\\xff")
+                not data.startswith(b"\xff\xd8\xff")
                 or not item["min_bytes"] <= len(data) <= item["max_bytes"]
                 or (item["sha1"] is not None and digest != item["sha1"])
             ):
