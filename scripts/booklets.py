@@ -489,7 +489,7 @@ def _ensure_educational_photo_assets() -> bool:
         ("tree-rings-v2.jpg", "https://images.pexels.com/photos/37308882/pexels-photo-37308882.jpeg?auto=compress&cs=tinysrgb&w=1800", 120_000, 2_500_000),
         ("dna-double-helix-v2.jpg", "https://upload.wikimedia.org/wikipedia/commons/1/13/DNA_Double_Helix_by_NHGRI.jpg", 200_000, 2_000_000),
         ("peirce-icon-dog-v2.jpg", "https://images.pexels.com/photos/37716132/pexels-photo-37716132.jpeg?auto=compress&cs=tinysrgb&w=1400", 100_000, 2_000_000),
-        ("peirce-index-smoke-v2.jpg", "https://images.pexels.com/photos/36245017/pexels-photo-36245017.jpeg?auto=compress&cs=tinysrgb&w=1400", 100_000, 2_000_000),
+        ("peirce-index-smoke-v3.jpg", "https://images.pexels.com/photos/8380585/pexels-photo-8380585.jpeg?auto=compress&cs=tinysrgb&w=1800", 100_000, 2_500_000),
         ("peirce-symbol-stop-sign-v2.jpg", "https://images.pexels.com/photos/4061973/pexels-photo-4061973.jpeg?auto=compress&cs=tinysrgb&w=1400", 100_000, 2_000_000),
         ("analog-oscilloscope-v2.jpg", "https://images.pexels.com/photos/7858253/pexels-photo-7858253.jpeg?auto=compress&cs=tinysrgb&w=1800", 120_000, 2_500_000),
         ("digital-oscilloscope-v2.jpg", "https://upload.wikimedia.org/wikipedia/commons/f/f0/Digital_oscilloscope.jpg", 100_000, 300_000),
