@@ -443,7 +443,7 @@ def _request_bytes(url: str, timeout: int = 60) -> bytes:
         headers={
             "User-Agent": "papyrxis-papers/1.0 (https://github.com/papyrxis/papers)",
             "Accept": "image/png,image/jpeg,image/webp,application/json,*/*",
-            "Referer": "https://digital.sciencehistory.org/works/skau3rn",
+            "Referer": ("https://digital.sciencehistory.org/works/skau3rn"\n                        if "digital.sciencehistory.org" in url\n                        else "https://commons.wikimedia.org/"),
         },
     )
     with urllib.request.urlopen(request, timeout=timeout) as response:
@@ -494,7 +494,7 @@ def _ensure_visual_assets() -> bool:
     image_dir = SHARED_DIR / "images"
     image_dir.mkdir(parents=True, exist_ok=True)
     assets = [
-        ("hippocampus-location.jpg", "https://neurorehabilitering.kk.dk/sites/default/files/styles/4_3_696px/public/2021-03/hippocampus_800x500.png?itok=unYFrn_n", 600, 400),
+        ("hippocampus-location.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Hippocampus.svg/960px-Hippocampus.svg.png", 600, 400),
         ("photo-51.jpg", "https://digital.sciencehistory.org/downloads/deriv/f3120uz/download_medium", 1100, 1100),
         ("schrodinger-portrait.jpg", "https://upload.wikimedia.org/wikipedia/commons/0/0c/Erwin_Schr%C3%B6dinger_profile.jpg", 1000, 1300),
         ("dna-double-helix.jpg", "https://upload.wikimedia.org/wikipedia/commons/1/13/DNA_Double_Helix_by_NHGRI.jpg", 1100, 800),
