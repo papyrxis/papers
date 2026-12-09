@@ -7,10 +7,9 @@
 
 \vspace{0.9em}
 
-\textbf{نویسنده:}  \BookletAuthor\ (\lr{\BookletAuthorHandle})\\
+\textbf{نویسنده:}  \BookletAuthor\ifdefempty{\BookletAuthorHandle}{}{\ (\lr{\BookletAuthorHandle})}\\
 \textbf{تماس:}     \href{mailto:\BookletEmail}{\lr{\BookletEmail}}\\
-\textbf{مجموعه:}   \textit{آرلیز: صفر تا بیت}،
-                   کتابچه‌ی شماره‌ی~\BookletNumber\\
+\textbf{مجموعه:}   \textit{آرلیز}، کتابچه‌ی شماره‌ی~\BookletNumber\\
 \textbf{ویرایش:}   \BookletEdition\\
 \ifthenelse{\equal{\BookletISBN}{}}{%
   \textbf{شابک:} --- {\color{textsecondary}(برای این نسخه تخصیص نیافته است)}\\
