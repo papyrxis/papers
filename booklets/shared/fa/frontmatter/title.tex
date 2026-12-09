@@ -7,7 +7,13 @@
 
 \vspace{1.5cm}
 
-{\bfseries\Huge\color{primary}\BookletTitle\par}
+{\bfseries\Huge\color{primary}%
+\ifcsname BookletTitleDisplay\endcsname
+  \BookletTitleDisplay
+\else
+  \BookletTitle
+\fi
+\par}
 
 \vspace{0.8cm}
 \textcolor{accent}{\rule{0.35\textwidth}{1.2pt}}

@@ -16,6 +16,42 @@
   backref=false
 ]{biblatex}
 \usepackage{xstring} 
+
+% Use per-work short titles in repeated notes when the bibliography entry
+% provides one. This keeps works by the same author distinguishable
+% (for example, Aristotle's *Poetics* and *De Anima*) while preserving
+% the existing verbose-note fallback for entries without shorttitle.
+\renewbibmacro*{footcite:note}{%
+  \ifnameundef{labelname}
+    {\printfield{label}}
+    {\printnames{labelname}}%
+  \iffieldundef{shorttitle}
+    {\ifsingletitle
+       {}
+       {\setunit*{\printdelim{nametitledelim}}%
+        \printfield[title]{labeltitle}}}
+    {\setunit*{\printdelim{nametitledelim}}%
+     \printfield[title]{shorttitle}}%
+  \setunit*{\addcomma\space}%
+  \printtext{%
+    \bibstring{seenote}\addnbspace
+    \ref{cbx@\csuse{cbx@f@\thefield{entrykey}}}%
+    \iftoggle{cbx:pageref}
+      {\ifsamepage{\the\value{instcount}}
+                  {\csuse{cbx@f@\thefield{entrykey}}}
+         {}
+         {\addcomma\space\bibstring{page}\addnbspace
+          \pageref{cbx@\csuse{cbx@f@\thefield{entrykey}}}}}
+      {}}}
+
+\renewbibmacro*{cite:short}{%
+  \printnames{labelname}%
+  \setunit*{\printdelim{nametitledelim}}%
+  \printtext[bibhyperlink]{%
+    \iffieldundef{shorttitle}
+      {\printfield[citetitle]{labeltitle}}
+      {\printfield[citetitle]{shorttitle}}}}
+
 \renewcommand{\footnotesize}{\small}
 \renewcommand{\footnoterule}{%
   \kern -3pt

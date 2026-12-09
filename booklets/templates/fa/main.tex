@@ -6,8 +6,10 @@
 \input{../../../configs/boxes}
 
 \input{meta}
-\usepackage[a5paper,margin=2.2cm,headheight=22pt]{geometry}
+\usepackage[a5paper,margin=2.2cm,headheight=36pt]{geometry}
 \usepackage{microtype}
+\usepackage{etoolbox}
+\usepackage{needspace}
 \emergencystretch=3em
 \tolerance=4000
 \hbadness=4000
@@ -58,6 +60,17 @@
 \renewcommand{\footerfont}{\scriptsize}
 \renewcommand{\pagenumberfont}{\bfseries\small}
 
+% Start every top-level section at the top of a fresh page.
+% Explicit \newpage commands in chapter sources are intentionally preserved.
+\pretocmd{\section}{\ifdim\pagetotal>0pt\clearpage\fi}{}{% 
+  \PackageWarningNoLine{booklet}{Could not patch section page-break behavior}%
+}
+
+% Keep lower-level headings with the text that follows them.
+\pretocmd{\subsection}{\Needspace{5\baselineskip}}{}{}
+\pretocmd{\subsubsection}{\Needspace{4\baselineskip}}{}{}
+
+
 \renewcommand{\sffamily}{\fontfamily{\rmdefault}\selectfont}
 \AtEveryBibitem{%
   \iffieldequalstr{langid}{farsi}{}{\setLTR}%
@@ -73,15 +86,13 @@
 \input{../../shared/fa/frontmatter/copyright}
 \input{../../shared/fa/backmatter/about-author}
 \tableofcontents
-\input{../../shared/fa/frontmatter/how-to-read}
+\InputIfFileExists{frontmatter/how-to-read}{}{\input{../../shared/fa/frontmatter/how-to-read}}
 \input{frontmatter/preface}
 
 \mainmatter
 \mainmatterpagenumber
-% Per-booklet chapters:
-\input{chapters/chapter01}
-\input{chapters/chapter02}
-\input{chapters/chapter03}
+% Per-booklet chapters (generated from the edition config):
+@CHAPTERS@
 
 \renewcommand{\appendixname}{پیوست}
 \appendix
@@ -95,7 +106,8 @@
 \input{backmatter/further-reading}
 \input{backmatter/glossary}
 \input{../../shared/fa/backmatter/about-arliz}
-\input{backmatter/colophon}
 \input{backmatter/conclusion}
+\input{backmatter/reader-reflection}
+\input{backmatter/colophon}
 
 \end{document}

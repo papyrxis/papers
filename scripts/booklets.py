@@ -18,7 +18,7 @@ by its own config file:
     configs/booklets/<slug>-en.conf
     configs/booklets/<slug>-fa.conf
 
-Target selectors accept "<slug>:<lang>" (e.g. "01-what-data-is...:fa"),
+Target selectors accept "<slug>:<lang>" (e.g. "01-data-and-the-physical...:fa"),
 a bare numeric index into the combined list shown by `list`, or "all".
 
 main.tex and meta.tex under booklets/<slug>/<lang>/ are GENERATED on every

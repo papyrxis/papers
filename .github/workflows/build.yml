@@ -27,7 +27,9 @@ permissions:
 jobs:
   publications:
     name: Build publications and bilingual resumes
-    runs-on: ubuntu-latest
+    # Keep the build on a stable LTS runner; ubuntu-latest moved to 26.04 and
+    # changed the APT mirror/package set during the previous build.
+    runs-on: ubuntu-24.04
     timeout-minutes: 90
     outputs:
       publications-artifact: ${{ steps.set-publication-name.outputs.name }}
@@ -93,18 +95,51 @@ jobs:
         uses: actions/cache@v4
         with:
           path: /var/cache/apt/archives/*.deb
-          key: papers-apt-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.ci/locks/ubuntu-packages.lock') }}
+          key: papers-apt-ubuntu-24.04-${{ runner.arch }}-${{ hashFiles('.ci/locks/ubuntu-packages.lock') }}
           restore-keys: |
-            papers-apt-${{ runner.os }}-${{ runner.arch }}-
+            papers-apt-ubuntu-24.04-${{ runner.arch }}-
 
       - name: Install locked Ubuntu build dependencies
+        timeout-minutes: 45
         shell: bash
         run: |
           set -euo pipefail
+          export DEBIAN_FRONTEND=noninteractive
           mapfile -t packages < <(grep -Ev '^[[:space:]]*(#|$)' .ci/locks/ubuntu-packages.lock)
           test "${#packages[@]}" -gt 0
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends "${packages[@]}"
+          printf 'Installing %s locked Ubuntu packages.\n' "${#packages[@]}"
+
+          # Keep APT output visible. Bound index refresh and package installation
+          # separately so mirror or network stalls fail with an actionable log.
+          # GitHub-hosted Ubuntu runners may select azure.archive.ubuntu.com,
+          # which has served TeX Live archives at extremely low throughput.
+          # Remove it from the runner's mirror list so APT selects the fallback.
+          mirror_list=/etc/apt/apt-mirrors.txt
+          if [[ -f "$mirror_list" ]]; then
+            echo "APT mirror list before fallback:"
+            cat "$mirror_list"
+            sudo sed -i '/azure[.]archive[.]ubuntu[.]com/d' "$mirror_list"
+            echo "APT mirror list after fallback:"
+            cat "$mirror_list"
+          else
+            echo "Runner mirror list not found; leaving configured APT sources unchanged."
+          fi
+          echo "Updating APT indexes..."
+          sudo timeout --signal=TERM --kill-after=30s 12m apt-get \
+            -o Acquire::Retries=3 \
+            -o Acquire::http::Timeout=30 \
+            -o Acquire::https::Timeout=30 \
+            -o DPkg::Lock::Timeout=60 \
+            update
+
+          echo "Installing locked package set..."
+          sudo timeout --signal=TERM --kill-after=30s 30m apt-get \
+            -o Acquire::Retries=3 \
+            -o Acquire::http::Timeout=30 \
+            -o Acquire::https::Timeout=30 \
+            -o DPkg::Lock::Timeout=60 \
+            -o Dpkg::Use-Pty=0 \
+            install -y --no-install-recommends "${packages[@]}"
           fc-cache -f
 
       - name: Cache Python package downloads
