@@ -446,7 +446,7 @@ def _request_bytes(url: str, timeout: int = 60) -> bytes:
             "Referer": (
                 "https://digital.sciencehistory.org/works/skau3rn"
                 if "digital.sciencehistory.org" in url
-                else "https://commons.wikimedia.org/",
+                else "https://commons.wikimedia.org/"
             ),
         },
     )
