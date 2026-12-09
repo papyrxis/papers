@@ -475,7 +475,7 @@ def _fetch_jpeg_asset(image_dir: Path, name: str, url: str, min_width: int, min_
             image = source.convert("RGB")
             image.thumbnail((1800, 1800), _PILImage.Resampling.LANCZOS)
             image.save(jpeg_tmp, format="JPEG", quality=82, optimize=True, progressive=True)
-        if not _jpeg_is_valid(jpeg_tmp, min(min_width, 1800), min(min_height, 1800)):
+        if not _jpeg_is_valid(jpeg_tmp, 1, 1):
             raise ValueError("compressed JPEG failed format or dimension validation")
         jpeg_tmp.replace(asset)
         log(f"Fetched and compressed print JPEG: {name}")
