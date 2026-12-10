@@ -79,7 +79,6 @@
 \pretocmd{\subsection}{\Needspace{5\baselineskip}}{}{}
 \pretocmd{\subsubsection}{\Needspace{4\baselineskip}}{}{}
 
-
 \renewcommand{\sffamily}{\fontfamily{\rmdefault}\selectfont}
 \AtEveryBibitem{%
   \iffieldequalstr{langid}{farsi}{}{\setLTR}%
@@ -90,7 +89,7 @@
 \frontmatter
 \frontmatterpagenumber
 \input{../../shared/cover/cover}
-\BookletCover{frontmatter/cover}
+\BookletCoverWithTOC{frontmatter/cover}{جلد}
 \input{../../shared/fa/frontmatter/title}
 \input{../../shared/fa/frontmatter/copyright}
 \input{../../shared/fa/backmatter/about-author}
