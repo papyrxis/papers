@@ -13,23 +13,11 @@ permissions:
   contents: write
 
 jobs:
-  build:
-    name: Build publications
-    uses: ./.github/workflows/build.yml
-    with:
-      version: latest-pre-release
-      build_resumes: true
-
-  publish:
-    name: Publish rolling pre-release
-    needs: build
+  verify-release-token:
+    name: Verify release token
     runs-on: ubuntu-latest
-    # Builds can proceed independently; serialize only the mutable rolling release.
-    concurrency:
-      group: rolling-pre-release-${{ github.repository }}
-      cancel-in-progress: false
     steps:
-      - name: Verify release token
+      - name: Check RELEASE_TOKEN secret
         env:
           RELEASE_TOKEN: ${{ secrets.RELEASE_TOKEN }}
         shell: bash
@@ -39,6 +27,23 @@ jobs:
             exit 1
           fi
 
+  build:
+    needs: verify-release-token
+    name: Build publications
+    uses: ./.github/workflows/build.yml
+    with:
+      version: latest-pre-release
+      build_resumes: true
+
+  publish:
+    name: Publish rolling pre-release
+    needs: [verify-release-token, build]
+    runs-on: ubuntu-latest
+    # Builds can proceed independently; serialize only the mutable rolling release.
+    concurrency:
+      group: rolling-pre-release-${{ github.repository }}
+      cancel-in-progress: false
+    steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
