@@ -18,7 +18,7 @@ by its own config file:
     configs/booklets/<slug>-en.conf
     configs/booklets/<slug>-fa.conf
 
-Target selectors accept "<slug>:<lang>" (e.g. "01-what-data-is...:fa"),
+Target selectors accept "<slug>:<lang>" (e.g. "01-data-and-the-physical...:fa"),
 a bare numeric index into the combined list shown by `list`, or "all".
 
 main.tex and meta.tex under booklets/<slug>/<lang>/ are GENERATED on every
@@ -30,12 +30,18 @@ only to change something ALL booklets in that language share.
 
 from __future__ import annotations
 
+import hashlib
+import json
 import re
 import shutil
 import subprocess
 import sys
+import urllib.request
 from datetime import datetime, timezone
+from io import BytesIO
 from pathlib import Path
+
+from PIL import Image as _PILImage
 
 import shutil as _shutil
 _RSVG = _shutil.which("rsvg-convert")
@@ -431,6 +437,83 @@ def _generate_booklet_tex(slug: str, lang: str) -> None:
 
 # ── build ─────────────────────────────────────────────────────────────────────
 
+def _request_bytes(url: str, timeout: int = 60) -> bytes:
+    request = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": "papyrxis-papers/1.0 (https://github.com/papyrxis/papers)",
+            "Accept": "image/png,image/jpeg,image/webp,application/json,*/*",
+            "Referer": (
+                "https://digital.sciencehistory.org/works/skau3rn"
+                if "digital.sciencehistory.org" in url
+                else "https://commons.wikimedia.org/"
+            ),
+        },
+    )
+    with urllib.request.urlopen(request, timeout=timeout) as response:
+        return response.read()
+
+
+def _jpeg_is_valid(path: Path, min_width: int, min_height: int) -> bool:
+    try:
+        with _PILImage.open(path) as image:
+            if image.format != "JPEG" or image.width < min_width or image.height < min_height:
+                return False
+            image.verify()
+        return True
+    except Exception:
+        return False
+
+
+def _fetch_jpeg_asset(image_dir: Path, name: str, url: str, min_width: int, min_height: int) -> bool:
+    """Download a photographic asset, downsample it for print, and store it as compact JPEG."""
+    asset = image_dir / name
+    if asset.is_file() and _jpeg_is_valid(asset, min_width, min_height):
+        return True
+    jpeg_tmp = asset.with_suffix(".jpg.tmp")
+    try:
+        source_data = _request_bytes(url)
+        with _PILImage.open(BytesIO(source_data)) as source:
+            source.load()
+            if source.width < min_width or source.height < min_height:
+                raise ValueError(f"image is only {source.width}x{source.height}; minimum is {min_width}x{min_height}")
+            image = source.convert("RGB")
+            image.thumbnail((1800, 1800), _PILImage.Resampling.LANCZOS)
+            image.save(jpeg_tmp, format="JPEG", quality=82, optimize=True, progressive=True)
+        if not _jpeg_is_valid(jpeg_tmp, 1, 1):
+            raise ValueError("compressed JPEG failed format or dimension validation")
+        jpeg_tmp.replace(asset)
+        log(f"Fetched and compressed print JPEG: {name}")
+        return True
+    except Exception as exc:
+        jpeg_tmp.unlink(missing_ok=True)
+        warn(f"Could not prepare JPEG image {name}: {exc}")
+        return False
+    finally:
+        jpeg_tmp.unlink(missing_ok=True)
+
+
+def _ensure_visual_assets() -> bool:
+    """Fetch print-suitable photographs and compress them to keep the PDF lightweight."""
+    image_dir = SHARED_DIR / "images"
+    image_dir.mkdir(parents=True, exist_ok=True)
+    assets = [
+        ("hippocampus-location.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Hippocampus.svg/960px-Hippocampus.svg.png", 600, 400),
+        ("photo-51.jpg", "https://digital.sciencehistory.org/downloads/deriv/f3120uz/download_medium", 1100, 1100),
+        ("schrodinger-portrait.jpg", "https://upload.wikimedia.org/wikipedia/commons/0/0c/Erwin_Schr%C3%B6dinger_profile.jpg", 1000, 1300),
+        ("dna-double-helix.jpg", "https://upload.wikimedia.org/wikipedia/commons/1/13/DNA_Double_Helix_by_NHGRI.jpg", 1100, 800),
+        ("ponderosa-pine.jpg", "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/images/Dendro%201.jpg", 900, 600),
+        ("tree-rings.jpg", "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/images/BQA05FS-Pano_forweb.jpg", 1000, 500),
+        ("oscilloscope-analog-device.jpg", "https://upload.wikimedia.org/wikipedia/commons/e/ef/Analog_Oscilloscope_Philips_PM3267.jpg", 2500, 1200),
+        ("oscilloscope-analog-trace.jpg", "https://upload.wikimedia.org/wikipedia/commons/5/52/1tt.jpg", 2200, 1200),
+        ("oscilloscope-digital-device.jpg", "https://upload.wikimedia.org/wikipedia/commons/3/33/Modern_Digital_Oscilloscope.jpg", 1800, 1300),
+        ("oscilloscope-digital-trace.jpg", "https://upload.wikimedia.org/wikipedia/commons/e/ed/Digital_Oscilloscope.jpg", 1700, 1200),
+    ]
+    for name, url, min_width, min_height in assets:
+        if not _fetch_jpeg_asset(image_dir, name, url, min_width, min_height):
+            return False
+    return True
+
 def _build_one_edition(slug: str, lang: str) -> bool:
     conf_path = CONFIGS_BOOKLETS / f"{slug}-{lang}.conf"
     booklet_lang_dir = BOOKLETS_DIR / slug / lang
@@ -441,6 +524,10 @@ def _build_one_edition(slug: str, lang: str) -> bool:
     if not booklet_lang_dir.exists():
         warn(f"Booklet directory not found: {booklet_lang_dir}")
         return False
+
+    if slug == "01-data-and-the-physical-world-from-meaning-to-realization" and lang == "fa":
+        if not _ensure_visual_assets():
+            return False
 
     log(f"[{slug}:{lang}] generate main.tex + meta.tex")
     _generate_booklet_tex(slug, lang)

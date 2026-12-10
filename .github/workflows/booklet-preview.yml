@@ -1,0 +1,241 @@
+name: Persian Booklet Preview
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/booklet-preview.yml"
+      - "booklets/01-data-and-the-physical-world-from-meaning-to-realization/**"
+      - "booklets/shared/**"
+      - "workspace.yml"
+      - "configs/**"
+      - "scripts/**"
+      - "Makefile"
+      - ".ci/locks/go-tools.lock"
+      - ".ci/locks/python-requirements.lock"
+      - ".ci/locks/ubuntu-packages.lock"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fa-booklet-preview-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    name: Build Persian booklet PDF
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: .ci/locks/python-requirements.lock
+
+      - name: Install locked Python build dependencies
+        run: python -m pip install --disable-pip-version-check -r .ci/locks/python-requirements.lock
+
+      - name: Preserve downloaded APT packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo rm -f /etc/apt/apt.conf.d/docker-clean
+          printf '%s\n' 'APT::Keep-Downloaded-Packages "true";' | sudo tee /etc/apt/apt.conf.d/keep-cache >/dev/null
+          sudo install -d -m 0755 /var/cache/apt/archives/partial
+          sudo chown -R "$(id -u):$(id -g)" /var/cache/apt/archives
+
+      - name: Cache Persian preview APT packages
+        uses: actions/cache@v4
+        with:
+          path: /var/cache/apt/archives/*.deb
+          key: papers-apt-ubuntu-24.04-${{ runner.arch }}-${{ hashFiles('.ci/locks/ubuntu-packages.lock') }}
+          restore-keys: |
+            papers-apt-ubuntu-24.04-${{ runner.arch }}-
+
+      - name: Install minimal Persian XeLaTeX toolchain
+        timeout-minutes: 30
+        shell: bash
+        run: |
+          set -euo pipefail
+          export DEBIAN_FRONTEND=noninteractive
+
+          # GitHub-hosted Ubuntu runners may select azure.archive.ubuntu.com,
+          # which has served TeX Live archives at extremely low throughput.
+          # Remove it from the runner's mirror list so APT selects the fallback.
+          mirror_list=/etc/apt/apt-mirrors.txt
+          if [[ -f "$mirror_list" ]]; then
+            echo "APT mirror list before fallback:"
+            cat "$mirror_list"
+            sudo sed -i '/azure[.]archive[.]ubuntu[.]com/d' "$mirror_list"
+            echo "APT mirror list after fallback:"
+            cat "$mirror_list"
+          else
+            echo "Runner mirror list not found; leaving configured APT sources unchanged."
+          fi
+          echo "Updating APT indexes..."
+          sudo timeout --signal=TERM --kill-after=30s 8m apt-get \
+            -o Acquire::Retries=3 \
+            -o Acquire::http::Timeout=30 \
+            -o Acquire::https::Timeout=30 \
+            -o DPkg::Lock::Timeout=60 \
+            update
+
+          packages=(
+            biber
+            build-essential
+            cmake
+            fonts-freefont-ttf
+            fonts-vazirmatn
+            git
+            librsvg2-bin
+            latexmk
+            make
+            poppler-utils
+            texlive-bibtex-extra
+            texlive-fonts-recommended
+            texlive-lang-arabic
+            texlive-latex-extra
+            texlive-latex-recommended
+            texlive-pictures
+            texlive-xetex
+          )
+
+          printf 'Installing %s packages: %s\n' "${#packages[@]}" "${packages[*]}"
+          sudo timeout --signal=TERM --kill-after=30s 20m apt-get \
+            -o Acquire::Retries=3 \
+            -o Acquire::http::Timeout=30 \
+            -o Acquire::https::Timeout=30 \
+            -o DPkg::Lock::Timeout=60 \
+            -o Dpkg::Use-Pty=0 \
+            install -y --no-install-recommends "${packages[@]}"
+
+          sudo fc-cache -f
+          command -v xelatex
+          command -v latexmk
+          command -v biber
+          command -v pdfinfo
+          test -f /usr/share/fonts/truetype/vazirmatn/Vazirmatn-Regular.ttf
+          test -f /usr/share/fonts/truetype/freefont/FreeSerif.ttf
+
+      - name: Build m-mdy-m/log.c
+        shell: bash
+        run: |
+          set -euo pipefail
+          source .ci/locks/go-tools.lock
+          : "${LOG_C_VERSION:?LOG_C_VERSION is required in .ci/locks/go-tools.lock}"
+          git clone --depth 1 --branch "$LOG_C_VERSION" https://github.com/m-mdy-m/log.c.git "$RUNNER_TEMP/mmlog"
+          cmake -S "$RUNNER_TEMP/mmlog" -B "$RUNNER_TEMP/mmlog/build" \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_INSTALL_PREFIX="$RUNNER_TEMP/mmlog/install" \
+            -DBUILD_SHARED_LIBS=ON \
+            -DM_MDY_M_LOG_BUILD_TESTS=OFF \
+            -DM_MDY_M_LOG_BUILD_EXAMPLES=OFF
+          cmake --build "$RUNNER_TEMP/mmlog/build" --parallel 2
+          cmake --install "$RUNNER_TEMP/mmlog/build"
+          library="$(find "$RUNNER_TEMP/mmlog/install" -type f -name 'libm-mdy-m-log.so*' -print -quit)"
+          test -n "$library"
+          echo "M_MDY_M_LOG_LIBRARY=$library" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=$(dirname "$library"):${LD_LIBRARY_PATH:-}" >> "$GITHUB_ENV"
+
+      - name: Build only the Persian booklet
+        env:
+          PROJECT_VERSION: ${{ github.sha }}
+          BUILD_DATE: ${{ github.run_started_at }}
+          LC_ALL: C.UTF-8
+        shell: bash
+        run: |
+          set -uo pipefail
+          if ! make booklet SLUG=01-data-and-the-physical-world-from-meaning-to-realization LANG=fa; then
+            echo "::group::XeLaTeX error details"
+            log_file="build/01-data-and-the-physical-world-from-meaning-to-realization/fa/Mamashli-Data-and-the-Physical-World-FA.log"
+            if [[ -s "$log_file" ]]; then
+              echo "TeX errors and surrounding context:"
+              grep -n -B 8 -A 18 -E '^!|LaTeX Error:|Package .* Error:|Emergency stop|Fatal error|Undefined control sequence|Missing number|Runaway argument' "$log_file" || true
+              echo
+              echo "Last 120 lines of the TeX log:"
+              tail -n 120 "$log_file"
+            else
+              echo "Expected TeX log not found at: $log_file"
+              find build/01-data-and-the-physical-world-from-meaning-to-realization -maxdepth 3 -type f -print 2>/dev/null || true
+            fi
+            echo "::endgroup::"
+            exit 1
+          fi
+          test -s build/01-data-and-the-physical-world-from-meaning-to-realization/fa/Mamashli-Data-and-the-Physical-World-FA.pdf
+
+      - name: Verify Persian edition sources and references
+        shell: bash
+        run: |
+          set -euo pipefail
+          output_dir="build/01-data-and-the-physical-world-from-meaning-to-realization/fa"
+          fls_file="$output_dir/Mamashli-Data-and-the-Physical-World-FA.fls"
+          log_file="$output_dir/Mamashli-Data-and-the-Physical-World-FA.log"
+          test -s "$fls_file"
+          test -s "$log_file"
+
+          # The fourth chapter and edition-specific guide must be actual TeX inputs,
+          # not merely files present in the repository.
+          grep -Fq "/fa/chapters/chapter04.tex" "$fls_file" || {
+            echo "chapter04.tex was not included in the Persian PDF build." >&2
+            exit 1
+          }
+          grep -Fq "/fa/frontmatter/how-to-read.tex" "$fls_file" || {
+            echo "The edition-specific reading guide was not included in the PDF build." >&2
+            exit 1
+          }
+
+          # Do not publish a PDF while LaTeX still reports unresolved references
+          # or citations after latexmk has completed its passes.
+          if grep -En 'LaTeX Warning: Reference .* undefined|LaTeX Warning: Citation .* undefined|There were undefined references' "$log_file"; then
+            echo "Unresolved references or citations remain in the Persian PDF." >&2
+            exit 1
+          fi
+
+      - name: Upload Persian TeX diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: booklet-01-fa-tex-diagnostics-${{ github.run_id }}
+          path: |
+            build/01-data-and-the-physical-world-from-meaning-to-realization/fa/*.log
+            build/01-data-and-the-physical-world-from-meaning-to-realization/fa/*.bcf
+            build/01-data-and-the-physical-world-from-meaning-to-realization/fa/*.blg
+            build/01-data-and-the-physical-world-from-meaning-to-realization/fa/*.fls
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Verify generated PDF
+        shell: bash
+        run: |
+          set -euo pipefail
+          pdf="build/01-data-and-the-physical-world-from-meaning-to-realization/fa/Mamashli-Data-and-the-Physical-World-FA.pdf"
+          test -s "$pdf"
+          pdfinfo "$pdf"
+          pages="$(pdfinfo "$pdf" | awk '/^Pages:/ {print $2}')"
+          test "${pages:-0}" -gt 0
+
+          # Every page, including the SVG-derived cover, must use the same
+          # physical page size so the PDF prints as one consistently sized booklet.
+          distinct_page_sizes="$(pdfinfo -f 1 -l "$pages" "$pdf" \
+            | awk '/^Page[[:space:]]+[0-9]+[[:space:]]+size:/ { sub(/^.*size:[[:space:]]*/, ""); print }' \
+            | sort -u | wc -l)"
+          if [ "$distinct_page_sizes" -ne 1 ]; then
+            echo "PDF pages have inconsistent physical sizes:" >&2
+            pdfinfo -f 1 -l "$pages" "$pdf" | grep -E '^Page[[:space:]]+[0-9]+[[:space:]]+size:' >&2
+            exit 1
+          fi
+
+      - name: Upload Persian booklet preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: booklet-01-fa-preview-${{ github.sha }}
+          path: build/01-data-and-the-physical-world-from-meaning-to-realization/fa/Mamashli-Data-and-the-Physical-World-FA.pdf
+          if-no-files-found: error
+          retention-days: 14

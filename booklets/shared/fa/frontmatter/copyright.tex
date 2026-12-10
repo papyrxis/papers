@@ -1,4 +1,6 @@
 \thispagestyle{empty}
+\phantomsection
+\addcontentsline{toc}{chapter}{شناسنامه و حقوق نشر}
 \vspace*{0.8cm}
 {\small\linespread{1.3}\selectfont
 
@@ -7,13 +9,12 @@
 
 \vspace{0.9em}
 
-\textbf{نویسنده:}  \BookletAuthor\ (\lr{\BookletAuthorHandle})\\
+\textbf{نویسنده:}  \BookletAuthor\ifdefempty{\BookletAuthorHandle}{}{ (\lr{\BookletAuthorHandle})}\\
 \textbf{تماس:}     \href{mailto:\BookletEmail}{\lr{\BookletEmail}}\\
-\textbf{مجموعه:}   \textit{آرلیز: صفر تا بیت}،
-                   کتابچه‌ی شماره‌ی~\BookletNumber\\
+\textbf{مجموعه:}   \textit{آرلیز}، کتابچه‌ی شماره‌ی~\BookletNumber\\
 \textbf{ویرایش:}   \BookletEdition\\
 \ifthenelse{\equal{\BookletISBN}{}}{%
-  \textbf{شابک:} --- {\color{textsecondary}(پس از انتشار نهایی تخصیص می‌یابد)}\\
+  \textbf{شابک:} --- {\color{textsecondary}(برای این نسخه تخصیص نیافته است)}\\
 }{%
   \textbf{شابک:} \lr{\BookletISBN}\\
 }%
@@ -44,7 +45,7 @@
 \textbf{محتوای شخص ثالث.}
 این اثر حاوی نقل‌قول‌ها و ارجاعاتی به آثار نویسندگان دیگر است.
 تمام نقل‌قول‌ها برای تفسیر علمی بازتولید شده‌اند؛ حق تکثیر هر قطعه‌ی
-نقل‌شده نزد صاحب اصلی آن باقی می‌ماند. مجوز \lr{CC~BY-SA~4.0} تنها
+نقل‌شده نزد صاحب اصلی آن باقی می‌ماند. مجوز \lr{CC BY-SA 4.0} تنها
 پوشش‌دهنده‌ی مشارکت اصیل نویسنده است، نه هیچ‌گونه محتوای شخص ثالث.
 آثار مارکس نقل‌شده در فصل یک در حوزه‌ی عمومی هستند. سایر آثار استناد‌شده
 در چهارچوب استفاده‌ی منصفانه برای تفسیر علمی به کار رفته‌اند و ارجاع

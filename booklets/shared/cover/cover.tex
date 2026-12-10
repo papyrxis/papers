@@ -4,7 +4,23 @@
   \includepdf[%
     pages=1,%
     pagecommand={\thispagestyle{empty}},%
-    fitpaper=true%
+    fitpaper=false%
+  ]{#1}%
+  \clearpage
+}
+
+% Add a linked table-of-contents entry on the imported cover page itself.
+\newcommand{\BookletCoverWithTOC}[2]{%
+  \clearpage
+  \thispagestyle{empty}%
+  \includepdf[%
+    pages=1,%
+    pagecommand={%
+      \thispagestyle{empty}%
+      \phantomsection%
+      \addcontentsline{toc}{chapter}{#2}%
+    },%
+    fitpaper=false%
   ]{#1}%
   \clearpage
 }
