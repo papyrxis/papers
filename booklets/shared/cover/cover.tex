@@ -8,3 +8,16 @@
   ]{#1}%
   \clearpage
 }
+
+% Include a front-cover page and add a linked entry to the table of contents.
+\newcommand{\BookletCoverWithTOC}[2]{%
+  \clearpage
+  \thispagestyle{empty}%
+  \includepdf[%
+    pages=1,%
+    pagecommand={\thispagestyle{empty}},%
+    fitpaper=false,%
+    addtotoc={1,chapter,0,{#2},booklet-cover}%
+  ]{#1}%
+  \clearpage
+}
