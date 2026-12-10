@@ -49,12 +49,13 @@
   BoldFont=Vazirmatn-Bold.ttf
 ]{Vazirmatn-Regular.ttf}
 
-% Keep hierarchical heading numbers in left-to-right order inside Persian text.
-% This preserves automatic chapter.section.subsection numbering in headings,
-% the table of contents, and cross-references.
-\renewcommand{\thesection}{\lr{\thechapter.\arabic{section}}}
-\renewcommand{\thesubsection}{\lr{\thechapter.\arabic{section}.\arabic{subsection}}}
-\renewcommand{\thesubsubsection}{\lr{\thechapter.\arabic{section}.\arabic{subsection}.\arabic{subsubsection}}}
+% Keep hierarchical heading numbers left-to-right in the Persian layout.
+% Apply this at the formatting layer: changing the counters themselves would
+% also alter figure/equation references and would not reliably fix bidi output.
+\makeatletter
+\renewcommand{\@seccntformat}[1]{\lr{\csname the#1\endcsname}\quad}
+\renewcommand{\numberline}[1]{\hb@xt@\@tempdima{\lr{#1}\hfil}}
+\makeatother
 \pdfstringdefDisableCommands{\def\lr#1{#1}}
 
 \providecommand{\frontmatterpagenumber}{}
