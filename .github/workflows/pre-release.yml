@@ -29,10 +29,22 @@ jobs:
       group: rolling-pre-release-${{ github.repository }}
       cancel-in-progress: false
     steps:
+      - name: Verify release token
+        env:
+          RELEASE_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+        shell: bash
+        run: |
+          if [[ -z "$RELEASE_TOKEN" ]]; then
+            echo "::error title=Missing RELEASE_TOKEN::Add a repository Actions secret named RELEASE_TOKEN with Contents:write and Workflows:write permissions. A classic PAT needs repo and workflow scopes."
+            exit 1
+          fi
+
       - name: Checkout
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          # GITHUB_TOKEN cannot update refs that introduce workflow-file changes.
+          token: ${{ secrets.RELEASE_TOKEN }}
 
       - name: Download publication PDFs
         uses: actions/download-artifact@v4
@@ -88,7 +100,7 @@ jobs:
 
       - name: Replace rolling pre-release
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
         run: |
           gh release delete latest-pre-release --yes 2>/dev/null || true
           gh release create latest-pre-release --title "Latest Papyrxis Publications build" --notes-file release_body.md --prerelease --target "${{ github.sha }}" dist/release-assets/*.pdf

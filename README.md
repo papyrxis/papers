@@ -96,6 +96,8 @@ skipped rather than failing every push to `main`.
 
 The reusable build workflow runs the Pipeline LaTeX preset, builds papers and booklets, and uploads a separate artifact for the English and Persian resumes after validating both as one-page PDFs. The rolling latest-pre-release includes both artifact sets; versioned stable releases consume publication PDFs only.
 
+The rolling pre-release workflow needs a repository Actions secret named `RELEASE_TOKEN` to move its tag when a commit changes files under `.github/workflows/`. Use a fine-grained personal access token scoped to this repository with **Contents: write** and **Workflows: write**, or a classic PAT with `repo` and `workflow` scopes. The workflow uses this token only in its publication job; the build job keeps the default `GITHUB_TOKEN`.
+
 ## Migration notes
 
 See docs/REPOSITORY-BOUNDARIES.md. Resume files are intentionally retained until the destination repository under m-mdy-m can be created and the transfer verified. No CV data is deleted by this refactor.
