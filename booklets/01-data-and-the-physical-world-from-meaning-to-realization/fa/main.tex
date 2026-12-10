@@ -49,6 +49,14 @@
   BoldFont=Vazirmatn-Bold.ttf
 ]{Vazirmatn-Regular.ttf}
 
+% Keep hierarchical heading numbers in left-to-right order inside Persian text.
+% This preserves automatic chapter.section.subsection numbering in headings,
+% the table of contents, and cross-references.
+\renewcommand{\thesection}{\lr{\thechapter.\arabic{section}}}
+\renewcommand{\thesubsection}{\lr{\thechapter.\arabic{section}.\arabic{subsection}}}
+\renewcommand{\thesubsubsection}{\lr{\thechapter.\arabic{section}.\arabic{subsection}.\arabic{subsubsection}}}
+\pdfstringdefDisableCommands{\def\lr#1{#1}}
+
 \providecommand{\frontmatterpagenumber}{}
 \providecommand{\mainmatterpagenumber}{}
 
