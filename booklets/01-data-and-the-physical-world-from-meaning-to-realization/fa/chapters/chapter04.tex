@@ -335,14 +335,14 @@ f_s>2f_{\max}.
   }
   \draw[genixblue,very thick,smooth,domain=0:10,samples=300]
     plot (\x,{sin(324*\x)});
-  \draw[genixamber,dashed,very thick,smooth,domain=0:10,samples=300]
+  \draw[dikwamber,dashed,very thick,smooth,domain=0:10,samples=300]
     plot (\x,{-sin(36*\x)});
   \foreach \n in {0,...,10} {
     \pgfmathsetmacro{\samplevalue}{-sin(36*\n)}
     \fill[genixcoral] (\n,\samplevalue) circle (2.4pt);
   }
   \node[anchor=west,font=\scriptsize,genixblue] at (0.25,1.37) {سیگنال اصلی: ۹۰۰ هرتز};
-  \node[anchor=west,font=\scriptsize,genixamber] at (4.1,1.37) {موج هم‌ارز در نمونه‌ها: ۱۰۰ هرتز};
+  \node[anchor=west,font=\scriptsize,dikwamber] at (4.1,1.37) {موج هم‌ارز در نمونه‌ها: ۱۰۰ هرتز};
   \node[anchor=west,font=\scriptsize,genixcoral] at (7.4,1.37) {نمونه‌ها};
 \end{tikzpicture}
 \caption{نمونه‌برداری سیگنال ۹۰۰ هرتز با نرخ ۱۰۰۰ نمونه بر ثانیه. نقاط نمونه‌برداری‌شده دقیقاً روی موجی با فرکانس ۱۰۰ هرتز و فازِ معکوس قرار می‌گیرند؛ از روی همین نمونه‌ها به‌تنهایی نمی‌توان سیگنال اصلی را از موج هم‌نما تشخیص داد.}
