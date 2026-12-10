@@ -9,15 +9,18 @@
   \clearpage
 }
 
-% Include a front-cover page and add a linked entry to the table of contents.
+% Add a linked table-of-contents entry on the imported cover page itself.
 \newcommand{\BookletCoverWithTOC}[2]{%
   \clearpage
   \thispagestyle{empty}%
   \includepdf[%
     pages=1,%
-    pagecommand={\thispagestyle{empty}},%
-    fitpaper=false,%
-    addtotoc={1,chapter,0,{#2},booklet-cover}%
+    pagecommand={%
+      \thispagestyle{empty}%
+      \phantomsection%
+      \addcontentsline{toc}{chapter}{#2}%
+    },%
+    fitpaper=false%
   ]{#1}%
   \clearpage
 }
