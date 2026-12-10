@@ -1,4 +1,4 @@
-name: Persian Booklet Preview
+name: Bilingual Booklet Preview
 
 on:
   pull_request:
@@ -20,12 +20,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: fa-booklet-preview-${{ github.event.pull_request.number || github.ref }}
+  group: bilingual-booklet-preview-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
   preview:
-    name: Build Persian booklet PDF
+    name: Build English and Persian booklet PDFs
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
@@ -51,7 +51,7 @@ jobs:
           sudo install -d -m 0755 /var/cache/apt/archives/partial
           sudo chown -R "$(id -u):$(id -g)" /var/cache/apt/archives
 
-      - name: Cache Persian preview APT packages
+      - name: Cache bilingual preview APT packages
         uses: actions/cache@v4
         with:
           path: /var/cache/apt/archives/*.deb
@@ -117,6 +117,7 @@ jobs:
             install -y --no-install-recommends "${packages[@]}"
 
           sudo fc-cache -f
+          command -v pdflatex
           command -v xelatex
           command -v latexmk
           command -v biber
@@ -144,31 +145,55 @@ jobs:
           echo "M_MDY_M_LOG_LIBRARY=$library" >> "$GITHUB_ENV"
           echo "LD_LIBRARY_PATH=$(dirname "$library"):${LD_LIBRARY_PATH:-}" >> "$GITHUB_ENV"
 
-      - name: Build only the Persian booklet
+      - name: Build English and Persian booklet editions
         env:
           PROJECT_VERSION: ${{ github.sha }}
           BUILD_DATE: ${{ github.run_started_at }}
           LC_ALL: C.UTF-8
         shell: bash
         run: |
-          set -uo pipefail
-          if ! make booklet SLUG=01-data-and-the-physical-world-from-meaning-to-realization LANG=fa; then
-            echo "::group::XeLaTeX error details"
-            log_file="build/01-data-and-the-physical-world-from-meaning-to-realization/fa/Mamashli-Data-and-the-Physical-World-FA.log"
-            if [[ -s "$log_file" ]]; then
-              echo "TeX errors and surrounding context:"
-              grep -n -B 8 -A 18 -E '^!|LaTeX Error:|Package .* Error:|Emergency stop|Fatal error|Undefined control sequence|Missing number|Runaway argument' "$log_file" || true
-              echo
-              echo "Last 120 lines of the TeX log:"
-              tail -n 120 "$log_file"
-            else
-              echo "Expected TeX log not found at: $log_file"
-              find build/01-data-and-the-physical-world-from-meaning-to-realization -maxdepth 3 -type f -print 2>/dev/null || true
+          set -euo pipefail
+          for lang in en fa; do
+            case "$lang" in
+              en) output_name="Mamashli-Data-and-the-Physical-World-EN" ;;
+              fa) output_name="Mamashli-Data-and-the-Physical-World-FA" ;;
+            esac
+
+            if ! make booklet SLUG=01-data-and-the-physical-world-from-meaning-to-realization LANG="$lang"; then
+              echo "::group::${lang} TeX error details"
+              log_file="build/01-data-and-the-physical-world-from-meaning-to-realization/${lang}/${output_name}.log"
+              if [[ -s "$log_file" ]]; then
+                echo "TeX errors and surrounding context:"
+                grep -n -B 8 -A 18 -E '^!|LaTeX Error:|Package .* Error:|Emergency stop|Fatal error|Undefined control sequence|Missing number|Runaway argument' "$log_file" || true
+                echo
+                echo "Last 120 lines of the TeX log:"
+                tail -n 120 "$log_file"
+              else
+                echo "Expected TeX log not found at: $log_file"
+                find "build/01-data-and-the-physical-world-from-meaning-to-realization/${lang}" -maxdepth 1 -type f -print 2>/dev/null || true
+              fi
+              echo "::endgroup::"
+              exit 1
             fi
-            echo "::endgroup::"
+            test -s "build/01-data-and-the-physical-world-from-meaning-to-realization/${lang}/${output_name}.pdf"
+          done
+
+      - name: Verify English edition sources and references
+        shell: bash
+        run: |
+          set -euo pipefail
+          output_dir="build/01-data-and-the-physical-world-from-meaning-to-realization/en"
+          pdf_file="$output_dir/Mamashli-Data-and-the-Physical-World-EN.pdf"
+          fls_file="$output_dir/Mamashli-Data-and-the-Physical-World-EN.fls"
+          log_file="$output_dir/Mamashli-Data-and-the-Physical-World-EN.log"
+          test -s "$pdf_file"
+          test -s "$fls_file"
+          test -s "$log_file"
+
+          if grep -En 'LaTeX Warning: Reference .* undefined|LaTeX Warning: Citation .* undefined|There were undefined references' "$log_file"; then
+            echo "Unresolved references or citations remain in the English PDF." >&2
             exit 1
           fi
-          test -s build/01-data-and-the-physical-world-from-meaning-to-realization/fa/Mamashli-Data-and-the-Physical-World-FA.pdf
 
       - name: Verify Persian edition sources and references
         shell: bash
@@ -198,12 +223,16 @@ jobs:
             exit 1
           fi
 
-      - name: Upload Persian TeX diagnostics
+      - name: Upload bilingual TeX diagnostics
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: booklet-01-fa-tex-diagnostics-${{ github.run_id }}
+          name: booklet-01-bilingual-tex-diagnostics-${{ github.run_id }}
           path: |
+            build/01-data-and-the-physical-world-from-meaning-to-realization/en/*.log
+            build/01-data-and-the-physical-world-from-meaning-to-realization/en/*.bcf
+            build/01-data-and-the-physical-world-from-meaning-to-realization/en/*.blg
+            build/01-data-and-the-physical-world-from-meaning-to-realization/en/*.fls
             build/01-data-and-the-physical-world-from-meaning-to-realization/fa/*.log
             build/01-data-and-the-physical-world-from-meaning-to-realization/fa/*.bcf
             build/01-data-and-the-physical-world-from-meaning-to-realization/fa/*.blg
@@ -232,10 +261,12 @@ jobs:
             exit 1
           fi
 
-      - name: Upload Persian booklet preview
+      - name: Upload bilingual booklet preview
         uses: actions/upload-artifact@v4
         with:
-          name: booklet-01-fa-preview-${{ github.sha }}
-          path: build/01-data-and-the-physical-world-from-meaning-to-realization/fa/Mamashli-Data-and-the-Physical-World-FA.pdf
+          name: booklet-01-bilingual-preview-${{ github.sha }}
+          path: |
+            build/01-data-and-the-physical-world-from-meaning-to-realization/en/Mamashli-Data-and-the-Physical-World-EN.pdf
+            build/01-data-and-the-physical-world-from-meaning-to-realization/fa/Mamashli-Data-and-the-Physical-World-FA.pdf
           if-no-files-found: error
           retention-days: 14

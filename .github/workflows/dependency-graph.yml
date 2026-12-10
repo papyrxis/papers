@@ -17,7 +17,7 @@ jobs:
     # Dependency graph feature is disabled. Keep this integration opt-in so
     # the repository's normal CI remains green until an owner enables it.
     if: ${{ vars.ENABLE_GITHUB_DEPENDENCY_GRAPH == 'true' }}
-    uses: m-mdy-m/log.c/.github/workflows/dependency-submission.yml@master
+    uses: m-mdy-m/log.c/.github/workflows/dependency-submission.yml@424bc48dd0f4c03456fa17f51a9e6f37afcc83d0
     with:
       dependency-version: "0.1.0"
       manifest-path: ".github/workflows/build.yml"

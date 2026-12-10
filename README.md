@@ -44,7 +44,7 @@ Shared Python, LaTeX, logging, process, configuration and release helpers belong
 - Pandoc for Markdown export.
 - gix for version/branch workflows and psx for repository quality policy.
 - m-mdy-m/log.c for native structured logs.
-- m-mdy-m/pipeline for CI/CD. GitHub Actions consumes the shared LaTeX toolchain action from the Pipeline main branch.
+- m-mdy-m/pipeline for CI/CD. GitHub Actions consumes the shared LaTeX toolchain action from Pipeline at a reviewed commit SHA; update the pin deliberately.
 
 ## Publishing engine
 

@@ -12,6 +12,11 @@ on:
 permissions:
   contents: write
 
+# Serialize updates to the rolling tag/release so concurrent main pushes cannot race.
+concurrency:
+  group: rolling-pre-release-${{ github.repository }}
+  cancel-in-progress: false
+
 jobs:
   build:
     name: Build publications
@@ -41,13 +46,6 @@ jobs:
         with:
           name: ${{ needs.build.outputs.resumes-artifact }}
           path: dist/publications/resumes
-
-      - name: Move rolling tag to HEAD
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git tag -f latest-pre-release HEAD
-          git push origin -f latest-pre-release
 
       - name: Prepare release assets
         run: python scripts/prepare_release_assets.py dist/publications dist/release-assets
@@ -81,6 +79,13 @@ jobs:
 
           This rolling pre-release contains publications and the owner's English and Persian resume PDFs.
           EOF
+
+      - name: Move rolling tag to HEAD
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git tag -f latest-pre-release HEAD
+          git push origin -f latest-pre-release
 
       - name: Replace rolling pre-release
         env:

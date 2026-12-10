@@ -166,7 +166,7 @@ jobs:
           echo "LD_LIBRARY_PATH=$(dirname "$library"):${LD_LIBRARY_PATH:-}" >> "$GITHUB_ENV"
 
       - name: Run Pipeline LaTeX preset
-        uses: m-mdy-m/pipeline/.github/actions/toolchain-quality@main
+        uses: m-mdy-m/pipeline/.github/actions/toolchain-quality@7151873e785d042d1262f57f2822cf96e30effff
         with:
           language: latex
           working-directory: .

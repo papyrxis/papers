@@ -19,11 +19,11 @@ jobs:
       - name: Test release asset staging
         run: python -m unittest discover -s scripts/tests -v
 
-  # Pull requests use booklet-preview.yml for a focused Persian PDF build.
-  # The complete publications build remains available after pushes to main or
-  # develop, and through an explicit workflow_dispatch.
+  # Pull requests use booklet-preview.yml for both booklet editions.
+  # Main pushes are built by pre-release.yml, avoiding a duplicate full build.
+  # Keep the complete CI build available for develop and manual dispatches.
   build:
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && (github.event_name != 'push' || github.ref != 'refs/heads/main')
     uses: ./.github/workflows/build.yml
     with:
       version: ${{ github.sha }}
