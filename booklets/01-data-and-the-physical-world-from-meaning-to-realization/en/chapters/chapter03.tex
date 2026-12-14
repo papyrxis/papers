@@ -1,11 +1,485 @@
-\chapter{From Abstract Representation to Physical Signal}
-\label{ch:representation-to-physical}
 
-\begin{notebox}[title=A note on this chapter]
-This chapter is still being written. It picks up the question that closes
-Chapter 2 --- how a representation, once it exists as an abstract stand-in
-for something else, comes to be carried by a physical signal --- and it is
-not yet in a state ready to publish. Check
-\url{https://github.com/papyrxis/arliz} for the completed version as it is
-written.
+\chapter{Information and Communication}
+\label{ch:information-and-communication}
+
+\begin{notebox}[title=Learning Objectives]
+After reading this chapter, you should be able to:
+\begin{itemize}
+  \item Identify the parts of a communication model, from source and message to channel and destination.
+  \item Calculate self-information and Shannon entropy for a simple probability distribution, and explain the difference between them.
+  \item State the assumptions behind a binary symmetric channel and repetition coding, and interpret channel capacity with the correct unit.
+  \item Distinguish Shannon entropy from the Kolmogorov complexity of a particular string.
+\end{itemize}
 \end{notebox}
+
+In the previous chapter, we saw how a word or sign can represent something else. We have not yet discussed how much information a message carries, how messages are transmitted, or what limits communication. Before returning to physical carriers, we need a few conceptual and mathematical tools. How does a source produce a message? How can we measure uncertainty? What does noise do to transmission, and what does the capacity of a channel actually mean?
+
+To begin, consider a simple message: “Be here tomorrow at eight.” It can reach its recipient in several ways. But the form of a message and the content we want to reconstruct are not the same thing. We will first look at a communication model, then move on to probability, Shannon entropy, channel capacity, and Kolmogorov complexity. These ideas give us a more precise language for talking about information. One distinction must remain clear throughout: the mathematical quantities used in information theory are not the same as the human meaning of a message.
+
+\section{The Communication Model: From Message to Destination}
+\label{sec:communication-model}
+
+Suppose you want to tell a friend who lives in another city something important. First, there must be something you want to communicate. Then you need to put it into a form that can leave you: perhaps you write a sentence, record your voice, or use another method. This prepared form enters a path that carries it away from you and towards the recipient. At the other end, the other person reads or hears what has arrived and tries to reconstruct the message.
+
+Look more closely and we can distinguish at least five roles: a source from which the message originates; an encoder that puts the message into a transferable form; a channel through which that form travels; a decoder that turns what was received back into a message; and, finally, a destination for which the message is intended. This is the general scheme Claude Shannon used to formulate the communication problem. It later became one of the basic diagrams of information theory. \autocite{shannon1948,shannon1949noise}
+
+The components of this model, along with the role of noise during transmission, are shown in Figure~\ref{fig:communication-model}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  block/.style={draw=genixblue!75,fill=genixblue!5,rounded corners=2pt,
+    minimum width=1.48cm,minimum height=1.05cm,text width=1.34cm,
+    align=center,font=\scriptsize,inner sep=3pt},
+  arr/.style={->,thick,genixgray},
+  warn/.style={->,thick,dashed,warncolor}
+]
+  \node[block] (source) at (0.85,0) {Sender\\Source};
+  \node[block] (message) at (2.60,0) {Intended\\message};
+  \node[block] (encode) at (4.35,0) {Encoding\\and representation};
+  \node[block] (channel) at (6.10,0) {Transmission\\channel};
+  \node[block] (decode) at (7.85,0) {Reception\\and decoding};
+  \node[block] (destination) at (9.60,0) {Receiver\\Destination};
+  \draw[arr] (source) -- (message);
+  \draw[arr] (message) -- (encode);
+  \draw[arr] (encode) -- (channel);
+  \draw[arr] (channel) -- (decode);
+  \draw[arr] (decode) -- (destination);
+  \node[font=\scriptsize,text=warncolor,align=center] (noise) at (6.10,-1.22) {Noise source};
+  \draw[warn] (noise.north) -- (channel.south);
+\end{tikzpicture}
+\caption{A communication model from source to destination. The source encodes a message in a transferable form; the signal travels through a channel and is received and decoded at the other end. Noise can interfere with the signal while it is being transmitted.}
+\label{fig:communication-model}
+\end{figure}
+
+At first, this model may seem almost too obvious. Does every act of communication not work this way? Its value lies precisely in separating things that everyday conversation tends to treat as one. When we say, “I sent the message,” we may mean that we had something in mind, turned it into a sentence, sent that sentence by phone, and had another person understand it. Yet each of these stages raises a different question.
+
+\subsection{Source, Message, and Destination}
+\label{sub:source-message-destination}
+
+A source does not have to be a person. In a conversation, it may be someone who wants to say something. In a measuring device, it may be a sensor that records the temperature of its surroundings. In a computer system, a program or file may be the source of a sequence of symbols. What matters is that the source produces a set of possible messages or selects one from that set.
+
+The message is what is intended to be transmitted. In our example, it may be the sentence “Be here tomorrow at eight.” But we should not confuse the message with the physical form it takes at a particular stage of transmission. The sentence may first exist in the speaker's mind, then become a sound wave, then an electrical signal, and eventually become audible sound again. It takes several different physical forms along the way without necessarily becoming a different message at every stage.
+
+The destination does not have to be a human being either. It may be the person receiving the message, or a device that must respond to it. For example, a temperature-control system may receive a sensor output and compare it with a target value. In this case, the destination is a machine process, not a reader or listener.
+
+This distinction has an important consequence: receiving a signal and understanding its meaning are not necessarily the same event. A device may receive and decode a sequence of symbols correctly without knowing its human meaning or final purpose. A person, on the other hand, may hear the words but fail to understand the message because they do not know the language. We should therefore distinguish reconstructing a message from understanding what it means.
+
+\subsection{Encoding and Decoding}
+\label{sub:encoding-decoding}
+
+For a message to pass through a channel, we usually need to transform it into a form that fits the channel's properties. We call this transformation encoding. Encoding does not necessarily mean hiding a message; that is a different problem, addressed by cryptography. Here, we mean representing a message with a set of signs and rules so that it can be transmitted.
+
+In written language, for example, spoken words are represented by letters and spelling rules. In a communication system, letters may be converted into sequences of code symbols. In a measuring device, a temperature value may be converted into a number that the device can display or send. Whenever such a transformation takes place, we need to know which rule was used. Otherwise, the receiver cannot recover the original message from what arrived.
+
+Decoding is the reverse process. The receiver uses the agreed or compatible rule to turn what came through the channel back into a message. If the sender and receiver do not agree on the encoding, even a perfectly reliable channel may not produce successful communication. We may deliver an exact sequence of signs, but if the receiver does not know the rule behind them, the sequence will not be interpretable.
+
+A shared convention or rule is therefore part of what makes communication possible. When I write the letter “A,” I expect the reader to interpret it within the conventions of the Latin alphabet and the language being used. If I use the same shape in another code, it may mean something else. A sign does not carry every rule governing its use inside itself; the receiver must also have an appropriate interpretive context.
+
+\subsection{A Channel Is More Than a Wire}
+\label{sub:channel-not-only-wire}
+
+When we hear the word channel, we may first think of a telephone wire, a network cable, or a radio wave. These are good examples, but a channel should not be understood as a piece of hardware alone. It is the path through which a signal travels from sender to receiver. That path may be air, a cable, optical fibre, the surface of a sheet of paper, a storage medium, or even a collection of biological processes.
+
+When you write a sentence on paper, for instance, the paper and ink form part of the medium in which the signs remain available. When you speak, changes in air pressure carry the signal through space. When a light switches on and off, changes in light can act as a signal for someone who sees them. These media are physically different, but in each case a difference can be created for a receiver to detect.
+
+A channel does not always deliver what we give it without alteration. Paper may get wet, speech may disappear beneath street noise, light may fail to reach the receiver's eye, and an electrical signal may change along its path. In information theory, we use the term noise for such disturbances. Before discussing noise and channel limits, however, we need to understand how the “amount of information” can be measured in the first place.
+
+\section{Uncertainty and the Amount of Information}
+\label{sec:uncertainty-and-information}
+
+Consider a coin. You toss it and wait for it to land. If it is an ordinary fair coin, there are two possible outcomes: heads and tails. Before the toss, we do not know which one will occur, and we treat both as equally likely. Now imagine a heavily biased coin that lands heads in nine out of ten tosses. There are still two possible outcomes, but heads is much more likely than tails.
+
+In both cases, there are two possible outcomes. If we count only the number of possibilities, we cannot describe the difference between the two coins. Yet our experience tells us that the result of a fair coin toss is less predictable in advance. With the biased coin, we expect heads; if tails appears, we are more surprised. To measure uncertainty, then, knowing the number of possible outcomes is not enough. We also need to know the probability of each outcome.
+
+\subsection{Probability as a Language of Uncertainty}
+\label{sub:probability-language}
+
+Probability is a way to describe how likely an outcome is within a model. When we say that the probability of heads for a fair coin is 0.5, we do not mean that half a head exists on the coin. We mean that across many similar trials, if the assumption that the coin is fair is correct, we expect approximately half of the outcomes to be heads. In a single trial, the result is either heads or tails. The probability describes our model of the possible outcome, not a physical result that occurs halfway.
+
+This distinction matters because the word “uncertainty” can sometimes mislead us. A physical event may be fully determined by its initial conditions and the governing laws, while we lack enough information to predict it. In that case, uncertainty may come from what we do not know. In other situations, a probability model may be used not merely because of our ignorance, but as part of a physical theory. We should not treat these two issues as identical, and in particular we should not draw conclusions about quantum uncertainty from the example of a coin. \autocite{jaynes2003,cover2006}
+
+For now, this chapter deals with statistical uncertainty: we have a set of possible outcomes and assign a probability to each one. This description lets us ask how much remains unknown before we observe the outcome. If one outcome is almost certain, uncertainty is low. If several outcomes have similar probabilities, prediction is more difficult.
+
+\subsection{From Counting Possibilities to Hartley's Measure}
+\label{sub:hartley-measure}
+
+Before Shannon formulated information theory in its modern form, researchers had already tried to measure information quantitatively. One important formulation was proposed by Ralph Hartley in 1928. The idea is simple: if a message is selected from a set of possible messages and all of them are assumed to be equally likely, the amount of information needed to identify one message is proportional to the logarithm of the number of possible messages. \autocite{hartley1928}
+
+Suppose a code is made from four different symbols, and each position can contain any one of them. To form a three-symbol string, we have four choices for the first position, four for the second, and four for the third. The total number of possible strings is therefore:
+
+\[
+M=4\times4\times4=4^3=64.
+\]
+
+If all 64 strings are equally likely, identifying one of them requires:
+
+\[
+I=\log_2 64=6\ \text{bits}.
+\]
+
+More generally, if a message has \(n\) positions and each position can contain one of \(s\) symbols, then:
+
+\[
+M=s^n,
+\qquad
+I=\log_2 M=n\log_2 s.
+\]
+
+The base-two logarithm expresses the result in bits. This measure works when all possibilities are equally likely. If some messages are more likely than others, counting them alone does not fully describe the uncertainty. We then need a measure that takes their probabilities into account.
+
+\subsection{Why Probability Must Enter the Calculation}
+\label{sub:why-probability}
+
+Return to the two coins. Both have two possible outcomes, so Hartley's count gives one bit for either coin. But that misses the difference between a fair coin and a coin that lands heads with probability 0.9. We need a measure that assigns more information to a less likely outcome.
+
+For an outcome \(x_i\) with probability \(p_i\), its self-information is defined as:
+
+\[
+I(x_i)=-\log_2 p_i.
+\]
+
+The less likely an outcome is, the greater its self-information. If an outcome is certain, its probability is one and its self-information is zero. If an outcome has probability one-half, its self-information is one bit.
+
+Why use a logarithm? One reason is that independent probabilities multiply, while the information associated with them should add. If two independent events have probabilities \(p\) and \(q\), the probability that both occur is \(pq\). The logarithm turns this product into a sum:
+
+\[
+-\log_2(pq)=-\log_2 p-\log_2 q.
+\]
+
+This matches the idea that learning two independent outcomes should add their information.
+
+\subsection{Calculating Entropy with Examples}
+\label{sub:entropy-examples}
+
+Self-information describes one particular outcome. But before an outcome is observed, we usually want to describe the uncertainty of the source as a whole. Shannon entropy does this by taking the average self-information over all possible outcomes:
+
+\[
+H(X)=-\sum_i p_i\log_2 p_i.
+\]
+
+Here, \(X\) is a random variable, \(x_i\) is one of its possible outcomes, and \(p_i\) is the probability of that outcome. When the logarithm has base two, entropy is measured in bits.
+
+For a fair coin, both outcomes have probability one-half:
+
+\[
+\begin{aligned}
+H(X)&=-\left(\frac12\log_2\frac12+\frac12\log_2\frac12\right)\\
+&=-\left(\frac12(-1)+\frac12(-1)\right)=1\ \text{bit}.
+\end{aligned}
+\]
+
+In plain language, before tossing a fair coin we have, on average, one bit of uncertainty about the result. Heads and tails each carry one bit of self-information because they are equally likely.
+
+Now consider the biased coin. The probability of heads is 0.9 and the probability of tails is 0.1:
+
+\[
+\begin{aligned}
+H(X)&=-\big(0.9\log_2 0.9+0.1\log_2 0.1\big)\\
+&\approx 0.469\ \text{bit}.
+\end{aligned}
+\]
+
+Why is the value lower? Because heads is much more likely, so less is unknown before the toss. If tails appears against expectation, however, that particular outcome carries more self-information:
+
+\[
+I(\text{tails})=-\log_2 0.1\approx3.322\ \text{bits}.
+\]
+
+But tails occurs in only ten per cent of trials, so the average information over all tosses remains about 0.469 bit. Do not confuse the information of one outcome with the entropy of the source.
+
+Consider one more example. A four-sided die produces its four faces with probabilities one-half, one-quarter, one-eighth, and one-eighth. Its entropy is:
+
+\[
+\begin{aligned}
+H(X)={}&-\left(\frac12\log_2\frac12+\frac14\log_2\frac14\right.\\
+&\left.\qquad+\frac18\log_2\frac18+\frac18\log_2\frac18\right)\\
+={}&\frac12(1)+\frac14(2)+\frac18(3)+\frac18(3)\\
+={}&1.75\ \text{bits}.
+\end{aligned}
+\]
+
+If the same four-sided die were fair, each face would have probability one-quarter and its entropy would be two bits. The two dice have the same number of possible outcomes but different entropies. The difference comes from their probability distributions, not from the number of outcomes alone.
+
+Figure~\ref{fig:coin-entropy} compares the two coins. Both have two possible outcomes, but their probabilities, and therefore their entropies, are different.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small}]
+  \node[anchor=east] at (-0.15,1.20) {Fair coin};
+  \draw[fill=genixblue!60,draw=white] (0,0.9) rectangle (2.1,1.5);
+  \draw[fill=dikwteal!60,draw=white] (2.1,0.9) rectangle (4.2,1.5);
+  \node[white] at (1.05,1.2) {Heads: 0.5};
+  \node[white] at (3.15,1.2) {Tails: 0.5};
+  \node[anchor=west] at (4.4,1.2) {\(H=1\)};
+  \node[anchor=east] at (-0.15,0.15) {90/10 coin};
+  \draw[fill=genixblue!60,draw=white] (0,-0.15) rectangle (3.78,0.45);
+  \draw[fill=dikwteal!60,draw=white] (3.78,-0.15) rectangle (4.2,0.45);
+  \node[white] at (1.89,0.15) {Heads: 0.9};
+  \node[anchor=west] at (4.4,0.15) {\(H\approx0.469\)};
+\end{tikzpicture}
+\caption{Both coins have two possible outcomes, but their probability distributions differ. As a result, their entropies are not the same.}
+\label{fig:coin-entropy}
+\end{figure}
+
+Figure~\ref{fig:binary-entropy-curve} shows how binary entropy changes with the probability of one of the two outcomes.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=10cm,y=4.8cm]
+  \draw[->,genixgray] (0,0) -- (1.05,0) node[below right] {\(p\)};
+  \draw[->,genixgray] (0,0) -- (0,1.12) node[above left] {\(H_2(p)\)};
+  \foreach \x/\lab in {0/0,0.25/0.25,0.5/0.5,0.75/0.75,1/1} {
+    \draw[genixgray!35] (\x,0) -- (\x,1.02);
+    \node[below,font=\scriptsize] at (\x,0) {\lab};
+  }
+  \foreach \y/\lab in {0/0,0.25/0.25,0.5/0.5,0.75/0.75,1/1} {
+    \draw[genixgray!35] (0,\y) -- (1,\y);
+    \node[left,font=\scriptsize] at (0,\y) {\lab};
+  }
+  \draw[very thick,genixblue] plot[smooth] coordinates {(0.00,0.000) (0.05,0.286) (0.10,0.469) (0.15,0.610) (0.20,0.722) (0.25,0.811) (0.30,0.881) (0.35,0.934) (0.40,0.971) (0.45,0.993) (0.50,1.000) (0.55,0.993) (0.60,0.971) (0.65,0.934) (0.70,0.881) (0.75,0.811) (0.80,0.722) (0.85,0.610) (0.90,0.469) (0.95,0.286) (1.00,0.000)};
+  \fill[dikwteal] (0.5,1) circle (1.5pt);
+  \node[above right,font=\scriptsize] at (0.5,1) {Maximum: one bit};
+  \node[below,font=\small] at (0.5,-0.17) {Probability of one outcome};
+\end{tikzpicture}
+\caption{Shannon entropy for a binary source. Uncertainty is greatest when the two outcomes are equally likely.}
+\label{fig:binary-entropy-curve}
+\end{figure}
+
+\subsection{A Calculation with Several Outcomes}
+
+Suppose a source produces three messages, \(A\), \(B\), and \(C\), with probabilities 0.5, 0.25, and 0.25. Their self-information values are:
+
+\[
+I(A)=-\log_2(0.5)=1,\qquad
+I(B)=I(C)=-\log_2(0.25)=2.
+\]
+
+The average entropy of the source is:
+
+\[
+\begin{aligned}
+H(X)&=0.5(1)+0.25(2)+0.25(2)\\
+&=1.5\ \text{bits}.
+\end{aligned}
+\]
+
+If we use this distribution before observing a message, the average uncertainty is therefore 1.5 bits. Notice that message \(A\) has only one bit of self-information, while entropy is the average over all possible outcomes. Even when the number of possible messages stays the same, changing their probabilities changes the entropy.
+
+\subsection{What Entropy Does Not Measure}
+\label{sub:entropy-does-not-measure}
+
+We should pause here, because the word “information” has a broader meaning in everyday language than it does in Shannon's theory. In this discussion, entropy is not assigned to an isolated string independently of a model; it is a property of the probability distribution of a random variable or of the source that produces strings. When we say that a book contains a lot of information, we usually mean that it contains important, new, useful, or meaningful material. Shannon entropy is not intended to measure a book's scientific value, human importance, or meaning. Shannon separates the engineering problem of communication from the problem of interpreting a message's meaning. At this stage, what matters is which messages a source can produce, how likely they are, and how much uncertainty is reduced when a message is received. \autocite{shannon1948}
+
+A message may therefore be very important to a person while having low entropy in a particular statistical model. If you receive the same routine message at the same time every day, it may provide little statistical surprise, yet it can still matter greatly in a particular situation. Conversely, a random string of letters may have high entropy without having a clear meaning for its reader. \autocite{shannon1948}
+
+Let us keep three questions separate: What does a message mean? How unpredictable is it? And how much data is needed to describe or reconstruct it? These questions are related, but they do not have the same answer. Shannon entropy was developed to address the second question. The third leads us to another concept, which we will examine shortly. \autocite{shannon1948,kolmogorov1965}
+
+\section{Channels, Noise, and Information Capacity}
+\label{sec:channel-noise-capacity}
+
+We can now return to a problem we set aside when introducing the communication model: a channel does not always deliver a message exactly as it was sent. Imagine speaking quietly to someone in a crowded room. You pronounce the sentence correctly, and the other person knows your language, but other voices, movement, and distance prevent some words from reaching them. They may hear “tomorrow at eight” but miss “be here.” The problem is not the meaning of the sentence, and it is not necessarily the encoding. It occurs along the path the signal must travel.
+
+In information theory, we study such disturbances under the general term noise. Noise does not always mean extra sound. In an image, it may appear as grain or unwanted changes in brightness. In a stored file, it may be a bit change caused by a media error. In radio communication, it may be interference from other signals. In a measuring system, it may be fluctuations that do not come from the phenomenon being measured. What these examples have in common is that what the receiver observes is not determined by the transmitted message alone.
+
+In a very simple additive model, we can write the received signal as the transmitted signal combined with the effect of noise:
+
+\[
+Y=X+N,
+\]
+
+where \(X\) is the transmitted signal, \(N\) is noise, and \(Y\) is what the receiver observes. Not every channel is described by simple addition. Noise may instead appear as a change in the probability of receiving a symbol, as deletion or rearrangement, or as a change in amplitude or timing. This equation is only a first model to show why the received signal need not be a perfect copy of the original message.
+
+\subsection{A Binary Channel with Errors}
+\label{sub:binary-symmetric-channel}
+
+To make the problem more concrete, suppose a device can transmit only two symbols: zero and one. In an ideal channel, a transmitted zero is received as zero, and a transmitted one is received as one. Now suppose the channel sometimes changes a symbol: zero is received as one, or one is received as zero. If the probability of this error is the same in both directions and equals \(p\), we have a simple example of a \emph{binary symmetric channel}.
+
+When \(p=0\), the channel makes no errors. When \(p=0.1\), each symbol has a ten per cent chance of being received incorrectly. When \(p=0.5\), the output no longer provides useful information about the input: the receiver is just as likely to see zero or one, regardless of what the sender transmitted. In the capacity calculations in this section, we use the memoryless version of the model: exactly one bit enters the channel per use, the probability of inversion is the same in both directions and remains fixed at \(p\), and errors on separate uses are independent. If errors depend on previous uses, this simple memoryless binary symmetric channel is no longer a complete description of the path. In that case, the channel effectively gives the receiver no information about the input.
+
+Noise does not necessarily mean that communication must fail. We can use codes that detect or correct some errors. As a simple example, suppose we send each bit three times and let the receiver decide its value by majority vote. If each transmission error is independent and the probability of an inverted bit is below one-half, this method reduces the probability of an incorrect final decision compared with sending the bit only once. The cost is that we use the channel three times for each source bit. If errors are correlated or the error probability reaches one-half, the same conclusion no longer holds. Repetition is not a magic solution; it is a simple example of trading redundancy for reliability.
+
+Redundancy is not necessarily useless information. In everyday language, repetition may seem unnecessary, but controlled repetition can help a receiver identify which part of a message may have been corrupted. If we mishear a word in a sentence, grammar and context often help us guess what was said. This linguistic context creates a form of redundancy that allows human communication to work despite noise. Error-correcting codes implement a related idea mathematically and technically. \autocite{shannon1948b,cover2006}
+
+\subsection{What Does Channel Capacity Mean?}
+\label{sub:meaning-of-channel-capacity}
+
+A more important question now arises: if a channel contains noise, can we transmit any amount of information simply by sending messages faster or making the encoding more complicated? No. Every channel has limits. A voice channel with a particular bandwidth, an optical fibre, a radio link, and even a surface on which we write all impose limits on transmission speed or accuracy. We describe this upper limit using the concept of channel capacity.
+
+In simple terms, channel capacity is the highest information rate at which information can be transmitted with an arbitrarily small probability of error. This definition makes sense only within a particular channel model and under specified mathematical assumptions. \autocite{shannon1948,cover2006} For discrete memoryless channels, the rate is usually expressed in bits per channel use. For continuous models such as the Shannon–Hartley channel, it is expressed in bits per second. Capacity does not depend only on how many symbols a sender can produce; it also depends on noise, the physical limits of the channel, and the coding method. Most importantly, capacity is not the same as the raw rate at which a signal changes. We may create many changes per second, but if the receiver cannot distinguish them reliably, we have not transmitted much usable information.
+
+For the binary symmetric channel introduced above, capacity in bits per channel use is:
+
+\[
+C=1-H_2(p),
+\]
+
+where:
+
+\[
+H_2(p)=-p\log_2 p-(1-p)\log_2(1-p)
+\]
+
+is the binary entropy of the error probability. If the channel is error-free, so that \(p=0\), its capacity is one bit per use. If the error probability reaches one-half, the error entropy is one bit and capacity becomes zero. Between these two cases, capacity decreases as the error probability increases. For this channel, no arbitrary encoding can be expected to push the reliable information rate above this limit. \autocite{shannon1948,cover2006}
+
+In his 1948 paper, Shannon showed that for a broad class of channels, if the transmission rate is below channel capacity, a suitable code can make the probability of error as small as desired. If the rate is above capacity, reliable transmission is generally impossible. This result is known as the channel coding theorem. Its importance goes far beyond one formula: noise cannot simply be wished away, but suitable coding can bring us close to a channel's fundamental limit. \autocite{shannon1948,shannon1949noise}
+
+For continuous channels, such as those that transmit electrical or radio signals in the presence of noise, capacity also depends on bandwidth and the ratio of signal power to noise power. For an ideal channel with additive white Gaussian noise, the well-known Shannon–Hartley relation is: \autocite{shannon1949noise,cover2006}
+
+\[
+C=B\log_2\left(1+\frac{S}{N}\right),
+\]
+
+where \(B\) is bandwidth in hertz and \(S/N\) is the ratio of signal power to noise power. This relation should not be treated as a law for every real channel. It assumes a specific channel model and conditions on noise and power. It does, however, make one important point clear: increasing signal strength alone is not enough to increase capacity; bandwidth and noise matter too. \autocite{shannon1949noise,cover2006}
+
+A channel is therefore not a neutral, unlimited passage. Every physical medium, whether wire, air, or fibre, has its own possibilities and limitations. Information theory helps us express these limits quantitatively. But one question remains: when we have a particular string of symbols, should we measure its information only by the probability of its occurrence? Or can we measure its complexity in another way?
+
+\subsection{Mutual Information: How Much Does the Output Tell Us About the Input?}
+
+Entropy \(H(X)\) describes the uncertainty of the input before we observe the output. If we denote the channel output by \(Y\), conditional entropy \(H(X\mid Y)\) describes how much uncertainty about \(X\) remains after we know \(Y\). The difference is mutual information:
+
+\[
+I(X;Y)=H(X)-H(X\mid Y).
+\]
+
+It is also equal to \(H(Y)-H(Y\mid X)\). If mutual information is zero, knowing the output does not reduce uncertainty about the input in the model being used. A larger value means that the output provides more information about the input. This quantity still makes no judgment about the human meaning or importance of a message.
+
+For a binary symmetric channel with error probability \(p=0.1\), suppose the input symbols zero and one are equally likely. Then \(H(X)=1\) bit and, because the channel is symmetric, \(H(X\mid Y)=H_2(0.1)\). Therefore:
+
+\[
+\begin{aligned}
+I(X;Y)
+&=1-H_2(0.1)\\
+&=1-\big[-0.1\log_2(0.1)-0.9\log_2(0.9)\big]\\
+&\approx1-0.469\\
+&\approx0.531\ \text{bit/use}.
+\end{aligned}
+\]
+
+For a binary symmetric channel, an equally likely input achieves capacity. In this example, mutual information is therefore equal to channel capacity. We should not extend this equality to an arbitrary channel without checking the input distribution: in general, capacity is obtained by maximizing mutual information over the allowed input distributions.
+
+\subsection{Three Numerical Calculations: Capacity and Redundancy}
+
+\textbf{1. A threefold repetition code.} Suppose the error probability of each transmission is \(p=0.1\), and the three errors are independent. Majority voting fails when at least two transmissions are incorrect:
+
+\[
+\begin{aligned}
+P_{\mathrm{error}}
+&=\binom{3}{2}(0.1)^2(0.9)+(0.1)^3\\
+&=3(0.01)(0.9)+0.001\\
+&=0.028.
+\end{aligned}
+\]
+
+The error probability has fallen from 0.1 for a single transmission to 0.028. However, we need three channel uses to transmit one source bit. The code rate is therefore \(1/3\) source bit per channel use. Independence of errors and a constant error probability are essential assumptions; correlated errors can reduce the benefit of repetition.
+
+\textbf{2. Binary symmetric channel capacity.} For \(p=0.1\):
+
+\[
+C=1-H_2(0.1)\approx0.531\ \text{bit/use}.
+\]
+
+This is the theoretical upper limit on reliable rate for this channel model per use. It is not the raw rate of voltage changes or the practical data rate of a particular device.
+
+\textbf{3. The Shannon–Hartley relation.} Suppose a channel has bandwidth \(B=3000\,\mathrm{Hz}\) and a signal-to-noise power ratio \(S/N=1000\). This linear ratio is equivalent to \(30\,\mathrm{dB}\). For the ideal additive white Gaussian noise model:
+
+\[
+\begin{aligned}
+C&=3000\log_2(1+1000)\\
+&=3000\log_2(1001)\\
+&\approx29{,}902\ \mathrm{bit/s}.
+\end{aligned}
+\]
+
+This is the theoretical capacity of the model. Coding overhead, protocol overhead, transmitter and receiver limitations, interference, and real operating conditions can all make the useful observed rate lower. A decibel value must not be inserted directly into the formula; it must first be converted to a linear power ratio.
+
+\subsection{Back to the Temperature Sensor: A Code Travels Through a Channel}
+
+We can now connect the temperature-sensor example from Chapter 4 to communication. Suppose its ten-bit converter produced the code \(0111010011\) for one sample. This ten-bit string is a digital representation of the measured value. But if we want to send it over a communication link, we must also consider the probability of channel errors.
+
+Suppose each bit is inverted independently with probability \(p=0.01\) in a binary symmetric channel. The probability that all ten bits arrive without error is:
+
+\[
+P(\text{no error})=(1-p)^{10}=0.99^{10}\approx0.9044.
+\]
+
+The probability that at least one bit changes is therefore:
+
+\[
+P(\text{at least one error})
+=1-0.99^{10}
+\approx0.0956.
+\]
+
+So even if the error probability for each bit is only one per cent, a ten-bit word has nearly a 9.6 per cent chance of containing at least one changed bit. This calculation assumes independent errors and does not include error-detection or error-correction codes. Controlled redundancy, error-correcting codes, and error-detection mechanisms can improve reliability, although each has its own overhead and limitations.
+
+Do not confuse a channel error with a measurement error. Even if all ten bits arrive unchanged, the temperature may still differ from the actual value because of sensor error, reference-voltage error, or quantization. Conversely, the initial measurement may be accurate, but a bit change during transmission may cause the receiver to obtain a different code. To interpret the code correctly, the receiver must know not only the bits themselves but also the quantity, unit, scale, reference, and calibration relationship to which the code belongs.
+
+\section{Kolmogorov Complexity: How Compressible Is a String?}
+\label{sec:kolmogorov-complexity}
+
+Imagine a long string of zeros and ones:
+
+\[
+00000000000000000000000000000000
+\]
+
+and another string:
+
+\[
+10110100101110001001011010010111.
+\]
+
+Both strings in this example contain 32 symbols. If we count only their lengths, both are 32 bits long. But do they require the same amount of information to describe? Probably not. For the first string, it is enough to say, “Repeat zero 32 times.” For the second, we may need to specify every bit unless we can find a shorter pattern that generates it. \autocite{kolmogorov1965,livitanyi2008}
+
+This intuition leads to the concept of Kolmogorov complexity. Instead of asking how surprising a string is on average under a probability model, we ask how long the shortest program is that can produce exactly that string. If a string can be generated by a short instruction, it has a compact description. If no substantially shorter program can be found, its algorithmic complexity may be close to the length of the string itself. Alongside Kolmogorov's formulation, related approaches were developed in early work by Solomonoff and Chaitin. \autocite{kolmogorov1965,solomonoff1964,chaitin1966,livitanyi2008}
+
+\subsection{From Message Length to the Shortest Description}
+\label{sub:shortest-description}
+
+To understand the idea, consider the sequence 2, 4, 6, 8, 10, 12, and so on. If we write down the first thousand numbers in this sequence, we need a lot of space. Instead, we can write the rule “generate the first thousand even numbers, starting at 2.” This rule is shorter than the complete list and can reconstruct the same sequence.
+
+Formally, the Kolmogorov complexity of a finite string \(x\), relative to a universal Turing machine \(U\), is the length of the shortest program that produces exactly \(x\) when run on that machine and then halts:
+
+\[
+K_U(x)=\min_{p:U(p)=x}|p|.
+\]
+
+Here, \(p\) is a program that produces the string, and \(|p|\) is the length of that program in bits. The subscript \(U\) matters: the exact value of complexity depends on the reference machine. However, the invariance theorem tells us that if we choose two reasonable universal machines, the complexity of a string on those machines can differ by at most a constant that does not depend on the string itself. For very long strings, this fixed difference becomes less significant relative to the string's length. \autocite{kolmogorov1965,livitanyi2008}
+
+There is an interesting consequence of this definition: we do not have a general algorithm that always computes the exact Kolmogorov complexity of an arbitrary string. We can find programs that produce the string, and by finding shorter programs we can establish upper bounds on its complexity. But in general, we cannot be certain that we have found the shortest possible program. Kolmogorov complexity is therefore a fundamental definition, not a number that can easily be calculated for every string with a calculator. \autocite{vitanyi2020}
+
+\subsection{Two Compressible Examples and a Note About Complex Strings}
+
+To see the difference between length and complexity, consider two 64-bit strings. The first consists of 64 zeros. The second is made by repeating the pattern \(01\) 32 times. Both are exactly 64 bits long, but each can be generated by a description much shorter than writing down every bit: “write zero 64 times” or “repeat the pattern 01 32 times.” A short generating program therefore gives an upper bound on the Kolmogorov complexity of each string. We do not need to calculate the exact value of \(K_U(x)\) to see that raw string length is not enough.
+
+A pseudorandom generator may also produce a string that looks irregular to a human observer using a fixed algorithm and a short seed. If the algorithm and seed are known, those two items may provide a short description of the string. A random-looking appearance, by itself, does not prove that a string has high algorithmic complexity.
+
+On the other hand, we can use counting to show that strings that are difficult to compress must exist. For a length \(n\), there are \(2^n\) possible binary strings. But there are fewer than \(2^{n-k}\) programs shorter than \(n-k\) bits. Therefore, for every positive \(k\), some strings cannot be produced by any program shorter than \(n-k\) bits. This argument proves that such strings exist, but it usually does not tell us which particular string has that property. Exact Kolmogorov complexity is uncomputable in general.
+
+\subsection{Shannon Entropy and Kolmogorov Complexity Are Not the Same}
+\label{sub:shannon-vs-kolmogorov}
+
+You may now ask: if both concepts talk about the amount of information, why do we need two different definitions? The difference lies in the question each one asks. Shannon entropy describes a source or probability distribution: if this source produces messages repeatedly, how much uncertainty is there, on average, in its output? Kolmogorov complexity looks at a particular string: how long is the shortest description that produces that exact string? \autocite{shannon1948,kolmogorov1965,cover2006,livitanyi2008}
+
+Consider a pseudorandom-looking sequence. Suppose someone uses a fair coin to generate a string of one thousand bits. Under the probability model, each bit contributes one bit of uncertainty, and the source has an entropy of one bit per generated bit. But after a particular string has been produced, its Kolmogorov complexity depends on whether there is a program shorter than writing down all one thousand bits. If the string has an unexpected pattern, we may find a short description for it. If it has no compact pattern, there may be no substantially shorter program.
+
+A repetitive string, such as a sequence of consecutive zeros, may be highly predictable under a probability model and may also have low algorithmic complexity. But the two measures do not always move together. A source may have a complicated probability distribution, or a particular string may be very unlikely under a distribution, while still having a short program that describes it. The two theories are related, but neither can replace the other. \autocite{kolmogorov1965,cover2006,livitanyi2008}
+
+Let us also set aside a common misunderstanding: a string that looks irregular does not necessarily have high Kolmogorov complexity, and a string that looks regular is not necessarily generated by the rule our eyes suggest. Algorithmic complexity concerns the shortest program that produces a string, not merely the impression a human gets when looking at its pattern. Looking at a string and calling it “random” is therefore no substitute for calculation or reasoning about its structure.
+
+\section*{Review and Questions}
+\addcontentsline{toc}{section}{Review and Questions}
+
+In this chapter, we separated communication into distinct components and saw that Shannon entropy measures the uncertainty of a probabilistic source. Channel capacity gives the limit on reliable transmission rate for a specified model, while Kolmogorov complexity concerns the shortest description of a particular string. These concepts are related, but they do not measure the same thing. \autocite{shannon1948,cover2006,kolmogorov1965}
+
+\begin{enumerate}
+  \item \textbf{[Intermediate] Calculation:} For a coin with a probability of 0.9 for heads, distinguish the self-information of the outcome “tails” from the entropy of the source.
+  \item \textbf{[Basic] Conceptual:} Why must we state the assumptions of a channel before calculating the capacity of a binary symmetric channel?
+  \item \textbf{[Advanced] Analysis:} In the example where three copies of a bit are sent, what assumptions are needed for majority voting to reduce the probability of error?
+  \item \textbf{[Basic] Conceptual:} Explain the difference between Shannon entropy and Kolmogorov complexity using an example.
+  \item \textbf{[Intermediate] Calculation:} For a source with probabilities 0.5, 0.25, and 0.25, calculate the self-information of each outcome and the entropy of the source.
+  \item \textbf{[Advanced] Calculation:} Calculate the capacity of a binary symmetric channel with \(p=0.1\), and explain how “bits per channel use” differs from bits per second.
+  \item \textbf{[Advanced] Calculation:} Find the Shannon–Hartley capacity for a bandwidth of \(3\,\mathrm{kHz}\) and a linear signal-to-noise power ratio of 1000.
+  \item \textbf{[Basic] Conceptual:} How does mutual information differ from input entropy? Explain it using \(H(X)-H(X\mid Y)\).
+\end{enumerate}
