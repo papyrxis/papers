@@ -22,9 +22,3 @@ build/
 __pycache__
 cover.pdf
 workspace
-
-# Generated booklet entrypoints and metadata; sources of truth are templates and .conf files.
-booklets/[0-9][0-9]-*/en/main.tex
-booklets/[0-9][0-9]-*/en/meta.tex
-booklets/[0-9][0-9]-*/fa/main.tex
-booklets/[0-9][0-9]-*/fa/meta.tex
