@@ -2,17 +2,54 @@
 %!TEX TS-program = pdflatex
 %!TEX encoding = UTF-8 Unicode
 \documentclass[11pt,oneside,openany]{book}
-\usepackage{lmodern}
+\usepackage{tgpagella}
+\usepackage[scaled=0.92]{tgheros}
+\usepackage{beramono}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{microtype}
 \usepackage{lettrine}
 \usepackage{etoolbox}
 \input{../../../configs/colors}
+% English edition palette: restrained ink, warm bronze, and quiet neutral tones.
+\definecolor{enPrimary}{HTML}{26364A}
+\definecolor{enAccent}{HTML}{92764D}
+\definecolor{enText}{HTML}{292D33}
+\definecolor{enMuted}{HTML}{73777D}
+\definecolor{enRule}{HTML}{D8CFBF}
+\colorlet{primary}{enPrimary}
+\colorlet{accent}{enAccent}
+\colorlet{textprimary}{enText}
+\colorlet{textsecondary}{enMuted}
+\colorlet{headercolor}{enPrimary}
+\colorlet{headerrule}{enAccent}
+\colorlet{footercolor}{enMuted}
+\colorlet{footerrule}{enRule}
 \input{../../../configs/boxes}
 \input{meta}
 \usepackage[a5paper,margin=2.2cm,headheight=36pt]{geometry}
 \usepackage{needspace}
+\usepackage{titlesec}
+\linespread{1.06}
+\setlength{\parskip}{0.22em}
+\setlength{\parindent}{1.15em}
+% Editorial hierarchy: humanist serif text with clean sans-serif headings.
+\titleformat{\\chapter}[display]
+  {\\normalfont\\bfseries\\color{enPrimary}}
+  {\\filright\\Large\\chaptertitlename\\enspace\\thechapter}
+  {0.8ex}
+  {\\titlerule[0.8pt]\\vspace{1.1ex}\\Huge\\sffamily}
+  [\\vspace{0.7ex}\\color{enAccent}\\titlerule]
+\titleformat{\\section}
+  {\\Large\\bfseries\\sffamily\\color{enPrimary}}
+  {\\thesection}{0.75em}{}
+  [\\vspace{0.25ex}\\color{enAccent}\\titlerule]
+\titleformat{\\subsection}
+  {\\large\\bfseries\\sffamily\\color{enPrimary}}
+  {\\thesubsection}{0.7em}{}
+\titleformat{\\subsubsection}
+  {\\normalsize\\bfseries\\sffamily\\color{enMuted}}
+  {\\thesubsubsection}{0.65em}{}
 \emergencystretch=3em
 \tolerance=4000
 \hbadness=4000
@@ -23,9 +60,9 @@
 \usepackage{pdfpages}
 \hypersetup{
   colorlinks=true,
-  linkcolor=primary,
-  citecolor=primary,
-  urlcolor=accent,
+  linkcolor=enPrimary,
+  citecolor=enPrimary,
+  urlcolor=enAccent,
   pdftitle={\BookletPDFTitle},
   pdfauthor={\BookletPDFAuthor},
   pdfsubject={\BookletPDFSubject},
