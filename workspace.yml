@@ -34,6 +34,15 @@ documents:
         working_directory: booklets/01-data-and-the-physical-world-from-meaning-to-realization/fa
         engine: xelatex
         output_name: Mamashli-Data-and-the-Physical-World-FA
+  02-the-world-of-electronics-from-matter-to-circuit:
+    type: booklet
+    title: "The World of Electronics: From Matter to Circuit"
+    editions:
+      fa:
+        source: booklets/02-the-world-of-electronics-from-matter-to-circuit/fa/main.tex
+        working_directory: booklets/02-the-world-of-electronics-from-matter-to-circuit/fa
+        engine: xelatex
+        output_name: Mamashli-The-World-of-Electronics-FA
 version:
   source: git
   fallback: "dev"
