@@ -525,7 +525,9 @@ def _build_one_edition(slug: str, lang: str) -> bool:
         warn(f"Booklet directory not found: {booklet_lang_dir}")
         return False
 
-    if slug == "01-data-and-the-physical-world-from-meaning-to-realization" and lang == "fa":
+    # Both language editions consume the same print-ready image assets.
+    # Prepare them before either edition builds; do not rely on build-all ordering.
+    if slug == "01-data-and-the-physical-world-from-meaning-to-realization":
         if not _ensure_visual_assets():
             return False
 
