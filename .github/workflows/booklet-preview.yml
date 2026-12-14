@@ -154,7 +154,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for lang in en fa; do
+          # Build Persian first: its compatibility step fetches the shared print images used by both editions.
+for lang in fa en; do
             case "$lang" in
               en) output_name="Mamashli-Data-and-the-Physical-World-EN" ;;
               fa) output_name="Mamashli-Data-and-the-Physical-World-FA" ;;
