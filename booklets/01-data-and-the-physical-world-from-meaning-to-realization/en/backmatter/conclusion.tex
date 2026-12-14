@@ -1,13 +1,49 @@
-\chapter*{A Closing Note on This English Edition}
-\addcontentsline{toc}{chapter}{A Closing Note on This English Edition}
-\markboth{A Closing Note}{A Closing Note}
 
-The first two chapters of this booklet have taken a familiar word, \emph{data}, and made its assumptions visible. A recorded value is not automatically information, and information is not automatically knowledge. Moving from one to the next requires context, interpretation, and a system in which a recorded difference can matter.
+\chapter*{From Data to the Physical World: A Closing Discussion}
+\addcontentsline{toc}{chapter}{From Data to the Physical World: A Closing Discussion}
+\markboth{From Data to the Physical World}{From Data to the Physical World}
 
-The second chapter has also shown that representation is a relationship, not a property that an object carries by itself. Something can stand for something else only within a context in which that relation can be recognized and used. That leaves a further question at the edge of the discussion: how does a representation become available to a physical system? What allows it to be recorded, distinguished from noise, transmitted, and recovered?
+At the beginning of this booklet, “data” seemed like a familiar word: something like a number in a table, a string in memory, or an answer recorded by a system. But as we moved forward, it became clear that this simple picture hides several questions. What makes us record one difference rather than another? When does that difference become information for us? And how does something represented in the mind or in a device become something that can be stored and transmitted in the real world?
 
-That question is the subject announced by Chapter 3, \emph{From Abstract Representation to Physical Signal}. The English text of that chapter is still a placeholder in this edition. This PDF therefore does not yet contain the full treatment of physical signals, information-theoretic limits, sampling, electrical states, or the physical cost of computation. This is an incomplete English edition, not a complete counterpart to the Persian text.
+We can review the path of this booklet by looking at the connections among these questions in one map. Figure~\ref{fig:whole-book-map} follows the path from the opening question to reading and interpreting again. The layers and arrows organize the discussion; they do not mean that every system must follow this fixed path or this causal relationship.
 
-The distinction matters. A partial edition should not pretend to have answered a question it has only introduced. The two completed chapters establish why data and representation need careful definitions; the missing chapter is where this edition must still explain how those abstractions are realized in matter. Until that translation is complete, the most honest ending is to leave the central question open rather than replace it with a shortened summary.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  layer/.style={draw=genixblue!75,fill=genixblue!6,rounded corners=4pt,
+    text width=7.3cm,minimum height=0.78cm,align=center,font=\small,inner sep=5pt},
+  link/.style={->,very thick,genixgray}
+]
+\node[layer] (meaning) at (0,0) {\textbf{Question and meaning} \quad What do we want to understand or decide?};
+\node[layer] (measure) at (0,-1.15) {\textbf{Observation, measurement, and recording} \quad Instrument, unit, location, calibration, and uncertainty};
+\node[layer] (representation) at (0,-2.30) {\textbf{Representation} \quad Relating a number, sign, or structure to the quantity of interest};
+\node[layer] (information) at (0,-3.45) {\textbf{Information model and code} \quad Probability, uncertainty, encoding, and interpretation rules};
+\node[layer] (physical) at (0,-4.60) {\textbf{Physical realization} \quad Signal, voltage, memory state, noise, and circuit limitations};
+\node[layer] (interpret) at (0,-5.75) {\textbf{Reading and interpretation} \quad Decoding, reconstruction, inference, and decision};
+\draw[link] (meaning) -- (measure);
+\draw[link] (measure) -- (representation);
+\draw[link] (representation) -- (information);
+\draw[link] (information) -- (physical);
+\draw[link] (physical) -- (interpret);
+\draw[->,dashed,thick,dikwteal] (interpret.west) to[out=180,in=180,looseness=1.18] (meaning.west);
+\node[font=\scriptsize,align=center,text width=7.3cm] at (0,-6.65) {The dotted arrow represents feedback: interpretation can lead us to revise the question and the method of observation.};
+\end{tikzpicture}
+\caption{A conceptual map of the booklet, from question and meaning to physical realization and interpretation. The boundaries between layers matter: data is not the same as representation, a code is not its physical carrier, and Shannon information is not human meaning. The feedback path shows how interpretation and prior knowledge can change later questions and measurements.}
+\label{fig:whole-book-map}
+\end{figure}
 
-When does a physical state become data for a system: when it changes, when the change is recorded, when it can be distinguished, or only when a system interprets it as standing for something else?
+Chapter 1 distinguished data, information, knowledge, and wisdom, while showing that these words do not have identical definitions across every discipline. The DIKW model can be a useful educational map, but we should not treat it as a final, universal law. We also saw that selecting data depends on the question and the method of observation. This dependence does not make reality arbitrary. It means that, before using a property as data, we should know what we recorded, how we recorded it, and which question we wanted to answer.
+
+Chapter 2 showed that representation is not merely visual resemblance or a linguistic convention. A sign may be related to its subject through resemblance, a causal connection, or convention. When discussing mental representation, we also need to distinguish the event itself, the memory we retrieve from it, and the mechanisms that make retrieval possible. The philosophical views introduced in the chapter do not offer identical answers. Each approaches the relationship between mind, sign, and world from a different direction.
+
+In Chapter 3, communication models and information theory gave us tools for measuring uncertainty and the limits of transmission. Shannon entropy measures the uncertainty of a probabilistic source, not the human meaning of a message. Channel capacity depends on the channel model and its assumptions. Kolmogorov complexity concerns the shortest description of a particular string and is not the same as Shannon entropy. These concepts answer different questions. We should not treat them as identical simply because they all use the word “information.”
+
+Chapter 4 brought the discussion closer to the physical world. A message is not the same thing as ink, a sound wave, or the states of a circuit. But every actual instance of storing or transmitting a message must be realized in a physical state. A signal is a physical change that can carry a message within a particular system. Noise, bandwidth, sampling, quantization, and logical thresholds determine how reliably these differences can be detected and reconstructed.
+
+Landauer's principle also shows that some logically irreversible operations, such as erasing an unknown bit, are subject to thermodynamic limits. The principle does not say that information is energy or that every computation produces a fixed amount of heat. It establishes a specific relationship between the irreversible loss of information and its physical cost.
+
+When reading the results, we should distinguish theoretical statements from educational examples. Landauer's relation is a thermodynamic lower bound for irreversible erasure under specified conditions. Shannon's entropy and capacity relations also have meaning within defined probability and channel models. By contrast, the temperature-sensor relationship and the 10-bit ADC example in Chapter 4 are hypothetical educational models for practising unit and code conversions. The 16-level quantizer also uses an educational convention and should not be identified with the architecture of every real ADC. The example of the \(SN74HC08\) gate uses documented values from the datasheet of one particular component and is valid only under those test conditions. The final conceptual map is a way to connect the ideas, not an empirical model that predicts the behaviour of every system.
+
+The answer offered by this booklet is therefore not a simple slogan such as “everything is data” or “information is just physics.” The more precise point is this: to understand data, we need to understand both the relationship between representation and interpretation and the material conditions that make recording, distinguishing, transmitting, and preserving it possible. Whenever we encounter data, we should not ask only, “What has been written down?” We should also ask which difference was recorded, in what medium it has remained stable, by which rule it is decoded, and what it represents for a particular system.
+
+And perhaps the final question is this: in a system, exactly when does a physical state stop being merely a state and become data that can be read, transmitted, and reasoned about?
