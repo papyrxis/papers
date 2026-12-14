@@ -96,6 +96,7 @@ jobs:
             git
             librsvg2-bin
             latexmk
+            lmodern
             make
             poppler-utils
             texlive-bibtex-extra
