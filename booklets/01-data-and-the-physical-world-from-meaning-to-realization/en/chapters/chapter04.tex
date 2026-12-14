@@ -254,6 +254,40 @@ Consider a device that displays room temperature. In the real world, temperature
 
 Analog and digital should therefore not be imagined as two different materials. Both are physical systems. The difference lies in how their states are represented and interpreted. In an analog system, the value of the signal is more directly related to the value being represented. In a digital system, physical values are mapped into a finite set of categories, which are then interpreted as discrete symbols.
 
+
+For a comparison using real instruments, Figure~\ref{fig:analog-digital-oscilloscopes} places two analog and two digital examples side by side.
+
+\begin{figure}[p]
+\centering
+\begin{minipage}{0.48\textwidth}
+  \centering
+  \includegraphics[width=\linewidth,height=4.2cm,keepaspectratio]{../../shared/images/oscilloscope-analog-device.jpg}
+  \par\smallskip{\small\bfseries Analog oscilloscope}
+\end{minipage}\hfill
+\begin{minipage}{0.48\textwidth}
+  \centering
+  \includegraphics[width=\linewidth,height=4.2cm,keepaspectratio]{../../shared/images/oscilloscope-analog-trace.jpg}
+  \par\smallskip{\small\bfseries Trace on a CRT display}
+\end{minipage}
+
+\vspace{0.35cm}
+\begin{minipage}{0.48\textwidth}
+  \centering
+  \includegraphics[width=\linewidth,height=4.2cm,keepaspectratio]{../../shared/images/oscilloscope-digital-device.jpg}
+  \par\smallskip{\small\bfseries Modern digital oscilloscope}
+\end{minipage}\hfill
+\begin{minipage}{0.48\textwidth}
+  \centering
+  \includegraphics[width=\linewidth,height=4.2cm,keepaspectratio]{../../shared/images/oscilloscope-digital-trace.jpg}
+  \par\smallskip{\small\bfseries Digitally recorded trace}
+\end{minipage}
+\caption{Four views of instruments used to observe signals: an analog oscilloscope and its waveform trace, alongside a digital oscilloscope and its recorded display.}
+\label{fig:analog-digital-oscilloscopes}
+\end{figure}
+
+The two upper images show a cathode-ray tube and its continuous trace. In the two lower images, the digital instrument samples the signal, and its display can retain, process, or show the recorded data at different scales. The waveform on the screen alone is not enough to identify the underlying technology. The main difference lies in how the instrument measures, samples, and represents the data internally.
+
+
 \subsection{Sampling: Making Time Discrete}
 \label{sub:sampling-time}
 
@@ -265,7 +299,7 @@ If we sample a signal at a rate of \(f_s\) samples per second, the time between 
 T_s=\frac{1}{f_s}.
 \]
 
-For example, a sampling rate of \(1000\,\mathrm{sample/s}\) means that we take one thousand measurements every second, with a time interval of one millisecond between samples. Sampling makes time discrete, but it does not yet make the measured values discrete. Each sample may still have a value anywhere within a continuous range.
+For example, a sampling rate of \(1000\,\mathrm{samples/s}\) means that we take one thousand measurements every second, with a time interval of one millisecond between samples. A rate of \(48{,}000\,\mathrm{samples/s}\), commonly used in digital audio, records 48,000 values per second. These numbers do not tell us the value of each sample; they tell us when the signal is measured. Sampling makes time discrete, but it does not yet make the measured values discrete. Each sample may still have a value anywhere within a continuous range.
 
 The Nyquist–Shannon sampling theorem gives a condition for reconstructing a band-limited signal from its samples. If a signal contains no frequency components above \(f_{\max}\), ideal reconstruction requires a sampling rate greater than twice that maximum frequency:
 
