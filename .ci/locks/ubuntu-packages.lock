@@ -1,6 +1,7 @@
 # Ubuntu apt package manifest for the Papers publication build.
 # One apt package name per line; this file is also the apt archive cache key.
 # LaTeX toolchain
+lmodern
 latexmk
 biber
 texlive-latex-base
