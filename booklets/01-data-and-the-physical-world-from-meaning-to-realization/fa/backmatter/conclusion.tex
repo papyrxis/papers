@@ -6,27 +6,32 @@
 
 برای مرور مسیر کتاب، می‌توانیم پیوند میان این پرسش‌ها را در یک نقشه‌ی واحد ببینیم. شکل \\ref{fig:whole-book-map} این مسیر را از پرسش آغازین تا خواندن و تفسیر دوباره نشان می‌دهد. لایه‌ها و پیکان‌ها برای سازمان‌دادن بحث‌اند، نه اینکه هر سامانه الزاماً همین مسیر ثابت یا رابطه‌ی علّی را طی کند.
 
-\begin{figure}[htbp]
+\begin{figure}[p]
 \centering
 \begin{tikzpicture}[
-  layer/.style={draw=genixblue!75,fill=genixblue!6,rounded corners=4pt,
-    text width=7.3cm,minimum height=0.78cm,align=center,font=\small,inner sep=5pt},
-  link/.style={->,very thick,genixgray}
+  layer/.style={draw=genixblue!75,fill=genixblue!5,rounded corners=3pt,
+    text width=8.6cm,minimum height=0.92cm,align=center,
+    font=\small,inner sep=5pt},
+  link/.style={->,semithick,draw=genixgray!85}
 ]
-\node[layer] (meaning) at (0,0) {\textbf{پرسش و معنا} \quad چه چیزی را می‌خواهیم بشناسیم یا درباره‌اش تصمیم بگیریم؟};
-\node[layer] (measure) at (0,-1.15) {\textbf{مشاهده، اندازه‌گیری و ثبت} \quad ابزار، واحد، محل اندازه‌گیری، کالیبراسیون و عدم‌قطعیت};
-\node[layer] (representation) at (0,-2.30) {\textbf{بازنمایی} \quad نسبت‌دادن یک عدد، نشانه یا ساختار به کمیت موردنظر};
-\node[layer] (information) at (0,-3.45) {\textbf{مدل اطلاعاتی و کد} \quad احتمال، عدم‌قطعیت، کدگذاری و قواعد تفسیر};
-\node[layer] (physical) at (0,-4.60) {\textbf{تحقق فیزیکی} \quad سیگنال، ولتاژ، حالت حافظه، نویز و محدودیت‌های مدار};
-\node[layer] (interpret) at (0,-5.75) {\textbf{خواندن و تفسیر} \quad رمزگشایی، بازسازی، استنباط و تصمیم};
-\draw[link] (meaning) -- (measure);
-\draw[link] (measure) -- (representation);
-\draw[link] (representation) -- (information);
-\draw[link] (information) -- (physical);
-\draw[link] (physical) -- (interpret);
-\draw[->,dashed,thick,dikwteal] (interpret.west) to[out=180,in=180,looseness=1.18] (meaning.west);
-\node[font=\scriptsize,align=center,text width=7.3cm] at (0,-6.65) {پیکان نقطه‌چین نشان‌دهنده‌ی بازخورد است: تفسیر می‌تواند پرسش و روش مشاهده را بازنگری کند.};
+\node[layer] (meaning) at (0,0) {\textbf{پرسش و معنا}\\[-1pt]{\footnotesize چه چیزی را می‌خواهیم بشناسیم یا درباره‌اش تصمیم بگیریم؟}};
+\node[layer] (measure) at (0,-1.22) {\textbf{مشاهده، اندازه‌گیری و ثبت}\\[-1pt]{\footnotesize ابزار، واحد، محل اندازه‌گیری، کالیبراسیون و عدم‌قطعیت}};
+\node[layer] (representation) at (0,-2.44) {\textbf{بازنمایی}\\[-1pt]{\footnotesize نسبت‌دادن یک عدد، نشانه یا ساختار به کمیت موردنظر}};
+\node[layer] (information) at (0,-3.66) {\textbf{مدل اطلاعاتی و کد}\\[-1pt]{\footnotesize احتمال، عدم‌قطعیت، کدگذاری و قواعد تفسیر}};
+\node[layer] (physical) at (0,-4.88) {\textbf{تحقق فیزیکی}\\[-1pt]{\footnotesize سیگنال، ولتاژ، حالت حافظه، نویز و محدودیت‌های مدار}};
+\node[layer] (interpret) at (0,-6.1) {\textbf{خواندن و تفسیر}\\[-1pt]{\footnotesize رمزگشایی، بازسازی، استنباط و تصمیم}};
+\draw[link] (meaning.south) -- (measure.north);
+\draw[link] (measure.south) -- (representation.north);
+\draw[link] (representation.south) -- (information.north);
+\draw[link] (information.south) -- (physical.north);
+\draw[link] (physical.south) -- (interpret.north);
+\draw[->,dashed,semithick,draw=dikwteal!85] (interpret.west) to[out=180,in=180,looseness=1.25] (meaning.west);
 \end{tikzpicture}
+\vspace{0.35em}
+\begin{minipage}{0.88\linewidth}
+\centering\footnotesize\color{genixgray}
+\textit{پیکان نقطه‌چین نشان‌دهنده‌ی بازخورد است: تفسیر می‌تواند پرسش و روش مشاهده را بازنگری کند.}
+\end{minipage}
 \caption{نقشه‌ی مفهومی کتاب از پرسش و معنا تا تحقق و بازخوانی فیزیکی. مرز هر لایه مهم است: داده با بازنمایی، کد با حامل فیزیکی و اطلاعات شانونی با معنای انسانی یکسان نیستند. مسیر بازخورد نشان می‌دهد تفسیر و دانش قبلی می‌توانند پرسش و اندازه‌گیری بعدی را تغییر دهند.}
 \label{fig:whole-book-map}
 \end{figure}
