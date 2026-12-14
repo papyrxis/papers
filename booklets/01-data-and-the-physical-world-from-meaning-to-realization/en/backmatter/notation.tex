@@ -1,3 +1,4 @@
+
 \chapter*{Symbols and Abbreviations}
 \addcontentsline{toc}{chapter}{Symbols and Abbreviations}
 \markboth{Symbols and Abbreviations}{Symbols and Abbreviations}
@@ -7,11 +8,15 @@ The symbols below are defined according to their use in the equations and exampl
 \section*{Information Theory and Probability}
 
 \begin{description}
+  \setlength{\itemsep}{0pt}
+  \setlength{\parsep}{0pt}
   \item[\(X\)] A random variable modeling the output or message of a source.
   \item[\(x_i\)] One possible outcome or message.
   \item[\(p_i\)] The probability of outcome \(x_i\).
   \item[\(I(x_i)\)] The self-information of outcome \(x_i\), equal to \(-\log_2 p_i\).
   \item[\(H(X)\)] The Shannon entropy of random variable \(X\).
+  \item[\(H(X\mid Y)\)] The conditional entropy of \(X\) after \(Y\) is known.
+  \item[\(I(X;Y)\)] The mutual information between \(X\) and \(Y\), equal to \(H(X)-H(X\mid Y)\).
   \item[\(H_2(p)\)] Binary entropy for two outcomes with probabilities \(p\) and \(1-p\).
   \item[\(M\)] The number of possible states or messages.
   \item[\(s\)] The number of symbols available at each position in a string.
@@ -19,6 +24,10 @@ The symbols below are defined according to their use in the equations and exampl
   \item[\(C\)] Channel capacity; in an electrical context, roman \(\mathrm{C}\) is the unit coulomb.
   \item[\(B\)] The bandwidth of a channel, usually measured in hertz.
   \item[\(S/N\)] The ratio of signal power to noise power.
+  \item[\(S\)] Signal power in the Shannon–Hartley relation.
+  \item[\(Y\)] The signal or quantity observed at the receiver; in an additive model, \(Y=X+N\).
+  \item[\(N\)] The noise term in an additive model; in the ratio \(S/N\), it denotes noise power.
+  \item[\(p\)] The probability of symbol inversion in a binary symmetric channel. In the definition of Kolmogorov complexity, \(p\) is also used for a program; the context determines its meaning.
   \item[\(K_U(x)\)] The Kolmogorov complexity of string \(x\) relative to reference machine \(U\).
   \item[\(U\)] The universal description machine used in the definition of Kolmogorov complexity.
   \item[\(|p|\)] The length of program description \(p\).
@@ -27,24 +36,53 @@ The symbols below are defined according to their use in the equations and exampl
 \section*{Time, Sampling, and Electricity}
 
 \begin{description}
+  \setlength{\itemsep}{0pt}
+  \setlength{\parsep}{0pt}
   \item[\(T_s\)] The time interval between successive samples.
+  \item[\(\Delta t\)] The time interval used to calculate the rate of charge flow; in the current relation, \(I=\Delta q/\Delta t\).
   \item[\(f_s\)] The sampling rate, in samples per second.
   \item[\(f_{\max}\)] The highest frequency present in a band-limited signal.
   \item[\(q\)] Electric charge.
+  \item[\(\Delta q\)] The change in electric charge over the interval being considered.
   \item[\(\Delta V\)] The electric potential difference between two points.
+  \item[\(I\)] Electric current; the context of the equation distinguishes it from \(I(x_i)\), self-information.
+  \item[\(I_{\mathrm{avg}}\)] Average current over the interval \(\Delta t\), equal to \(\Delta q/\Delta t\).
   \item[\(\Delta U\)] The change in electric potential energy.
   \item[\(k_{\mathrm B}\)] Boltzmann's constant.
-  \item[\(T\)] Absolute temperature, measured in kelvin.
+  \item[\(T\)] Absolute temperature, measured in kelvin; this symbol is used in Landauer's relation.
+  \item[\(T_{\mathrm C}\)] The measured temperature in degrees Celsius in the temperature-sensor example.
   \item[\(Q_{\min}\)] The lower bound on heat released when one bit is logically erased, within the scope of Landauer's principle.
   \item[\(\ln\)] The natural logarithm, with base \(e\).
   \item[\(\log_2\)] The logarithm with base two.
+  \item[\(V_{\mathrm{ref}}\)] The ADC reference voltage, which defines the conversion range in the model being used.
+  \item[\(n\)] The number of output bits of an ADC; the number of codes in an ideal binary converter is \(2^n\).
+  \item[\(\mathrm{LSB}\)] The size of one code step; in an ideal unipolar model it is \(V_{\mathrm{ref}}/2^n\).
+  \item[\(D\)] The integer ADC output code under the specified coding convention.
+  \item[\(V_s\)] The sensor output voltage in the hypothetical transfer relation.
+  \item[\(V_{\mathrm{in}}\)] The ADC input voltage.
+  \item[\(\widehat V\)] The voltage reconstructed from a digital code.
+  \item[\(\widehat T_{\mathrm C}\)] The reconstructed temperature in degrees Celsius.
+  \item[\(f_N\)] The Nyquist frequency, equal to half the sampling rate \(f_s\).
+  \item[\(N_{\mathrm{codes}}\)] The number of available codes; for an ideal \(n\)-bit converter, it is \(2^n\).
+  \item[\(V_{\mathrm{OH(min)}}\)] The minimum guaranteed output voltage in the logical-one state.
+  \item[\(V_{\mathrm{OL(max)}}\)] The maximum guaranteed output voltage in the logical-zero state.
+  \item[\(V_{\mathrm{IH(min)}}\)] The minimum input voltage that must be recognized as one.
+  \item[\(V_{\mathrm{IL(max)}}\)] The maximum input voltage that must be recognized as zero.
+  \item[\(NM_H, NM_L\)] The guaranteed noise margins for the logical-one and logical-zero states.
+  \item[\(V_{\mathrm{CC}}\)] The positive supply voltage of a circuit.
+  \item[\(P\)] Electric power; in the circuit example it is calculated using \(P=VI\).
+  \item[\(E\)] Transferred energy; in the circuit example it is calculated using \(E=P\Delta t\).
 \end{description}
 
 \section*{Abbreviations}
 
 \begin{description}
+  \setlength{\itemsep}{0pt}
+  \setlength{\parsep}{0pt}
   \item[DIKW] \textit{Data, Information, Knowledge, Wisdom}.
   \item[DNA] Deoxyribonucleic acid; the molecule involved in storing and transmitting hereditary information.
+  \item[ADC] \textit{Analog-to-Digital Converter}.
+  \item[LSB] \textit{Least Significant Bit}.
   \item[BSC] \textit{Binary Symmetric Channel}.
   \item[SI] The International System of Units.
 \end{description}
