@@ -71,7 +71,7 @@
 
 % Start every top-level section at the top of a fresh page.
 % Explicit \newpage commands in chapter sources are intentionally preserved.
-\pretocmd{\section}{\clearpage}{}{% 
+\pretocmd{\section}{\ifdim\pagetotal>0pt\clearpage\fi}{}{% 
   \PackageWarningNoLine{booklet}{Could not patch section page-break behavior}%
 }
 
