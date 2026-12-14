@@ -1,0 +1,682 @@
+
+\chapter{The Physical Realization of Data}
+\label{ch:physical-realization}
+
+\begin{notebox}[title=Learning Objectives]
+After reading this chapter, you should be able to:
+\begin{itemize}
+  \item Distinguish a message, its physical carrier, a signal, and the rules used to interpret them.
+  \item Recognize iconic, indexical, and symbolic signs and explain their differences with examples.
+  \item Explain the scope of Landauer's principle without extending it to every kind of computation.
+  \item Distinguish sampling from quantization, and a logical bit from a fixed voltage value.
+\end{itemize}
+\end{notebox}
+
+In the previous chapter, we discussed messages, uncertainty, and the limits of information transmission. We can now ask what material state carries a message when it is written, stored, or transmitted. To answer this, we need to distinguish a message's pattern from the physical instance that realizes it. We will move from natural signs and physical carriers to the thermodynamics of information, digital signals, and voltage.
+
+\section{How Is Physical Representation Possible? From Symbol to State}
+\label{sec:physical-representation}
+
+Let us return to the simple sentence from the beginning of the previous chapter: “Be here tomorrow at eight.” As long as this sentence exists only in your mind, we can treat it as mental content. But if you want to write it on paper, something has to happen. Your hand moves, the tip of the pen touches the paper, and some material remains on its surface. We can now see the sentence. Even after you leave the room, the writing remains on the desk.
+
+Something has moved from an abstract level to a physical one. The sentence, which could have existed in your mind or in speech, is now tied to a set of physical differences on paper. The shape of the letter “B” is not the shape of “H”; the placement of marks matters; and so do the spaces between words and their order. If the ink spreads or the paper tears, part of the message may no longer be recoverable.
+
+For a representation to be present in the physical world, the thing being represented does not have to be transported there. What is needed is a physical state that, with the help of a relationship and a rule of interpretation, can stand for that thing. In our example, the appointment itself has not been transferred onto the paper. Something on the paper has changed, and a reader interprets that change as a sign of the appointment.
+
+\subsection{From Symbol to State}
+\label{sub:symbol-to-state}
+
+We should use the word “state” carefully here. At any moment, a sheet of paper has a particular physical condition: its shape, colour, temperature, moisture, position, and many other properties. But not all of these properties matter equally when we read a sentence. When we write on paper, we select some differences from among all its physical properties to represent something: for example, the shape of the ink and its position on the page. The exact colour of the desk or the temperature of the room is usually not part of the message.
+
+This means that the same physical state can be described from different points of view, but only some of its aspects play a role in a given representational system. To read a Persian text, the shapes of the letters and their order matter. To examine the authenticity of a document, the type of ink, the pressure of the pen, the paper, and even traces of ageing may matter too. The same physical object can carry one kind of information in one context and another kind in a different context.
+
+Imagine two sheets of paper with the same sentence written on them. One was written with a blue ballpoint pen and the other with a black pencil. If we only read the text, the two may carry the same message. But if we are investigating how the text was written, when it was recorded, or whether the document is authentic, their physical differences become data as well. Which properties of an object count as “information” therefore depends on the question we ask and on the relationship between those properties and the subject of our investigation.
+
+A useful way to understand physical representation is this: one or more physical states are arranged so that, within a particular system, they can be used to distinguish, reconstruct, or infer something else. This definition does not require the state to be made from any particular material. Ink, light, sound, molecular arrangements, and electrical states can all play this role under suitable conditions.
+
+\subsection{Does Nature Produce Signs Too?}
+\label{sub:natural-traces-as-signs}
+
+So far, our examples have been made by people: writing, messages, symbols, and conventions. But does every sign have to be deliberately produced by a human being? If we enter a forest and look at the growth rings inside a tree trunk, can those rings tell us something about the tree's past? If we find a fossil in a layer of rock, can we use it to infer something about an organism that lived millions of years ago? In both cases, we encounter something that was not made to send us a message, yet can provide information about the past.
+
+Tree rings are a good example. As a tree grows, it records different growth patterns in response to conditions such as climate, water availability, temperature, and other environmental factors. In many species, these changes appear as rings in a cross-section of the trunk. By comparing the width and pattern of the rings with other samples, researchers can learn about the tree's growth and sometimes about past climatic conditions. This is not simply a matter of reading one ring: the species, growing environment, damage, and dating method all have to be considered. Figure~\ref{fig:tree-growth-rings} shows a real cross-section of a tree trunk; the closely spaced lines are successive growth rings. \autocite{speer2010,stgeorge2022treerings}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.90\textwidth,height=5.4cm,keepaspectratio]{../../shared/images/tree-rings.jpg}
+\caption{A close-up of a pine trunk cross-section, showing its annual growth rings.}
+\label{fig:tree-growth-rings}
+\end{figure}
+
+A fossil is also a physical trace of the past. It is not simply a “picture” of an ancient animal. Sometimes it consists of parts of the organism itself; in other cases, it is an impression or mould left behind. Such traces allow us to infer body shape, habitat, and sometimes how an organism moved or interacted with its environment. These inferences, however, depend on geological context and other evidence. A single trace does not necessarily reveal the whole story. \autocite{nps-fossils}
+
+In these examples, nature has not written a message on paper like an author. Tree rings and fossils are physical results of processes that connect causes and effects. We later study these traces and interpret them as signs of the past. It is therefore useful to distinguish a “physical trace” from a “representation for an interpreter.” A trace can exist even if nobody reads it. What it represents to us, however, depends on causal relationships, knowledge, and methods of interpretation.
+
+\subsection{From Schrödinger's “Aperiodic Solid” to the Structure of DNA}
+\label{sub:schrodinger-dna}
+
+The connection between physical structure and information matters not only for messages sent by people. One important example comes from biology: how are hereditary traits passed from one generation to the next? In the early decades of the twentieth century, scientists knew that heredity was connected to material inside cells, but the molecular structure that could explain the process was not yet known.
+
+In a series of lectures delivered in 1943 and published as the 1944 book \textit{What Is Life?}, Erwin Schrödinger approached life from the perspective of physics. To explain how hereditary material could be stable while still allowing variation, he used the expression “aperiodic solid.” He had in mind a structure that, unlike a simple crystal built from a regularly repeating unit, could have a complex, non-repeating arrangement while preserving information in its structure. Schrödinger used this as a physical hypothesis about hereditary material. In 1944, he did not know the molecular structure of DNA or describe it in the modern form. \autocite{schrodinger1944}
+
+Figure~\ref{fig:schrodinger-portrait} shows a historical portrait of Schrödinger.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.48\textwidth,height=5.2cm,keepaspectratio]{../../shared/images/schrodinger-portrait.jpg}
+\caption{A historical portrait of Erwin Schrödinger, from the Smithsonian Institution Libraries collection.}
+\label{fig:schrodinger-portrait}
+\end{figure}
+
+A few years later, in 1953, James Watson and Francis Crick published a model of the molecular structure of DNA. Their work helped explain the role of nucleotide arrangements in heredity. We could now describe more precisely how the order of chemical units in a molecule records differences that can be read, copied, and used in biological processes. \autocite{watsoncrick1953}
+
+One important visual document in this history is “Photo 51.” In May 1952, Rosalind Franklin and her student Raymond Gosling recorded an X-ray diffraction pattern of the B form of DNA on photographic film. The image in Figure~\ref{fig:photo-51} is an archival print from around 1953, with notes by Franklin and Aaron Klug. Photo 51 is not a direct photograph of the molecule; it is an X-ray diffraction pattern. Historical research shows that Franklin had already analysed the helical features of the B form from Photograph 49. Photo 51 was a better-centred record of the same pattern, not an image that revealed the structure all by itself. \autocite{franklinGosling1953,sponselSutton2026}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.58\textwidth,height=6.0cm,keepaspectratio]{../../shared/images/photo-51.jpg}
+\caption{An archival print of Photo 51 with notes by Rosalind Franklin and Aaron Klug, circa 1953: an X-ray diffraction pattern of the B form of DNA.}
+\label{fig:photo-51}
+\end{figure}
+
+To see a model of the structure that these findings helped researchers understand, Figure~\ref{fig:dna-double-helix} shows the DNA double helix. This is an explanatory molecular illustration, not the historical Photo 51 and not a microscopic image of a single molecule.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth,height=5.4cm,keepaspectratio]{../../shared/images/dna-double-helix.jpg}
+\caption{An explanatory view of the DNA double helix. The sugar-phosphate backbones and base pairs form the molecular arrangement that carries hereditary sequences.}
+\label{fig:dna-double-helix}
+\end{figure}
+
+We should not casually treat DNA as if it were identical to a human text. In a text, letters become words and sentences according to linguistic conventions. In DNA, the order of molecules operates within a network of chemical and cellular processes. The effects of a sequence also depend on the cell's mechanisms, gene regulation, and biological context. Still, this example makes one important point: hereditary information cannot be passed on without a specific and stable molecular structure. What is transmitted from one generation to the next is not an idea floating in the air; it is a physical arrangement that can be copied and can affect cellular processes under suitable conditions.
+
+Compare this example with tree rings and fossils. Trees and rocks preserve physical traces of the past without any intention to communicate. DNA is also a physical structure, but it plays a role in storing and transmitting hereditary information through biological processes. In all three cases, understanding what has been recorded requires us to look beyond the material itself and understand the relationship between structure, process, and interpretation.
+
+\subsection{Peirce's Triad: Icon, Index, and Symbol}
+\label{sub:peirce-icon-index-symbol}
+
+We can now turn to one of Charles Sanders Peirce's important classifications. To explain different kinds of signs, Peirce distinguished three familiar categories: icon, index, and symbol. It is useful to follow all three through a shared subject so that the examples do not distract us. In Figure~\ref{fig:peirce-tree-signs}, all three relationships refer to the general subject of a tree: an image of a tree, a physical trace of its growth, and a word used to refer to it. The tree photograph and the trunk cross-section are independent examples, not two images of the same individual tree. Their conceptual connection comes from their shared subject and the kind of sign relationship each illustrates. \autocite{peirce-cp,sep-peirce-semiotics}
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{0.31\textwidth}
+  \centering
+  \includegraphics[width=\linewidth,height=3.35cm,keepaspectratio]{../../shared/images/ponderosa-pine.jpg}
+  \par\smallskip{\small\bfseries (a) Icon}
+  \par{\scriptsize A tree image based on visual similarity}
+\end{minipage}\hfill
+\begin{minipage}{0.31\textwidth}
+  \centering
+  \includegraphics[width=\linewidth,height=3.35cm,keepaspectratio]{../../shared/images/tree-rings.jpg}
+  \par\smallskip{\small\bfseries (b) Index}
+  \par{\scriptsize Growth rings as traces of a growth process}
+\end{minipage}\hfill
+\begin{minipage}{0.31\textwidth}
+  \centering
+  \fbox{\parbox[c][3.35cm][c]{\linewidth}{\centering\Huge\bfseries Tree}}
+  \par\smallskip{\small\bfseries (c) Symbol}
+  \par{\scriptsize A word based on linguistic convention}
+\end{minipage}
+\caption{One subject, three sign relationships: a tree image refers through resemblance, growth rings through a causal connection, and the word “tree” through linguistic convention.}
+\label{fig:peirce-tree-signs}
+\end{figure}
+
+In panel (a), a photograph of a tree is an icon because it refers through visual resemblance. The photograph is not the tree itself, and it does not record all of the tree's properties. But its shape, colour, and arrangement represent some aspects of the subject.
+
+In panel (b), growth rings are an index. They were formed by the actual process of growth inside the trunk, so they have a causal connection to the tree's biological past. Researchers use the width, density, and pattern of the rings to infer how the tree grew and, sometimes, what its environment was like. This relationship is not merely visual similarity.
+
+In panel (c), the word “tree” is a symbol. The shapes of its letters do not naturally resemble a trunk and branches, nor were they physically produced by the tree itself. The word refers to its subject through the conventions and habits of English. Someone who does not know those conventions cannot recover its meaning from the letters alone.
+
+These three categories should not be treated as completely separate boxes with no overlap. A photograph resembles its subject, but it is also causally connected to the scene through the light that was recorded. The value of Peirce's classification is that it makes us ask how a sign's relationship to its subject is established. \autocite{sep-peirce-semiotics}
+
+\subsection{What Is a Signal? Information and Its Physical Medium}
+\label{sub:what-is-signal}
+
+We can now define a word we have used several times in this chapter: signal. In everyday use, a signal is something whose presence or change can indicate that an event has occurred. In engineering and communication theory, a signal is usually a physical quantity that varies over time or space and whose variations can be used to represent or transmit information. Air pressure in speech, light intensity in a flash, an electromagnetic field in radio communication, and voltage in a circuit are examples of physical signal carriers.
+
+A signal should not be confused with information. A signal is something that happens in the physical world. Information is what we receive or reconstruct from that signal within a representational system. A sound wave may carry an English sentence, but to someone who does not know English, that same wave is not necessarily an understandable linguistic message. Physically, the wave exists and its pressure can be measured. From a communication perspective, what message the pressure changes carry depends on encoding and interpretation.
+
+Not every physical change is automatically a signal. When a leaf moves in the wind, that movement is a physical event. But unless we relate it to something in a particular way, it does not necessarily function as a signal for us. If we read the movement of leaves as evidence that the wind is blowing, we are using it to infer something about the environment. In a communication system, a signal is usually used deliberately or at least according to an interpretable relationship. In nature, however, processes can leave traces without any intention to communicate, and those traces may later function as signs for us.
+
+A signal therefore sits at the boundary between two domains. On one side, it is a physical event or quantity that can be measured. On the other, it plays a role in a representational system and can carry information for a receiver. If we speak only about abstract information, we do not explain how anything is stored or transmitted in the real world. If we speak only about physical changes, we have not yet explained why some of those changes acquire a particular meaning for us.
+
+\section{Information and Its Carrier: Can Information Exist Independently of a Carrier?}
+\label{sec:information-and-carrier}
+
+We now reach a question that may have been forming in our minds since the example of paper and ink: if a message can exist on paper, in air, in light, or inside an electronic device, does information itself exist independently of these carriers? In other words, is information something like an abstract object that we can realize in a suitable material whenever we need it, or is information always and from the beginning dependent on a physical state?
+
+To make the issue clearer, consider a piece of music. We may write a musical work as a score, perform it with an orchestra, record a particular performance on a gramophone record or tape, and later play it back from a digital file. These are not all the same thing. The musical work is a structure or type; a performance is a particular event in time; a recording is a physical record of a performance; and playback is a new event produced from that record. Yet these different instances can transmit or reconstruct a shared musical structure.
+
+We should therefore distinguish a describable pattern from the physical instance that realizes it. A musical structure or message can be represented in several different carriers. But we should not conclude that, during storage or transmission, an abstract object literally moves from one material to another. Each time, we encounter a physical instance or event that represents the same pattern according to particular rules.
+
+\subsection{Abstract Existence and Physical Realization: Two Different Questions}
+\label{sub:platonism-vs-physicalism}
+
+We need to separate two philosophical questions here. The first is whether mathematical structures or abstract objects, such as the number seven, exist independently of their physical instances. This question appears in debates about mathematical Platonism and realism about abstract objects. In contemporary usage, “Platonism” names a metaphysical position about the existence of abstract objects; we should not identify this term without qualification with every historical teaching of Plato himself. We can represent the number seven with seven stones, a symbol on paper, or states in computer memory, but none of these instances is the number seven itself. \autocite{sep-platonism-metaphysics}
+
+The second question concerns real events: when we store a message in a computer or send it to a receiver, must there be a physical state that realizes the message? For actual systems, the answer is yes. A computer must have particular physical states in its memory, and voice communication must take place through changes in air pressure, electrical signals, or some other physical phenomenon.
+
+These are not two opposing answers to the same question. Even someone who believes that abstract structures exist independently can accept that an actual instance of message storage or transmission is realized in a material system. A physicalist, on the other hand, can accept that one pattern may be implemented in different materials and mechanisms. The metaphysical question about the existence of numbers is not the same as the engineering question of how a message is stored and transmitted in the world.
+
+In philosophy, we can approach this issue from two broad directions. One view gives mathematical and informational structures a kind of abstract existence. From this perspective, a mathematical relationship or the structure of a message is not reducible to the particular material that records it. The number seven can be written on paper, represented by seven stones, or stored in a computer, but the concept of seven is not identical to any of these instances. This view is often discussed within mathematical Platonism or realism about abstract objects. \autocite{sep-platonism-metaphysics}
+
+Physicalism, by contrast, emphasizes that every real event and process, including every process of storing or transmitting information, must be realized in a physical state. When a computer stores a file, particular physical states exist in its memory. When a person reads a sentence, light, the visual system, and neural processes are involved. From this perspective, we cannot describe an actual communication process without something physical taking place.
+
+Neither position should be oversimplified. A physicalist can accept that an informational pattern may be realized in several different substrates, and that we do not need to describe the material of every instance separately when discussing the pattern. Conversely, someone who believes in the independent existence of abstract structures still has to consider physical carriers and events when explaining how a message travels from one device to another.
+
+For the purposes of this booklet, we do not need to settle the independent existence of abstract objects. It is enough to distinguish two levels: we can define the pattern of a message abstractly, but whenever we actually store, send, or receive that message, we encounter a physical instance of the pattern. This distinction allows a text on paper and a text in digital memory to represent the same message without having physically identical carriers. \autocite{floridi2010,sep-multiple-realizability}
+
+\subsection{Logical State and Physical State}
+\label{sub:logical-state-vs-physical-state}
+
+To make this distinction more precise, let us separate two expressions: logical state and physical state. When an algorithm says that the value of a variable is zero or one, it describes a state at the logical level. It does not mean that a tiny object labelled zero or one is sitting inside the computer. Zero and one are two possible values in an abstract model.
+
+When the same algorithm runs on a computer, however, there must be a physical state that distinguishes these two logical values. It may be represented by a voltage range, the direction of magnetization in a region, the amount of stored electric charge, or another physical state. What matters is that the system can distinguish these states reliably enough to perform its operations.
+
+The relationship between logical and physical states is usually neither one-to-one nor tied to a single material. A system may map many different physical states to one logical value. For example, all voltage values within a particular range may be treated as the same value by a circuit. They may be physically different, but they all represent the same logical state. What matters for computation is the distinction the system can detect and use correctly, not whether every physical instance has one exact, ideal value.
+
+This is the idea of multiple realizability: an abstract structure or operation can be implemented in different physical substrates. A mechanical machine, an electronic circuit, and a biological process may perform similar operations at some level of description, even though their physical mechanisms differ. We can discuss their logical behaviour at an abstract level, but to understand how they work, we must return to their physical implementation. \autocite{sep-multiple-realizability,marr1982}
+
+One important point now becomes clear: information does not mean that a small collection of “real bits” floats around in nature. What exists inside a device is a set of physical states that are interpreted as logical states according to its design and conventions. A physical state may be measurable, but until we know which of its differences matter to the system, we have not yet explained what data it represents.
+
+\section{Does Information Have a Physical Cost? Maxwell's Demon}
+\label{sec:maxwell-demon}
+
+So far, we have mostly discussed storing and transmitting information. But if information is realized in the physical world, does that realization have consequences for physics? Can we record, preserve, change, and erase information without any cost? This question takes us to one of the best-known thought experiments in the history of physics: Maxwell's demon. \autocite{maxwell1871,bennett1982}
+
+In his 1871 book \textit{Theory of Heat}, James Clerk Maxwell introduced an imaginary being that later became known as Maxwell's demon. Imagine a container of gas divided into two parts by a wall. There is a small opening in the wall, and a very precise being can open and close it. The being observes gas molecules one by one and determines their speeds. Whenever a fast molecule approaches the opening, it lets the molecule pass to one side; whenever a slow molecule arrives, it lets it pass to the other side. After some time, one side of the container becomes warmer and the other cooler, apparently without any energy being spent. \autocite{maxwell1871}
+
+Why is this strange? If we can create a temperature difference without doing work, it seems that we have found a way to reduce the total entropy of the system, which appears to conflict with the usual formulation of the second law of thermodynamics. Maxwell did not intend to simply disprove the second law with an imaginary creature. His thought experiment was a way to ask what role observation, measurement, and knowledge of molecular states play in thermodynamic accounting. \autocite{maxwell1871}
+
+The important point is that the being must measure the molecules' speeds and remember the results in order to make decisions. If it has no information about the molecules' states, it cannot choose which molecules should pass through the opening. Maxwell's problem therefore quickly becomes a problem about information: can knowing the state of a system allow us to do something that would otherwise be impossible? And if so, must the measurement and storage of that knowledge also have a physical cost? \autocite{maxwell1871,bennett1982}
+
+\subsection{The Szilard Single-Molecule Engine}
+\label{sub:szilard-engine}
+
+In 1929, Leo Szilard studied a simpler and more precise version of the problem. Instead of a container full of gas, imagine a small box containing only one gas molecule. We insert a movable wall in the middle of the box, dividing it into two parts. The molecule is on one side or the other, but before measurement we do not know which. \autocite{szilard1929}
+
+If we can determine the molecule's location, we can use the piston or wall to extract work from the molecule's thermal motion. In the simple model where the two sides of the box are equally likely, the measurement has two possible outcomes, “left” and “right,” and gives us one bit of information about the molecule's position. If the two sides are not equally likely, the uncertainty before measurement is not necessarily one bit; it must be described by binary entropy. Szilard showed how information and thermodynamics can be connected in this small example. \autocite{szilard1929}
+
+This example alone does not answer every question. We must consider the complete cycle of the device: the gas, the wall, the measuring apparatus, and the memory that stores the result. If we want to return the device to its initial state and repeat the cycle, we must also deal with the information that has been recorded. Memory cannot collect new information forever without limit; at some point, it must be returned to a state ready for the next cycle.
+
+\subsection{Landauer's Principle: Erasing Information and Heat}
+\label{sub:landauer-principle}
+
+In 1961, Rolf Landauer examined the relationship between computation and thermodynamics. His central idea was that we should not treat all information-processing operations as if they were the same. Some operations are logically reversible: if we know the output, we can uniquely recover the input. Other operations map several different input states to one output state. In that case, information about the differences between the inputs is lost. \autocite{landauer1961,bennett1982}
+
+Consider the NOT operation, which changes zero to one and one to zero. If we know the output, we can recover the input, so this operation is logically reversible. The operation “erase,” which changes both zero and one into zero, is not reversible. If the output is zero, we can no longer tell whether the original input was zero or one. Two different states have been reduced to one.
+
+Landauer's principle states that if we irreversibly erase an unknown bit whose two states are equally likely, returning it to a standard state at temperature \(T\), at least the following amount of heat is released to the environment:
+
+\[
+Q_{\min}=k_{\mathrm B}T\ln 2.
+\]
+
+Here, \(k_{\mathrm B}\) is Boltzmann's constant and \(T\) is absolute temperature. If the bit initially has an asymmetric probability distribution, the erasure bound depends on the entropy of that distribution and is not necessarily equal to \(k_{\mathrm B}T\ln 2\). The relation concerns logically irreversible erasure under specified thermodynamic conditions. It does not apply to every act of reading, writing, moving, or computing. \autocite{landauer1961,bennett1982,sep-information-entropy}
+
+This qualification matters because Landauer's principle is sometimes simplified into the claim that “every information-processing operation has a fixed energy cost.” That is not accurate. Landauer focused on erasure and irreversible operations. In principle, logically reversible computation can dissipate much less heat, at least in an ideal process carried out sufficiently slowly. Real implementations still have physical costs because of speed, noise, friction, resistance, and other limitations, but those costs should not be confused with Landauer's fundamental bound. \autocite{bennett1982,sep-information-entropy}
+
+We can follow the reasoning behind the bound in a few steps. Before erasure, the unknown bit has two possible states, which we treat as equally likely. There is therefore one bit of uncertainty about its state. The erasure operation maps both possibilities to one memory state, removing that one bit of uncertainty from the memory. If this reduction in the system's entropy occurred without compensation in the environment, the total entropy would decrease, which would conflict with the second law of thermodynamics. In an ideal isothermal process, at least \(k_{\mathrm B}\ln 2\) of entropy must be transferred to the environment. Since heat transferred at temperature \(T\) is related to entropy change by \(Q=T\Delta S\), the minimum heat is \(k_{\mathrm B}T\ln 2\). This argument assumes an unknown bit with two equally likely states. If the probabilities are unequal, the initial uncertainty and the erasure bound change. \autocite{landauer1961,bennett1982,berut2012landauer}
+
+We can now return to Maxwell's demon. The demon must obtain information about the molecules, keep it in memory, and eventually prepare that memory for another cycle. Later analyses showed that the memory-erasure stage, which returns the memory to a standard state, cannot escape Landauer's thermodynamic limit. The apparent contradiction in Maxwell's thought experiment is therefore resolved: knowing and making decisions inside a physical system do not place that system outside the laws of thermodynamics. \autocite{bennett1982,sep-information-entropy}
+
+We should be careful here too. Landauer's principle does not say that information is energy or that every bit is a fixed packet of energy. It shows that some logical operations, when implemented in a physical system, are subject to thermodynamic limits. Information is a description or structure; energy and heat are physical quantities. Their relationship is real and deep, but treating them as identical would be a mistake. \autocite{landauer1961,bennett1982,sep-information-entropy}
+
+This limit has not remained only a theoretical argument. In an experiment reported by Bérut and colleagues in 2012, a colloidal particle in a double-well potential acted as a one-bit memory. The researchers returned the particle to a standard state through a controlled cycle and measured the heat released. Over long and slow cycles, the average dissipated heat approached Landauer's bound; faster cycles dissipated more. This experiment used a model physical memory, not the processor of an ordinary computer. It is evidence for a fundamental limit, not a measurement of the energy used by every bit in today's devices. \autocite{berut2012landauer}
+
+To see the scale of this bound, suppose the environment is at \(T=300\,\mathrm{K}\). Using Boltzmann's constant \(k_{\mathrm B}=1.380\,649\times10^{-23}\,\mathrm{J/K}\), we obtain:
+
+\[
+\begin{aligned}
+Q_{\min}
+&=(1.380\,649\times10^{-23})(300)\ln 2\\
+&\approx2.87\times10^{-21}\,\mathrm{J}.
+\end{aligned}
+\]
+
+This is an extremely small number, but it does not mean “the energy used for each bit in a modern computer.” It is the lower bound on heat released when irreversibly erasing an unknown bit with two equally likely states under the stated assumptions. Comparing it with a processor's power consumption is meaningful only when the operation, number of logical erasures, temperature, and physical conditions are clearly specified.
+
+\section{From Continuous to Discrete: Why Digital Signals?}
+\label{sec:continuous-to-discrete}
+
+We now know that information can be carried by a physical state, and that a signal is one important form of such a carrier. But we have not yet explained why many modern systems convert continuous quantities into a set of discrete symbols instead of storing or transmitting the continuous values directly. Why do we turn continuous human speech into numerical samples? Why do computers usually work with zeros and ones? Is this only a historical convention, or is there a deeper technical reason?
+
+To answer, we first need to distinguish two kinds of continuity in a signal: continuity in time and continuity in value. They are related, but they are not the same. A signal may be defined at every moment in time while taking only a few possible values. Conversely, it may be measured only at specific moments while its value can vary continuously. Once we make this distinction clear, we can understand the stages involved in analog-to-digital conversion.
+
+\subsection{Analog and Digital Signals}
+\label{sub:analog-digital-signals}
+
+In an analog signal, the value can change continuously within a range. For example, the air pressure produced when we speak changes as a waveform over time. A microphone can convert these changes into variations in an electrical quantity. In an ideal model, the amplitude of this signal can take any value within a continuous range, not just a few predetermined levels.
+
+In a digital signal, information is represented using a finite set of discrete states or symbols. In the simplest case, this set contains only two symbols: zero and one. But we should not confuse being digital with having a square-wave shape or even with having exactly two logical values. The essential point is that the system distinguishes discrete states and represents information through those distinctions. A digital system may have a physically continuous waveform, yet interpret it as one of two or more distinguishable ranges.
+
+Consider a device that displays room temperature. In the real world, temperature changes continuously over time, and the sensor interacts with a continuous physical phenomenon. But a digital display may show only whole numbers: 20, 21, 22, and so on. The real temperature has been mapped to a discrete value. A more precise device may display one decimal place, making the set of displayable values finer. Even then, it still works with a finite set of values.
+
+Analog and digital should therefore not be imagined as two different materials. Both are physical systems. The difference lies in how their states are represented and interpreted. In an analog system, the value of the signal is more directly related to the value being represented. In a digital system, physical values are mapped into a finite set of categories, which are then interpreted as discrete symbols.
+
+\subsection{Sampling: Making Time Discrete}
+\label{sub:sampling-time}
+
+Suppose we want to record a signal that changes continuously over time. A computer cannot store every instant of a continuous process as a separate value. Instead, it measures the signal at particular moments. This process is called sampling. The result is a sequence of values, each associated with a specific time.
+
+If we sample a signal at a rate of \(f_s\) samples per second, the time between two successive samples is:
+
+\[
+T_s=\frac{1}{f_s}.
+\]
+
+For example, a sampling rate of \(1000\,\mathrm{sample/s}\) means that we take one thousand measurements every second, with a time interval of one millisecond between samples. Sampling makes time discrete, but it does not yet make the measured values discrete. Each sample may still have a value anywhere within a continuous range.
+
+The Nyquist–Shannon sampling theorem gives a condition for reconstructing a band-limited signal from its samples. If a signal contains no frequency components above \(f_{\max}\), ideal reconstruction requires a sampling rate greater than twice that maximum frequency:
+
+\[
+f_s>2f_{\max}.
+\]
+
+The quantity \(f_s/2\) is called the Nyquist frequency. Components above this frequency can appear as lower-frequency components in the sampled data. This effect is called aliasing. It means that different continuous signals can produce the same sequence of samples, so the receiver cannot distinguish them from the samples alone. \autocite{cmu-sampling-theorem,shannon1949noise}
+
+Suppose we sample a sinusoidal component at \(900\,\mathrm{Hz}\) with a sampling rate of \(f_s=1000\,\mathrm{sample/s}\). The Nyquist frequency is \(500\,\mathrm{Hz}\), so the 900 Hz component lies above it. In the samples, it can appear like a 100 Hz component with an inverted phase. The receiver cannot distinguish the two signals from those samples alone. For a signal containing components up to 900 Hz, the sampling rate must be greater than \(1800\,\mathrm{sample/s}\). In practice, we also need a transition band for the filter. An anti-aliasing filter must sufficiently attenuate components that could fold into the band of interest before sampling. Merely choosing a higher sampling rate does not replace filtering or knowledge of the input spectrum. Figure~\ref{fig:aliasing-900hz} shows how samples of a 900 Hz wave align with an inverted-phase 100 Hz wave. \autocite{cmu-sampling-theorem,analogdevices-antialiasing2002,oppenheim2010}
+
+A small historical note is worth mentioning here. In his 1924 paper on telegraph transmission limits, signal shaping, and code selection, Harry Nyquist discussed the relationship between bandwidth and transmission rate. That paper did not state the time-domain sampling theorem in its modern form. Kotelnikov formulated the sampling theorem for baseband and bandpass signals in 1933, and Shannon later gave a well-known formulation in 1949. Nyquist's paper is therefore useful historical context for bandwidth and signalling rate, not the primary source of the sampling theorem itself. \autocite{nyquist1924,kotelnikov1933reprint2006,shannon1949noise}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.66cm,y=1.05cm]
+  \draw[->,thick] (0,-1.35) -- (10.45,-1.35) node[right] {\small Time (ms)};
+  \draw[->,thick] (0,-1.45) -- (0,1.55) node[above] {\small Amplitude};
+  \draw[gray!35] (0,0) -- (10,0);
+  \foreach \x in {0,2,4,6,8,10} {
+    \draw[gray!25] (\x,-1.2) -- (\x,1.25);
+    \node[below,font=\scriptsize] at (\x,-1.38) {\x};
+  }
+  \draw[genixblue,very thick,smooth,domain=0:10,samples=300]
+    plot (\x,{sin(324*\x)});
+  \draw[dikwamber,dashed,very thick,smooth,domain=0:10,samples=300]
+    plot (\x,{-sin(36*\x)});
+  \foreach \n in {0,...,10} {
+    \pgfmathsetmacro{\samplevalue}{-sin(36*\n)}
+    \fill[dikwcoral] (\n,\samplevalue) circle (2.4pt);
+  }
+  \node[anchor=west,font=\scriptsize,genixblue] at (0.25,1.37) {Original signal: 900 Hz};
+  \node[anchor=west,font=\scriptsize,dikwamber] at (4.1,1.37) {Alias in samples: 100 Hz};
+  \node[anchor=west,font=\scriptsize,dikwcoral] at (7.4,1.37) {Samples};
+\end{tikzpicture}
+\caption{Sampling a 900 Hz signal at 1000 samples per second. The sample points lie exactly on a 100 Hz wave with inverted phase. From these samples alone, the original signal cannot be distinguished from its alias.}
+\label{fig:aliasing-900hz}
+\end{figure}
+
+\subsection{Quantization: Making Values Discrete}
+\label{sub:quantization-amplitude}
+
+Sampling makes the measurement times discrete, but the value of each sample may still be any number in a continuous range. To store it digitally, we must also map the possible values to a limited set of levels. This step is called quantization.
+
+Suppose an educational quantizer represents the range from zero to ten volts using sixteen uniformly spaced levels, with both endpoints included as reconstruction levels. Under this convention, the distance between adjacent levels is:
+
+\[
+\Delta=\frac{10-0}{16-1}\approx0.667\,\mathrm{V}.
+\]
+
+The reconstruction levels are 0, 0.667, 1.333, 2.000, 2.667 volts, and so on up to 10 volts. If the input is \(2.3\,\mathrm{V}\), the nearest level is \(2.0\,\mathrm{V}\). The quantized output is therefore \(2.0\,\mathrm{V}\), and the error is \(0.3\,\mathrm{V}\). With nearest-level quantization for an input inside the range, the absolute error is at most half the level spacing, or approximately \(0.333\,\mathrm{V}\).
+
+We should distinguish this convention from the one used by many ADCs. In an ideal \(n\)-bit converter with \(2^n\) code intervals, the width of each interval is usually found by dividing the reference range by \(2^n\). The codes belong to intervals; the two endpoints of the range are not necessarily both reconstruction levels. When solving a problem, we must be clear about whether we are counting reconstruction levels or code intervals. The spacing and mapping rule depend on that convention.
+
+If we increase the number of levels, the distance between them becomes smaller and the representation can usually become more precise. An \(n\)-bit converter can produce \(2^n\) different codes, numbered from zero to \(2^n-1\). An 8-bit converter therefore has 256 codes, from 0 to 255, while a 16-bit converter has 65,536 codes, from 0 to 65,535. In a typical converter, each code corresponds to an input interval, and a representative value is used for reconstruction. Do not confuse the number of codes with the educational example above, where sixteen reconstruction levels included both endpoints. This does not mean that every sample necessarily contains that many useful bits of information; sensor quality, noise, measurement range, and circuit accuracy also matter.
+
+Converting an analog signal to digital data therefore involves at least two conceptual operations: sampling makes time discrete, and quantization makes the amplitude or value discrete. Each quantized level is then represented by a binary code. These three stages should not be confused: recording samples, selecting levels, and assigning codes to those levels are different tasks.
+
+Figure~\ref{fig:sampling} illustrates sampling. The blue curve is the continuous signal, while the points show only the values recorded at particular moments. No amplitude quantization has yet taken place in this figure.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.85cm,y=0.62cm]
+  \draw[->,thick] (0,0) -- (8.4,0) node[right] {Time};
+  \draw[->,thick] (0,-1.2) -- (0,2.2) node[above] {Amplitude};
+  \draw[genixblue,very thick,smooth] plot coordinates {(0,0.1)(0.5,0.7)(1,1.3)(1.5,1.65)(2,1.55)(2.5,1.0)(3,0.3)(3.5,-0.4)(4,-0.8)(4.5,-0.9)(5,-0.5)(5.5,0.1)(6,0.8)(6.5,1.35)(7,1.5)(7.5,1.0)(8,0.25)};
+  \foreach \x/\y in {0/0.1,0.8/1.05,1.6/1.62,2.4/1.1,3.2/-0.1,4/-0.8,4.8/-0.65,5.6/0.2,6.4/1.25,7.2/1.25,8/0.25} {
+    \draw[densely dashed,genixgray] (\x,0) -- (\x,\y);
+    \fill[dikwteal] (\x,\y) circle (2.1pt);
+  }
+  \node[anchor=west,font=\scriptsize,genixblue] at (0.2,2.05) {Continuous wave};
+  \node[anchor=west,font=\scriptsize,dikwteal] at (4.0,2.05) {Measured samples};
+\end{tikzpicture}
+\caption{Sampling measures a continuous signal at specified moments. This figure shows only time sampling; amplitude quantization is a separate step.}
+\label{fig:sampling}
+\end{figure}
+
+\subsection{Why Digital? The Benefits of Discretization}
+\label{sub:why-digital}
+
+If an analog signal can be continuous and precise, why limit ourselves to a finite set of levels and symbols? The answer is not that digital signals are always more accurate or better. Each method has its own limitations. An analog signal can represent subtle changes without a quantization step, but noise and distortion can continuously affect its value along the path. In many systems, copying or amplifying an analog signal may also preserve or increase some of the noise.
+
+In a digital system, the receiver does not need to measure the physical value of the signal with infinite precision. It only needs to determine which permitted range the signal belongs to. If the received level changes slightly because of noise but remains within the range for the same symbol, the logical value can still be read correctly. The system can then regenerate the signal at a standard level and remove some of the unwanted variation.
+
+For example, suppose zero is represented by a low voltage range and one by a high voltage range. The receiver has a threshold and identifies the symbol according to which side of that threshold the input falls on. If the voltage rises or falls slightly without crossing the decision boundary, the bit may still be read correctly. This tolerance is one reason digital systems are widely used for transmission and storage.
+
+Another advantage is the possibility of using error-detection and error-correction codes. When information is represented as discrete symbols, we can define precise mathematical relationships among them. By adding redundant bits, we can detect or correct some errors. Digital data is also relatively easy to copy, process, compress, and combine with other data. These properties have made digital representation central to modern computers and networks.
+
+Digital systems are not independent of physics, however. Voltage levels can still change in the presence of noise, memory still has physical limitations, and disturbances beyond the allowed range can cause the receiver to identify the wrong symbol. Being digital does not mean that errors disappear. It means that a set of discrete states and safety margins has been designed so that they can be distinguished. If the levels are too close, timing is inaccurate, or noise exceeds the permitted margin, information can still be lost.
+
+The move from analog to digital is therefore not a move from physics to abstraction. Both involve physical quantities; only the representational convention changes. In an analog system, the signal value is more directly related to the value being represented. In a digital system, physical values are mapped into a set of categories, and those categories are interpreted as discrete symbols.
+
+\section{Why Electricity? From Abstract Information to Voltage}
+\label{sec:why-electricity}
+
+We have now reached a point where we can ask the opening question in more detail. If a message must be stored or transmitted in the physical world, why do computers and many communication systems use electrical phenomena? Why not do everything with light, sound, mechanical motion, or even chemical reactions?
+
+Electricity is not the only possible method. Light is used to transmit data through optical fibre; magnetic fields play a role in some storage media; and biological systems use chemical structures to preserve and transmit information. The answer is therefore not that information is inherently electrical. Electrical phenomena have properties that make them practical to control, measure, change, and combine in many computational and engineering systems.
+
+\subsection{Electric Charge and the Possibility of Difference}
+\label{sub:electric-charge-and-difference}
+
+We do not need to reconstruct all of electromagnetic theory here, but we should understand a few basic ideas. Electric charge is a fundamental property of matter. Particles such as electrons carry negative charge, while protons carry positive charge. Charges exert forces on one another and create electric fields around them. These interactions allow us to establish different electrical states and change between them.
+
+When we talk about an electrical signal, we usually examine an electrical quantity as it changes over time. This quantity may be voltage, current, or something else. A device can create the change, guide it through a path, and measure it somewhere else. In this sense, electricity is not merely a source of energy that turns a device on; controlled changes in electrical quantities can themselves carry representations.
+
+Electric current can be understood, in a simple way, as the rate at which electric charge passes through a cross-section per unit time. If more charge passes through a cross-section each second, the current is greater. Voltage is something different: it is the electric potential difference between two points. Current and voltage do not mean the same thing and should not be used interchangeably. In this chapter, we focus mainly on voltage because many digital circuits identify logical states through voltage ranges measured relative to a reference.
+
+\subsection{What Is Voltage? Potential Difference, Not Energy Itself}
+\label{sub:what-is-voltage}
+
+In everyday language, we sometimes say that a battery “has 12 volts of energy.” This is not precise. Voltage is not the amount of energy stored in a battery. Electric potential difference describes the change in electric potential energy per unit of charge. If a charge \(q\) moves between two points and its potential energy changes by \(\Delta U\), the potential difference between those points is:
+
+\[
+\Delta V=\frac{\Delta U}{q}.
+\]
+
+The unit of voltage is the volt, and one volt equals one joule per coulomb:
+
+\[
+1\,\mathrm{V}=1\,\frac{\mathrm{J}}{\mathrm{C}}.
+\]
+
+We can also write the relation as:
+
+\[
+\Delta U=q\Delta V.
+\]
+
+For a given charge, a larger potential difference can lead to a larger change in energy. But voltage alone does not tell us the total amount of usable energy. Imagine two batteries with the same voltage but different energy capacities. We should therefore not identify voltage with energy or with the amount of charge. \autocite{openstax-electric-potential}
+
+Another point is that voltage is always defined relative to another point. When we say that a point is at 5 volts, we are measuring it relative to a reference. If we change the reference point, the reported potential can also change, while the potential difference between two specified points remains the quantity that matters in practice. Whenever we discuss a voltage signal, we should know which reference it is measured against. \autocite{openstax-electric-potential}
+
+\subsection{How Can Voltage Represent a Bit?}
+\label{sub:voltage-represents-bits}
+
+We can now bring the idea of a bit closer to a physical implementation. In information theory, a bit identifies one of two possible values: zero or one. But in a real circuit, no abstract number travels along a wire. What exists in the circuit are electrical states that the system interprets as zero or one.
+
+Imagine a digital circuit that distinguishes two groups of voltages. Voltages below a particular threshold are read as logical zero, while voltages above another threshold are read as logical one. Between these two ranges, there may be a region where the input cannot be interpreted reliably. The exact threshold values depend on the technology and circuit design, so we should not apply one pair of numbers to every device.
+
+Several different physical values can therefore represent the same logical value. If every low voltage within an allowed range is read as zero, then 0.1 V and 0.2 V are physically different but may represent the same logical zero. This is one of the key ideas behind digital systems: small physical differences are grouped into one logical category so that the system can be more resistant to variation and noise.
+
+To make these ranges more than an illustration, consider a specific component. For the AND gate model \(SN74HC08\), with a supply voltage of \(V_{\mathrm{CC}}=4.5\,\mathrm{V}\), an input up to \(1.35\,\mathrm{V}\) must be recognized as zero, while an input from \(3.15\,\mathrm{V}\) upwards must be recognized as one. Between these two values is a region in which the datasheet does not guarantee either logical interpretation. Figure~\ref{fig:logic-voltage-ranges} shows the input ranges for this particular component. These limits should not be generalized to other logic families. \autocite{ti-sn74hc08}
+
+Figure~\ref{fig:logical-bit-voltage-summary} gives a conceptual summary of the difference between a physical state and a logical value. Unlike the numerical diagram for the \(SN74HC08\), it does not define voltage values or thresholds for a particular component.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.35cm,y=1cm]
+  \draw[fill=genixblue!22,draw=genixblue!80] (0,0.1) rectangle (1.35,0.8);
+  \draw[fill=genixgray!22,draw=genixgray!80] (1.35,0.1) rectangle (3.15,0.8);
+  \draw[fill=dikwteal!24,draw=dikwteal!80] (3.15,0.1) rectangle (4.5,0.8);
+  \node[font=\scriptsize] at (0.675,0.45) {Valid zero};
+  \node[font=\scriptsize] at (2.25,0.45) {Undefined};
+  \node[font=\scriptsize] at (3.825,0.45) {Valid one};
+  \draw[dashed,thick] (1.35,-0.05) -- (1.35,1.1);
+  \draw[dashed,thick] (3.15,-0.05) -- (3.15,1.1);
+  \node[below] at (0,0.05) {\(0\)};
+  \node[below] at (1.35,0.05) {\(1.35\,\mathrm{V}\)};
+  \node[below] at (3.15,0.05) {\(3.15\,\mathrm{V}\)};
+  \node[below] at (4.5,0.05) {\(4.5\,\mathrm{V}\)};
+  \draw[->,thick] (-0.1,-0.55) -- (4.75,-0.55) node[right] {\small \(V_{\mathrm{in}}\)};
+\end{tikzpicture}
+\caption{Guaranteed input ranges for the \(SN74HC08\) gate at a supply voltage of \(4.5\,\mathrm{V}\). Inputs up to \(1.35\,\mathrm{V}\) are recognized as zero, and inputs from \(3.15\,\mathrm{V}\) are recognized as one. The datasheet does not guarantee a logical state in the middle range.}
+\label{fig:logic-voltage-ranges}
+\end{figure}
+
+A bit therefore does not mean “0 volts” or “5 volts.” Zero and one are logical values; voltage is one way to implement them in a physical system. Another technology may use two magnetic states, two charge levels, two optical states, or even a chemical structure. What matters is that the states can be distinguished reliably and interpreted according to the system's rules.
+
+\subsection{Noise Margins and Connecting Two Gates}
+
+In a real digital circuit, a gate's output is not defined by one exact, fixed voltage. Datasheets usually guarantee ranges. Four useful symbols are \(V_{\mathrm{OH(min)}}\), the minimum guaranteed output voltage for a logical one; \(V_{\mathrm{OL(max)}}\), the maximum guaranteed output voltage for a logical zero; \(V_{\mathrm{IH(min)}}\), the minimum input voltage that must be recognized as one; and \(V_{\mathrm{IL(max)}}\), the maximum input voltage that must be recognized as zero. The guaranteed noise margins are defined as:
+
+\[
+NM_H=V_{\mathrm{OH(min)}}-V_{\mathrm{IH(min)}},
+\qquad
+NM_L=V_{\mathrm{IL(max)}}-V_{\mathrm{OL(max)}}.
+\]
+
+When we connect the output of one gate to the input of another, the first gate's guaranteed output must fall within the second gate's acceptable input range. The noise margin tells us how much disturbance can be tolerated without changing the logical interpretation. If a voltage falls between the guaranteed zero and one regions, we should not expect the receiver to identify it as either state with certainty.
+
+For a real example, consider the Texas Instruments AND gate model \(SN74HC08\). At a supply voltage of \(V_{\mathrm{CC}}=4.5\,\mathrm{V}\), its datasheet guarantees that an input of at least \(3.15\,\mathrm{V}\) is accepted as one and an input of at most \(1.35\,\mathrm{V}\) is accepted as zero. Under the output test condition of a \(4\,\mathrm{mA}\) load, across the temperature range from \(-40\) to \(85\,^{\circ}\mathrm{C}\), the output high voltage is at least \(3.84\,\mathrm{V}\) and the output low voltage is at most \(0.33\,\mathrm{V}\). If one gate from this family drives the input of another under the stated load and supply conditions, the guaranteed noise margins are:
+
+\[
+NM_H=3.84-3.15=0.69\,\mathrm{V},
+\qquad
+NM_L=1.35-0.33=1.02\,\mathrm{V}.
+\]
+
+This is not a universal threshold for digital logic. It is an example for one component under specified datasheet conditions. \autocite{ti-sn74hc08}
+
+The same datasheet shows that loading and timing matter too. For this component, the maximum propagation delay at a 4.5 V supply and across the temperature range from \(-40\) to \(85\,^{\circ}\mathrm{C}\) is 25 ns. The manufacturer also lists a fan-out of up to ten LSTTL inputs and recommends a total capacitive load of up to 70 pF for optimum performance in its application guidance. The number of inputs that one output can drive is therefore not a simple count; current, input capacitance, path length, and signal transition time also matter. \autocite{ti-sn74hc08}
+
+We can use the same example to distinguish several circuit quantities. Voltage is potential difference; current is the rate at which charge flows; power is the product of voltage and current; and energy is power transferred over time. If the output is at least \(3.84\,\mathrm{V}\) in the high state and the load draws \(4\,\mathrm{mA}\) under the test conditions, the power delivered to the load at that moment is approximately \(P=VI=15.36\,\mathrm{mW}\). If this state lasts for \(1\,\mathrm{ms}\), the transferred energy is about \(E=P\Delta t=15.36\,\mathrm{\mu J}\). This is energy delivered to a load in a specific example, not a fixed amount of energy per bit and not the total power consumption of the chip. \autocite{ti-sn74hc08}
+
+These values depend on the logic family, supply voltage, output load, and temperature. We should therefore consult the datasheet of the actual component before using numerical examples. There is no universal “logic threshold” for every circuit. This distinction also shows why increasing the number of ADC bits does not, by itself, solve noise or threshold-compatibility problems in a digital circuit.
+
+\subsection{An Electrical Signal Over Time}
+\label{sub:electrical-signal-over-time}
+
+Voltage at one point, or between two points, can change over time. If we plot this change, we obtain an electrical signal in the time domain. In an analog signal, voltage may change continuously, and the waveform is related to changes in the phenomenon being represented. In a digital signal, voltage usually moves between specified regions, and the receiver identifies symbols using their levels and timing.
+
+For example, a microphone can convert changes in air pressure into changes in voltage. The sound wave and the voltage wave are not physically identical: one is a change in air pressure, while the other is a change in an electrical quantity. But the device is designed so that the voltage changes have a defined relationship to the sound wave. We can then amplify, filter, sample, and digitize the signal. Each stage is a transformation between physical forms or levels of representation.
+
+We can see the same idea in the opposite direction. A loudspeaker uses an electrical signal to create mechanical motion and, eventually, changes in air pressure. The electrical signal becomes sound in the loudspeaker, but that does not mean information travels through the path as one object moving from one material to another. What is preserved is a representational relationship and a pattern that the final receiver can reconstruct.
+
+\subsection{Why Is Electricity Suitable for Computation?}
+\label{sub:why-electricity-for-computation}
+
+Why, then, are so many computational systems built on electrical phenomena? One answer is speed and controllability. Electrical changes can be produced and measured over very short periods. We can build paths to guide them, amplify or limit their effects, and use semiconductor structures to place very large collections of control elements close together in a small space.
+
+Another reason is that electrical states can be produced repeatedly and distinguished using defined thresholds. This is important for digital systems because the output of one stage must be usable as the input of the next without small physical changes destroying the meaning at every step. Real circuit design deals with exactly this problem: how can we create physical states that are stable, distinguishable, and controllable enough?
+
+Electricity can also be combined with other technologies. Data may be processed electrically inside a device, converted into an optical signal for transmission, sent through an optical fibre, and converted back into an electrical signal at the destination. Even in a network where much of the path is optical, electronic systems still play an important role in generating, processing, controlling, and interpreting data.
+
+Electricity is not the final answer to every physical question about computation. Real circuits have noise, produce heat, consume energy, and have limits in speed and accuracy. Nor can every physical state be explained by looking at a voltage graph alone. In this chapter, we have gone only as far as needed to show why a voltage change can carry a logical symbol. A complete analysis of circuits, electronic components, and the laws governing them requires further knowledge of physics and engineering.
+
+\section{How Does Temperature Become a Number a Computer Can Understand?}
+\label{sec:complete-adc-path}
+
+A thermometer can display temperature, but a computer needs a digital code to store and process it. A sensor usually converts temperature into an electrical quantity, such as voltage. An analog-to-digital converter, or ADC, measures this voltage and turns it into a number. Let us follow this path with an example.
+
+\subsection{The Path at a Glance}
+
+Figure~\ref{fig:temperature-to-digital-code} shows the overall path. We will explain each step separately so that it is clear what the sensor produces, what the ADC discretizes, and how software converts the code back into a temperature unit.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  block/.style={draw=genixblue!75,fill=genixblue!6,rounded corners=5pt,
+    minimum width=9.0cm,minimum height=0.78cm,align=center,font=\small},
+  arrow/.style={->,very thick,genixgray}
+]
+\node[block] (room) at (0,0) {\textbf{Room:} actual temperature, for example \(23\,^{\circ}\mathrm{C}\)};
+\node[block] (sensor) at (0,-1.12) {\textbf{Sensor:} converts temperature to voltage, for example \(0.730\,\mathrm{V}\)};
+\node[block] (sample) at (0,-2.24) {\textbf{Sampling:} records voltage at a specific moment};
+\node[block] (adc) at (0,-3.36) {\textbf{ADC:} converts the sampled voltage into a digital code};
+\node[block] (code) at (0,-4.48) {\textbf{Code:} the number \(467\), or \(0111010011_2\)};
+\node[block] (software) at (0,-5.60) {\textbf{Computer:} interprets the code and displays the temperature};
+\draw[arrow] (room) -- (sensor);
+\draw[arrow] (sensor) -- (sample);
+\draw[arrow] (sample) -- (adc);
+\draw[arrow] (adc) -- (code);
+\draw[arrow] (code) -- (software);
+\end{tikzpicture}
+\caption{How an actual temperature becomes a number that a computer can store and process.}
+\label{fig:temperature-to-digital-code}
+\end{figure}
+
+At this stage, the sensor does not hand the computer a value such as “23 degrees.” It only produces a voltage related to temperature. The ADC samples that voltage at specified times and maps each sample to one of its available codes. Knowing the sensor type and its calibration relationship, software can convert the final code back into degrees Celsius.
+
+\subsection{What Happens During This Conversion?}
+
+We should distinguish three main operations:
+
+\begin{itemize}
+  \item \textbf{Sampling:} The signal in the real world changes continuously. The device reads it at specific moments, producing a set of samples instead of following every instant. If needed, a sample-and-hold circuit keeps the voltage of each sample steady for a short time so that the converter has time to process it.
+  \item \textbf{Quantization:} Voltage can take many possible values, but an ADC has a limited number of codes. Each sample is assigned to the nearest permitted interval or level. As a result, the digital value is not necessarily identical to the input.
+  \item \textbf{Encoding:} Once the code has been selected, it is represented using zeros and ones. These binary symbols can be stored and processed by circuits and software.
+\end{itemize}
+
+Three different forms of discretization take place here. Sampling limits time to specified moments; quantization assigns the value of each sample to one level or interval from a finite set; and encoding represents the number of the selected level or interval with a binary pattern. A real ADC may perform these operations in an integrated circuit, but conceptually they are not the same task. Sampling answers “When did we measure?” Quantization answers “Which level does the measured value belong to?” Encoding answers “Which sequence of zeros and ones represents that level?”
+
+Before sampling, we may pass the signal through a low-pass filter. The filter reduces unwanted high-frequency variation. Otherwise, after sampling, rapid changes may appear incorrectly as slower ones. We have called this effect aliasing. Temperature usually changes slowly, but filtering before sampling matters in many measurement systems.
+
+\subsection{Following One Sample from Start to Finish}
+
+Suppose our educational sensor has the following relationship over the range from 0 to 100 degrees Celsius:
+
+\[
+V_s=0.500\,\mathrm{V}
++(0.010\,\mathrm{V}/^{\circ}\mathrm{C})\,T_{\mathrm C}.
+\]
+
+If the room temperature is \(23.0\,^{\circ}\mathrm{C}\), the sensor output voltage is:
+
+\[
+V_s=0.500+0.010(23.0)=0.730\,\mathrm{V}.
+\]
+
+Now consider a 10-bit ADC with a reference voltage of \(1.600\,\mathrm{V}\). Ten bits give us \(2^{10}=1024\) different codes. In this example, the size of one step, or one LSB, is:
+
+\[
+\mathrm{LSB}=\frac{1.600}{1024}
+=0.0015625\,\mathrm{V}
+=1.5625\,\mathrm{mV}.
+\]
+
+Using a floor convention, the output code is:
+
+\[
+D=\left\lfloor
+\frac{V_{\mathrm{in}}}{V_{\mathrm{ref}}}\times1024
+\right\rfloor.
+\]
+
+We use this relation for input voltages between zero and the reference voltage. If the input is below zero, the code is clipped to zero. If the input reaches or exceeds the reference voltage, the code is clipped to its maximum value, 1023.
+
+For an input voltage of \(0.730\,\mathrm{V}\):
+
+\[
+D=\left\lfloor
+\frac{0.730}{1.600}\times1024
+\right\rfloor
+=467.
+\]
+
+The ADC therefore returns the number 467. Its 10-bit binary representation is:
+
+\[
+467_{10}=0111010011_2.
+\]
+
+The computer can store this code in memory or send it to another device. To display the temperature again, the software uses the code together with the calibration information. If we take the centre of the code interval as the reconstructed value:
+
+\[
+\widehat V=(467+0.5)\times0.0015625
+=0.73046875\,\mathrm{V},
+\]
+
+the difference between the reconstructed value and the original voltage is:
+
+\[
+e_q=0.73046875-0.730
+=0.00046875\,\mathrm{V}
+=0.46875\,\mathrm{mV}.
+\]
+
+The quantization error in this example is therefore less than half a millivolt. In the ideal model, it cannot exceed half a step, or \(0.78125\,\mathrm{mV}\).
+
+The reconstructed temperature is then:
+
+\[
+\widehat T_{\mathrm C}=
+\frac{0.73046875\,\mathrm{V}-0.500\,\mathrm{V}}
+{0.010\,\mathrm{V}/^{\circ}\mathrm{C}}
+\approx23.047\,^{\circ}\mathrm{C}.
+\]
+
+The original temperature was 23.0 degrees, while the reconstructed value is about 23.047 degrees. In this example, the small difference comes only from the limited step size of the ADC.
+
+\subsection{Do Ten Bits Mean Ten-Bit Accuracy?}
+
+Not exactly. Being 10-bit means that an ADC can produce 1024 different codes. This property is called resolution. Actual accuracy also depends on other factors: How accurately does the sensor measure? How stable is the reference voltage? How much noise is present in the circuit? Was the calibration performed correctly? Increasing the number of bits makes the digital steps smaller, but it does not by itself remove sensor error, an inaccurate reference, or noise. \autocite{ti-an156adc,ti-slaa624a,analogdevices-adc-types}
+
+\subsection{Two Short Exercises}
+
+\begin{enumerate}
+  \item If the highest frequency of interest in a sensor signal is \(30\,\mathrm{Hz}\), determine the theoretical minimum sampling rate. Why should a higher rate and an anti-aliasing filter be used in practice?
+  \item For a 10-bit ADC with a \(1.600\,\mathrm{V}\) reference, calculate the code for an input of \(0.900\,\mathrm{V}\) using the same floor convention. Also find the reconstructed voltage at the centre of the code interval.
+\end{enumerate}
+
+\section{From a Bit to the Physical World}
+\label{sec:from-bit-to-physical-world}
+
+In the previous example, room temperature became the number 467 and then the string \(0111010011\). This may raise a question: where are these zeros and ones? Are rows of zeros and ones actually written somewhere inside a computer?
+
+A bit is an abstract concept. It tells us that we have distinguished between two states. But a computer needs something real to preserve that distinction. In a circuit, two states may be represented by two different voltage ranges. In some kinds of memory, the states may be represented by the amount or condition of stored electric charge. Other technologies use different physical mechanisms. The physical form changes, but the convention for identifying zero and one remains.
+
+An important point is that zero and one usually do not refer to two exact, unchanging voltage values. A circuit defines an acceptable range for each state. If the voltage falls within the range assigned to zero, the receiver reads zero. If it falls within the valid range for one, it reads one. There may be an uncertain region between these two ranges. These margins help prevent small changes and noise from changing the meaning of a bit every time.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.15cm,y=1cm]
+  \draw[fill=dikwteal!22,draw=dikwteal!80] (0,0) rectangle (3.0,0.65);
+  \draw[fill=genixgray!18,draw=genixgray!75] (3.0,0) rectangle (5.0,0.65);
+  \draw[fill=genixblue!20,draw=genixblue!80] (5.0,0) rectangle (8.0,0.65);
+  \node at (1.5,0.32) {\scriptsize Valid zero};
+  \node at (4.0,0.32) {\scriptsize Uncertain};
+  \node at (6.5,0.32) {\scriptsize Valid one};
+  \node[below] at (1.5,-0.05) {\(0\)};
+  \node[below] at (4.0,-0.05) {Boundaries};
+  \node[below] at (6.5,-0.05) {\(1\)};
+  \draw[->,thick] (0,-0.55) -- (8,-0.55) node[right] {\small Increasing voltage};
+\end{tikzpicture}
+\caption{A conceptual view of the ranges used to identify zero and one. Actual boundaries depend on the technology and component; this illustration is not drawn to a numerical scale.}
+\label{fig:logical-bit-voltage-summary}
+\end{figure}
+
+We can compare this with writing on paper. The letter “A” is not the ink itself or one particular shape of handwriting. Different shapes can represent the same letter because the reader knows the conventions of writing and reading. In a computer, zero and one are not limited to one particular voltage either. What matters is that the circuit can distinguish the two states reliably.
+
+Let us follow the path once again: room temperature affects the sensor; the sensor converts it into voltage; the ADC turns the voltage into a code; the circuit and memory preserve that code through physical states; and software turns it back into something meaningful, namely temperature. At no point in this process does information become independent of the physical world. Even the most abstract codes need a real physical realization to be stored and transmitted.
+
+“Digital” therefore does not mean that data is immaterial or magical. It is a way of creating and distinguishing discrete states within the physical world. A bit is not, by itself, voltage, memory, or meaning. But within a particular system, with clear conventions and reliable physical mechanisms, it can become part of a chain that begins with a real phenomenon and returns to human understanding and decision-making.
+
+\subsection*{Simulation Activity: Seeing Aliasing and Quantization}
+
+You can do this activity in a spreadsheet such as LibreOffice Calc or Excel. You do not need a sensor or an electronic board.
+
+\begin{enumerate}
+  \item In the first column, write the sample number \(n\) from zero to ten. In the second column, enter the time of each sample in milliseconds. The sampling rate is \(1000\) samples per second, so the time of sample \(n\) is \(t_n=n\) milliseconds.
+  \item In the third column, calculate the signal \(x(t)=\sin(2\pi\,900\,t)\) at those times. If your time values are in milliseconds, divide them by 1000 in the spreadsheet formula to convert them to seconds.
+  \item In the fourth column, calculate the wave \(-\sin(2\pi\,100\,t)\) at the same moments. Plot the last two columns and mark the sampled points. Do the two waves produce the same sample values? Why can the samples not tell us whether the original input was a 900 Hz wave or its 100 Hz alias, despite their different frequencies?
+  \item Now increase the sampling rate to \(2500\) samples per second and repeat the calculation. What is the Nyquist frequency this time? Is the 900 Hz component below it?
+  \item To see quantization, quantize the signal values in the range from \(-1\) to \(1\) using sixteen uniformly spaced levels, including both endpoints. Find the spacing from \(\Delta=2/(16-1)\). Then round to the nearest level using \(x_q=-1+\Delta\,\operatorname{round}((x+1)/\Delta)\), and calculate the error of each sample using \(e_q=x_q-x\). Plot the original signal and the quantized version side by side.
+\end{enumerate}
+
+At the end, explain which differences come from insufficient sampling and which come from the limited number of quantization levels. If you use floor instead of rounding in the spreadsheet formula, do the errors and outputs remain the same?
+
+\section*{Review and Questions}
+\addcontentsline{toc}{section}{Review and Questions}
+
+In this chapter, we saw that a message is not the same thing as its physical carrier, but actual storage and transmission require material states. A physical state can act as an information carrier only within a system and according to rules for distinguishing it. Signals, noise, sampling, quantization, and logical thresholds each explain part of this relationship.
+
+\begin{enumerate}
+  \item \textbf{[Basic] Conceptual:} Explain the difference between a musical work, a particular performance, a recording, and playback. Which is a type, and which are instances or events?
+  \item \textbf{[Intermediate] Analysis:} Why should the question of whether numbers exist abstractly be kept separate from the question of how a digital file is physically realized?
+  \item \textbf{[Intermediate] Conceptual:} In the Szilard engine example, under what assumption does measuring the molecule's position provide one bit of information?
+  \item \textbf{[Intermediate] Analysis:} What operation does Landauer's principle concern, and why can we not say that every information-processing operation necessarily consumes \(k_{\mathrm B}T\ln 2\) of energy?
+  \item \textbf{[Intermediate] Calculation:} What is the difference between sampling and quantization? Give one numerical example of each.
+  \item \textbf{[Basic] Conceptual:} Why are logical zero and one not identical to two fixed voltage values?
+  \item \textbf{[Intermediate] Analysis:} In the 10-bit ADC example in this chapter, explain why the number of codes alone does not determine the actual accuracy of the system.
+  \item \textbf{[Intermediate] Application:} Name the stages from sensor to binary code. Identify which stage makes time discrete and which limits the amplitude values. Using Figure~\ref{fig:aliasing-900hz}, explain why the samples of the 900 Hz wave at this sampling rate are aliases of a 100 Hz wave.
+\end{enumerate}
