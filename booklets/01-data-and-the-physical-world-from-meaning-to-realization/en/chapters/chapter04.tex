@@ -70,12 +70,27 @@ Figure~\ref{fig:schrodinger-portrait} shows a historical portrait of Schrödinge
 
 A few years later, in 1953, James Watson and Francis Crick published a model of the molecular structure of DNA. Their work helped explain the role of nucleotide arrangements in heredity. We could now describe more precisely how the order of chemical units in a molecule records differences that can be read, copied, and used in biological processes. \autocite{watsoncrick1953}
 
-One important visual document in this history is “Photo 51.” In May 1952, Rosalind Franklin and her student Raymond Gosling recorded an X-ray diffraction pattern of the B form of DNA on photographic film. The image in Figure~\ref{fig:photo-51} is an archival print from around 1953, with notes by Franklin and Aaron Klug. Photo 51 is not a direct photograph of the molecule; it is an X-ray diffraction pattern. Historical research shows that Franklin had already analysed the helical features of the B form from Photograph 49. Photo 51 was a better-centred record of the same pattern, not an image that revealed the structure all by itself. \autocite{franklinGosling1953,sponselSutton2026}
+One important visual document in this history is “Photo 51.” In May 1952, Rosalind Franklin and her student Raymond Gosling recorded an X-ray diffraction pattern of the B form of DNA on photographic film. Photo 51 is not a direct photograph of the molecule; it is an X-ray diffraction pattern. Historical research shows that Franklin had already analysed the helical features of the B form from Photograph 49. Photo 51 was a better-centred record of the same pattern, not an image that revealed the structure all by itself. \autocite{franklinGosling1953,sponselSutton2026}
+
+Figure~\ref{fig:photo-51} is an original schematic of a characteristic cross-shaped diffraction pattern. It is provided to explain the pattern's geometry; it is not a reproduction or substitute for the historical Photo 51 photograph.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.58\textwidth,height=6.0cm,keepaspectratio]{../../shared/images/photo-51.jpg}
-\caption{An archival print of Photo 51 with notes by Rosalind Franklin and Aaron Klug, circa 1953: an X-ray diffraction pattern of the B form of DNA.}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \fill[black!92] (-3,-2) rectangle (3,2);
+  \draw[white,opacity=0.24,line width=5pt] (-1.55,-1.55) -- (1.55,1.55);
+  \draw[white,opacity=0.24,line width=5pt] (-1.55,1.55) -- (1.55,-1.55);
+  \draw[white,opacity=0.72,line width=0.8pt] (-1.8,-1.8) -- (1.8,1.8);
+  \draw[white,opacity=0.72,line width=0.8pt] (-1.8,1.8) -- (1.8,-1.8);
+  \foreach \x/\y in {
+    -1.5/-1.5,-1.1/-1.1,-0.7/-0.7,-0.3/-0.3,0/0,0.3/0.3,0.7/0.7,1.1/1.1,1.5/1.5,
+    -1.5/1.5,-1.1/1.1,-0.7/0.7,-0.3/0.3,0.3/-0.3,0.7/-0.7,1.1/-1.1,1.5/-1.5
+  } {
+    \fill[white,opacity=0.9] (\x,\y) circle (1.15pt);
+  }
+  \fill[white] (0,0) circle (2.2pt);
+\end{tikzpicture}
+\caption{An original schematic of an X-ray diffraction pattern with a cross-shaped arrangement. Drawn for explanation; not the historical Photo 51 photograph.}
 \label{fig:photo-51}
 \end{figure}
 
