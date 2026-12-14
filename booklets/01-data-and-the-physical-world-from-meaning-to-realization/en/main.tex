@@ -39,6 +39,7 @@
 \BookletCover{frontmatter/cover}
 \input{../../shared/en/frontmatter/title}
 \input{../../shared/en/frontmatter/copyright}
+\input{../../shared/en/backmatter/about-author}
 \tableofcontents
 \InputIfFileExists{frontmatter/how-to-read}{}{\input{../../shared/en/frontmatter/how-to-read}}
 \input{frontmatter/preface}
@@ -50,14 +51,13 @@
 \appendix
 \input{appendices}
 \backmatter
-\InputIfFileExists{backmatter/conclusion}{}{}
 \input{backmatter/note}
 \input{backmatter/notation}
 \input{../../shared/en/backmatter/references}
 \InputIfFileExists{backmatter/further-reading}{}{}
 \InputIfFileExists{backmatter/glossary}{}{}
 \input{../../shared/en/backmatter/about-arliz}
-\input{../../shared/en/backmatter/about-author}
+\InputIfFileExists{backmatter/conclusion}{}{}
 \InputIfFileExists{backmatter/reader-reflection}{}{}
 \InputIfFileExists{backmatter/colophon}{}{}
 \end{document}
