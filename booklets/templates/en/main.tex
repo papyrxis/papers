@@ -1,47 +1,140 @@
 %!TEX TS-program = pdflatex
 %!TEX encoding = UTF-8 Unicode
 \documentclass[11pt,oneside,openany]{book}
-\usepackage{lmodern}
+
+% English typography: humanist serif body text, restrained sans-serif headings.
+\usepackage{tgpagella}
+\usepackage[scaled=0.92]{tgheros}
+\usepackage{beramono}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{microtype}
 \usepackage{lettrine}
+\usepackage{etoolbox}
+
 \input{@CONFIGS_PATH@/colors}
+% Shared English palette: ink, warm bronze, and quiet neutral tones.
+\definecolor{enPrimary}{HTML}{26364A}
+\definecolor{enAccent}{HTML}{92764D}
+\definecolor{enText}{HTML}{292D33}
+\definecolor{enMuted}{HTML}{73777D}
+\definecolor{enRule}{HTML}{D8CFBF}
+\colorlet{primary}{enPrimary}
+\colorlet{accent}{enAccent}
+\colorlet{textprimary}{enText}
+\colorlet{textsecondary}{enMuted}
+\colorlet{headercolor}{enPrimary}
+\colorlet{headerrule}{enAccent}
+\colorlet{footercolor}{enMuted}
+\colorlet{footerrule}{enRule}
+
 \input{@CONFIGS_PATH@/boxes}
 \input{meta}
-\usepackage[a5paper,margin=2.2cm,headheight=22pt]{geometry}
+\usepackage[a5paper,margin=2.2cm,headheight=36pt]{geometry}
+\usepackage{needspace}
+\usepackage{titlesec}
+\usepackage{titletoc}
+\linespread{1.06}
+\setlength{\parskip}{0.22em}
+\setlength{\parindent}{1.15em}
+
+% Editorial hierarchy.
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\color{enPrimary}}
+  {\filright\Large\chaptertitlename\enspace\thechapter}
+  {0.8ex}
+  {\titlerule[0.8pt]\vspace{1.1ex}\Huge\sffamily}
+  [\vspace{0.7ex}\color{enAccent}\titlerule]
+\titleformat{\section}
+  {\Large\bfseries\sffamily\color{enPrimary}}
+  {\thesection}{0.75em}{}
+  [\vspace{0.25ex}\color{enAccent}\titlerule]
+\titleformat{\subsection}
+  {\large\bfseries\sffamily\color{enPrimary}}
+  {\thesubsection}{0.7em}{}
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\sffamily\color{enMuted}}
+  {\thesubsubsection}{0.65em}{}
+
+% A deliberate, readable contents page.
+\renewcommand{\contentsname}{Contents}
+\setcounter{tocdepth}{2}
+\contentsmargin{2.2em}
+\titlecontents{chapter}
+  [0em]
+  {\addvspace{0.72em}\bfseries\color{enPrimary}}
+  {\contentslabel{2.2em}}
+  {}
+  {\hfill\color{enAccent}\contentspage}
+\titlecontents{section}
+  [1.8em]
+  {\vspace{0.18em}\normalfont\color{enText}}
+  {\contentslabel{2.6em}}
+  {}
+  {\titlerule*[0.55pc]{.}\contentspage}
+\titlecontents{subsection}
+  [4.5em]
+  {\small\normalfont\color{enMuted}}
+  {\contentslabel{3.2em}}
+  {}
+  {\titlerule*[0.55pc]{.}\contentspage}
+
+\emergencystretch=3em
+\tolerance=4000
+\hbadness=4000
+
 \input{@CONFIGS_PATH@/bibliography}
 \addbibresource{@BIB_PATH@}
 \usepackage[breaklinks=true,pdfpagelabels=true]{hyperref}
 \input{@BOOKLETS_CONFIGS_PATH@/pagestyles}
+% Keep running heads compact; full chapter titles can collide with the book title.
+\renewcommand{\chaptermark}[1]{\markboth{\chaptername\ \thechapter}{}}
 \usepackage{pdfpages}
+
 \hypersetup{
   colorlinks=true,
-  linkcolor=primary,
-  citecolor=primary,
-  urlcolor=accent,
+  linkcolor=enPrimary,
+  citecolor=enPrimary,
+  urlcolor=enAccent,
   pdftitle={\BookletPDFTitle},
   pdfauthor={\BookletPDFAuthor},
   pdfsubject={\BookletPDFSubject},
   pdfkeywords={\BookletPDFKeywords}
 }
+
+% Keep top-level sections together with a fresh-page reading rhythm.
+\pretocmd{\section}{\clearpage}{}{%
+  \PackageWarningNoLine{booklet}{Could not patch section page-break behavior}%
+}
+\pretocmd{\subsection}{\Needspace{5\baselineskip}}{}{}
+\pretocmd{\subsubsection}{\Needspace{4\baselineskip}}{}{}
+
+\providecommand{\frontmatterpagenumber}{}
+\providecommand{\mainmatterpagenumber}{}
+
 \begin{document}
+
+% FRONT MATTER
 \frontmatter
+\frontmatterpagenumber
 \input{@SHARED_PATH@/cover/cover}
-\BookletCover{frontmatter/cover}
+\BookletCoverWithTOC{frontmatter/cover}{Cover}
 \input{@SHARED_PATH@/en/frontmatter/title}
 \input{@SHARED_PATH@/en/frontmatter/copyright}
 \input{@SHARED_PATH@/en/backmatter/about-author}
 \tableofcontents
-\input{@SHARED_PATH@/en/frontmatter/how-to-read}
+\InputIfFileExists{frontmatter/how-to-read}{}{\input{@SHARED_PATH@/en/frontmatter/how-to-read}}
 \input{frontmatter/preface}
 
+% MAIN MATTER
 \mainmatter
+\mainmatterpagenumber
 @CHAPTERS@
 
 \appendix
 \input{appendices}
 
+% BACK MATTER
 \backmatter
 \input{backmatter/note}
 \input{backmatter/notation}
@@ -49,7 +142,8 @@
 \input{backmatter/further-reading}
 \input{backmatter/glossary}
 \input{@SHARED_PATH@/en/backmatter/about-arliz}
-\input{backmatter/colophon}
 \input{backmatter/conclusion}
+\InputIfFileExists{backmatter/reader-reflection}{}{}
+\input{backmatter/colophon}
 
 \end{document}
