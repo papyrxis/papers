@@ -7,27 +7,32 @@ At the beginning of this booklet, “data” seemed like a familiar word: someth
 
 We can review the path of this booklet by looking at the connections among these questions in one map. Figure~\ref{fig:whole-book-map} follows the path from the opening question to reading and interpreting again. The layers and arrows organize the discussion; they do not mean that every system must follow this fixed path or this causal relationship.
 
-\begin{figure}[htbp]
+\begin{figure}[p]
 \centering
 \begin{tikzpicture}[
-  layer/.style={draw=genixblue!75,fill=genixblue!6,rounded corners=4pt,
-    text width=7.3cm,minimum height=0.78cm,align=center,font=\small,inner sep=5pt},
-  link/.style={->,very thick,genixgray}
+  layer/.style={draw=genixblue!75,fill=genixblue!5,rounded corners=3pt,
+    text width=8.6cm,minimum height=0.92cm,align=center,
+    font=\small,inner sep=5pt},
+  link/.style={->,semithick,draw=genixgray!85}
 ]
-\node[layer] (meaning) at (0,0) {\textbf{Question and meaning} \quad What do we want to understand or decide?};
-\node[layer] (measure) at (0,-1.15) {\textbf{Observation, measurement, and recording} \quad Instrument, unit, location, calibration, and uncertainty};
-\node[layer] (representation) at (0,-2.30) {\textbf{Representation} \quad Relating a number, sign, or structure to the quantity of interest};
-\node[layer] (information) at (0,-3.45) {\textbf{Information model and code} \quad Probability, uncertainty, encoding, and interpretation rules};
-\node[layer] (physical) at (0,-4.60) {\textbf{Physical realization} \quad Signal, voltage, memory state, noise, and circuit limitations};
-\node[layer] (interpret) at (0,-5.75) {\textbf{Reading and interpretation} \quad Decoding, reconstruction, inference, and decision};
-\draw[link] (meaning) -- (measure);
-\draw[link] (measure) -- (representation);
-\draw[link] (representation) -- (information);
-\draw[link] (information) -- (physical);
-\draw[link] (physical) -- (interpret);
-\draw[->,dashed,thick,dikwteal] (interpret.west) to[out=180,in=180,looseness=1.18] (meaning.west);
-\node[font=\scriptsize,align=center,text width=7.3cm] at (0,-6.65) {The dotted arrow represents feedback: interpretation can lead us to revise the question and the method of observation.};
+\node[layer] (meaning) at (0,0) {\textbf{Question and meaning}\\[-1pt]{\footnotesize What do we want to understand or decide?}};
+\node[layer] (measure) at (0,-1.22) {\textbf{Observation, measurement, and recording}\\[-1pt]{\footnotesize Instrument, unit, location, calibration, and uncertainty}};
+\node[layer] (representation) at (0,-2.44) {\textbf{Representation}\\[-1pt]{\footnotesize Relating a number, sign, or structure to the quantity of interest}};
+\node[layer] (information) at (0,-3.66) {\textbf{Information model and code}\\[-1pt]{\footnotesize Probability, uncertainty, encoding, and interpretation rules}};
+\node[layer] (physical) at (0,-4.88) {\textbf{Physical realization}\\[-1pt]{\footnotesize Signal, voltage, memory state, noise, and circuit limitations}};
+\node[layer] (interpret) at (0,-6.1) {\textbf{Reading and interpretation}\\[-1pt]{\footnotesize Decoding, reconstruction, inference, and decision}};
+\draw[link] (meaning.south) -- (measure.north);
+\draw[link] (measure.south) -- (representation.north);
+\draw[link] (representation.south) -- (information.north);
+\draw[link] (information.south) -- (physical.north);
+\draw[link] (physical.south) -- (interpret.north);
+\draw[->,dashed,semithick,draw=dikwteal!85] (interpret.west) to[out=180,in=180,looseness=1.25] (meaning.west);
 \end{tikzpicture}
+\vspace{0.35em}
+\begin{minipage}{0.88\linewidth}
+\centering\footnotesize\color{genixgray}
+\textit{The dashed arrow indicates feedback: interpretation can lead us to revise the question and the method of observation.}
+\end{minipage}
 \caption{A conceptual map of the booklet, from question and meaning to physical realization and interpretation. The boundaries between layers matter: data is not the same as representation, a code is not its physical carrier, and Shannon information is not human meaning. The feedback path shows how interpretation and prior knowledge can change later questions and measurements.}
 \label{fig:whole-book-map}
 \end{figure}
