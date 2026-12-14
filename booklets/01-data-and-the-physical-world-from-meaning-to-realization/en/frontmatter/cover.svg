@@ -28,7 +28,7 @@
 
 
 <line x1="448.0" y1="632" x2="552.0" y2="632" stroke="#C7A25C" stroke-width="1.2" stroke-opacity="0.75"/>
-<text x="500.0" y="670" text-anchor="middle" font-family="FreeSerif" font-style="italic" font-size="23" fill="#C7A25C">Extracted from Arliz, Volume I — A philosophy of the bit</text>
+
 <g clip-path="url(#circleClip)">
 <circle cx="500" cy="920" r="205" fill="#16294A" fill-opacity="0.55"/>
 <g clip-path="url(#leftHalf)">
