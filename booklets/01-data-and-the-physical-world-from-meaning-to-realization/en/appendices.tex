@@ -112,6 +112,7 @@ In the discussion of electricity, a number alone is not enough. We must know whi
   1\,\mathrm{V}=1\,\frac{\mathrm{J}}{\mathrm{C}}.
   \]
   \item[\(\mathrm{C}\)] Coulomb; the unit of electric charge. In information-theory equations, an uppercase \(C\) also denotes channel capacity; the surrounding equation determines which meaning is intended.
+  \item[\(\mathrm{A}\)] Ampere; the unit of electric current, equal to one coulomb per second, or \(\mathrm{C}/\mathrm{s}\).
   \item[\(\mathrm{J}\)] Joule; the unit of energy and work.
   \item[\(\mathrm{K}\)] Kelvin; the unit of thermodynamic temperature.
   \item[\(\mathrm{s}\)] Second; the unit of time.
@@ -147,3 +148,142 @@ If a charge \(q\) moves between two points and its electric potential energy cha
 \]
 
 Voltage is therefore not energy itself; electric potential energy also depends on the amount of charge. The units are consistent: a joule divided by a coulomb is a volt.
+
+\section{Electric Current and Charge}
+
+Electric current is the rate at which charge passes through a cross-section over a given time interval. For the average current over an interval \(\Delta t\), we have:
+
+\[
+I_{\mathrm{avg}}=\frac{\Delta q}{\Delta t}.
+\]
+
+Here, \(\Delta q\) is the change in electric charge, measured in coulombs, and \(\Delta t\) is the time interval, measured in seconds. The unit of current, the ampere, is therefore one coulomb per second:
+
+\[
+1\,\mathrm{A}=1\,\frac{\mathrm{C}}{\mathrm{s}}.
+\]
+
+This relation distinguishes current from voltage: current describes the rate of charge flow, while voltage describes the electric potential difference between two points.
+
+
+\chapter{Selected Worked Solutions}
+\label{app:selected-solutions}
+
+This appendix provides worked solutions to selected numerical exercises. Its purpose is not to replace the reader's own reasoning, but to show how to choose a model, substitute quantities, check units, and interpret a result. In each problem, the convention and assumptions should be made clear before calculating.
+
+\section{Entropy of a Three-Message Source}
+
+Suppose a source produces three messages, \(A\), \(B\), and \(C\), with probabilities 0.5, 0.25, and 0.25. The self-information of each outcome is:
+
+\[
+I(A)=-\log_2(0.5)=1\ \mathrm{bit},
+\qquad
+I(B)=I(C)=-\log_2(0.25)=2\ \mathrm{bits}.
+\]
+
+The average entropy of the source is:
+
+\[
+\begin{aligned}
+H(X)
+&=0.5(1)+0.25(2)+0.25(2)\\
+&=1.5\ \mathrm{bits}.
+\end{aligned}
+\]
+
+Self-information refers to one particular outcome. Entropy calculates the average self-information of all possible outcomes, weighted by their probabilities.
+
+\section{Capacity of a Binary Symmetric Channel}
+
+For a binary symmetric channel with inversion probability \(p=0.1\), the capacity in bits per channel use is:
+
+\[
+\begin{aligned}
+C&=1-H_2(0.1)\\
+&=1-\big[-0.1\log_2(0.1)-0.9\log_2(0.9)\big]\\
+&\approx1-0.469\\
+&\approx0.531\ \mathrm{bit/use}.
+\end{aligned}
+\]
+
+This result is valid for the memoryless binary symmetric channel model. The unit “bits per use” should not be confused with bits per second unless we also know how many times the channel is used each second.
+
+\section{Sampling Rate for a 30 Hz Signal}
+
+If the highest frequency of interest is \(f_{\max}=30\,\mathrm{Hz}\), the ideal sampling condition gives:
+
+\[
+f_s>2f_{\max}=60\,\mathrm{samples/s}.
+\]
+
+For example, we could choose \(f_s=100\,\mathrm{samples/s}\). The Nyquist frequency would then be \(50\,\mathrm{Hz}\). An anti-aliasing filter must attenuate unwanted components above the useful band before sampling. Choosing a sampling rate alone is not enough; we must also specify the permitted passband loss and the required stopband attenuation.
+
+\section{10-Bit ADC Code for a 0.900 V Input}
+
+Consider an ideal 10-bit ADC with a reference voltage of \(V_{\mathrm{ref}}=1.600\,\mathrm{V}\), using the floor convention from Chapter 4:
+
+\[
+\mathrm{LSB}=\frac{1.600}{1024}
+=0.0015625\,\mathrm{V}
+=1.5625\,\mathrm{mV}.
+\]
+
+For an input of \(V_{\mathrm{in}}=0.900\,\mathrm{V}\):
+
+\[
+D=\left\lfloor
+\frac{0.900}{1.600}\times1024
+\right\rfloor
+=\lfloor576\rfloor=576.
+\]
+
+Its 10-bit binary code is:
+
+\[
+576_{10}=1001000000_2.
+\]
+
+If we take the centre of the code interval as the reconstructed value:
+
+\[
+\widehat V=(576+0.5)\,\mathrm{LSB}
+=576.5\times0.0015625
+=0.90078125\,\mathrm{V}.
+\]
+
+The reconstruction error in this example is:
+
+\[
+e_q=\widehat V-V_{\mathrm{in}}
+=0.00078125\,\mathrm{V}
+=0.78125\,\mathrm{mV}.
+\]
+
+This value is exactly half an LSB. In an ideal uniform quantizer, the maximum absolute quantization error for an input within the range does not exceed half an LSB. This bound does not include sensor error, reference error, offset, gain error, or noise.
+
+\section{A 16-Level Quantizer from 0 to 10 Volts}
+
+Under the convention used in Chapter 4, sixteen uniformly spaced reconstruction levels include both endpoints of the range from zero to ten volts. Therefore:
+
+\[
+\Delta=\frac{10-0}{16-1}
+\approx0.667\,\mathrm{V}.
+\]
+
+For an input of \(2.3\,\mathrm{V}\), the nearest level is \(2.0\,\mathrm{V}\), so the reconstruction error is \(2.0-2.3=-0.3\,\mathrm{V}\). This convention should not be confused with a model that has sixteen code intervals, in which the reference range is divided by 16.
+
+\section{Landauer's Bound at 300 Kelvin}
+
+For the irreversible erasure of an unknown bit with two equally likely states, the lower bound on heat released at \(T=300\,\mathrm{K}\) is:
+
+\[
+\begin{aligned}
+Q_{\min}
+&=k_{\mathrm B}T\ln2\\
+&=(1.380\,649\times10^{-23})(300)\ln2\\
+&\approx2.87\times10^{-21}\,\mathrm{J}.
+\end{aligned}
+\]
+
+This is a theoretical bound under the stated assumptions, not the energy consumed by every operation or every computation in a real computer.
+
