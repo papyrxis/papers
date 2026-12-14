@@ -20,6 +20,8 @@ fonts-urw-base35
 fonts-liberation
 fonts-noto
 fonts-vazirmatn
+fonts-texgyre
+tex-gyre
 fontconfig
 librsvg2-bin
 # Native logging dependency build
