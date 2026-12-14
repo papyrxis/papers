@@ -1,3 +1,4 @@
+
 \chapter*{Glossary}
 \addcontentsline{toc}{chapter}{Glossary}
 \markboth{Glossary}{Glossary}
@@ -7,13 +8,14 @@ This glossary keeps the terminology consistent throughout the book. The definiti
 \section*{Data, Information, and Representation}
 
 \begin{description}
-  \item[Data] A difference or content recorded, received, or examined in a particular context. Data do not, by themselves, necessarily amount to understanding or knowledge.
-  \item[Information] Content interpreted within a framework that can reduce uncertainty or lack of knowledge. In Shannon's theory, information has a specific technical and probabilistic meaning.
-  \item[Knowledge] An organized body of understood and related information that can be used in explanation, reasoning, or action.
-  \item[Wisdom] The ability to judge how knowledge should be applied in light of context, consequences, and values.
-  \item[Representation] A relation or mechanism through which something stands for or indicates something else within a system.
+  \item[Data] A difference, observation, or content recorded, or capable of being recorded, within a particular system or framework and used to answer a question. Selecting data depends on the question and method of observation, but this does not make reality arbitrary.
+  \item[Information] In the general sense used in this booklet, content obtained by interpreting data in a particular context and capable of reducing ignorance or uncertainty. In Shannon's theory, information and entropy have a technical, probabilistic meaning and are not equivalent to the human meaning of a message.
+  \item[Knowledge] An organized and defensible understanding of relationships among information that can be used for explanation, prediction, or decision-making. This is the working meaning of the term in this booklet, not a complete theory of epistemology.
+  \item[Wisdom] The ability to judge how knowledge should be used, taking context, consequences, and values into account.
+  \item[Representation] A relation or mechanism through which a state, pattern, or structure is used in a system in place of something else, or stands for it.
   \item[Sign] Something that, within an interpretive relation, points to or represents something else.
-  \item[Symbol] A sign whose relation to its object relies primarily on convention, rule, or interpretive habit.
+  \item[Symbol] A sign whose relation to its subject relies primarily on convention, rule, or interpretive habit.
+  \item[Inference] A conclusion reached using data, information, prior knowledge, and rules of reasoning. An inference should not be identified with a statement directly recorded in a source.
   \item[Physical carrier] A material state or process in which a recognizable pattern or difference is realized and can play an informational role within a system.
 \end{description}
 
@@ -30,16 +32,20 @@ This glossary keeps the terminology consistent throughout the book. The definiti
   \item[Uncertainty] Lack of knowledge about which outcome will occur among several possibilities; information theory can quantify it through a probability distribution.
   \item[Self-information] The surprise associated with a particular outcome, expressed in Shannon's theory as \(-\log_2 p\).
   \item[Shannon entropy] The average self-information of the outcomes of a random variable; a measure of uncertainty in a probability distribution, not a measure of a message's meaning.
-  \item[Channel capacity] The maximum rate at which information can be transmitted reliably under a given channel model.
+  \item[Binary symmetric channel] A channel model in which each bit is inverted with a fixed probability \(p\) on each use, with errors on different uses assumed to be independent in the memoryless model.
+  \item[Nyquist frequency] Half the sampling rate. Components above it may fold down to lower frequencies under uniform sampling.
+  \item[Channel capacity] The maximum information rate that can be transmitted reliably under a given channel model.
   \item[Bit] A unit of information corresponding to the choice between two equally likely alternatives; larger information quantities are expressed using the binary logarithm.
+  \item[Mutual information] The reduction in uncertainty about one random variable when another is known; it is equal to \(I(X;Y)=H(X)-H(X\mid Y)\).
+  \item[Conditional entropy] The average uncertainty of a random variable after another variable is known.
   \item[Kolmogorov complexity] The length of the shortest program that produces a string on a reference machine; it is not the same as Shannon entropy.
 \end{description}
 
 \section*{Signs, Nature, and Physics}
 
 \begin{description}
-  \item[Icon] A sign related to its object through resemblance or a shared quality.
-  \item[Index] A sign connected to its object by an actual, causal, or spatial relation; smoke, for example, may indicate fire.
+  \item[Icon] A sign related to its subject through resemblance or a shared quality.
+  \item[Index] A sign connected to its subject by an actual, causal, or spatial relation; smoke, for example, may indicate fire.
   \item[Natural sign] A naturally occurring trace or state that can provide evidence about another event or condition without being produced with communicative intent.
   \item[Aperiodic solid] Schrödinger's term for a hypothetical structure of hereditary matter whose arrangement is complex and non-repeating, unlike that of a simple crystal.
   \item[Physicalism] A philosophical view according to which reality is ultimately physical, or every fact depends on physical facts.
@@ -56,6 +62,12 @@ This glossary keeps the terminology consistent throughout the book. The definiti
   \item[Signal] A detectable physical change or event that can carry a message or information within a specified system.
   \item[Analog signal] A signal whose relevant quantity can vary continuously over a range.
   \item[Digital signal] A signal whose physical variations are interpreted as members of a discrete set of states or symbols.
+  \item[Analog-to-digital converter (ADC)] A system or circuit that converts samples of an analog signal into digital codes.
+  \item[Sample-and-hold] A circuit that samples an input value at a particular moment and holds it approximately constant for the time needed for conversion.
+  \item[Anti-aliasing filter] A filter that attenuates frequency components outside the permitted band before sampling, reducing aliasing.
+  \item[Resolution] The size of the smallest distinguishable step or change in a converter's code or output. In an ideal ADC, it depends on the number of bits and the reference range.
+  \item[Accuracy] How close a measurement or conversion result is to a reference value. Actual accuracy cannot be inferred from bit count alone.
+  \item[Least significant bit (LSB)] The bit with the smallest weight in a binary code; the size of one code step is also commonly expressed as one LSB.
   \item[Sampling] Measuring a signal at discrete moments in time.
   \item[Aliasing] A phenomenon in which insufficient sampling makes different signal components or signals indistinguishable in the sampled data.
   \item[Quantization] Mapping continuous or highly precise values onto a finite set of discrete levels.
@@ -63,5 +75,14 @@ This glossary keeps the terminology consistent throughout the book. The definiti
   \item[Electric potential] Electric potential energy per unit charge at a point, relative to a chosen reference.
   \item[Potential difference] The difference in electric potential between two points; it is measured in volts.
   \item[Voltage] The common name for electric potential difference between two points.
+  \item[Electric current] The rate at which electric charge passes through a cross-section per unit time; its unit is the ampere, and over a time interval it is expressed as \(I_{\mathrm{avg}}=\Delta q/\Delta t\).
+  \item[Electric power] The rate at which energy is transferred or converted; in a simple direct-current circuit it is calculated as \(P=VI\).
+  \item[Electrical energy] The amount of energy transferred or converted over a time interval; for constant power, \(E=P\Delta t\).
   \item[Logic threshold] A boundary used by a circuit or digital system to distinguish ranges corresponding to logical states.
+  \item[Quantizer] A system or algorithm that assigns each input value to one of a limited set of output levels or intervals.
+  \item[Reconstruction level] A representative value selected to display or reconstruct a quantized interval or code.
+  \item[ADC code] The number or binary pattern produced by a converter to represent the selected input interval.
+  \item[Noise margin] The guaranteed separation between the output range for a logical state and the input range in which a receiver recognizes that same state.
+  \item[Fan-out] The number of logic inputs that one output can drive while respecting current, capacitive-load, and timing limits.
+  \item[Undefined region] An input-voltage range in which a circuit does not guarantee that the value will be recognized as zero or one.
 \end{description}
