@@ -218,12 +218,14 @@ jobs:
           test -s "$fls_file"
           test -s "$log_file"
 
-          # The fourth chapter and edition-specific guide must be actual TeX inputs,
+          # Every chapter and the edition-specific guide must be actual TeX inputs,
           # not merely files present in the repository.
-          grep -Fq "/fa/chapters/chapter04.tex" "$fls_file" || {
-            echo "chapter04.tex was not included in the Persian PDF build." >&2
-            exit 1
-          }
+          for chapter in chapter01 chapter02 chapter03 chapter04; do
+            grep -Fq "/fa/chapters/${chapter}.tex" "$fls_file" || {
+              echo "${chapter}.tex was not included in the Persian PDF build." >&2
+              exit 1
+            }
+          done
           grep -Fq "/fa/frontmatter/how-to-read.tex" "$fls_file" || {
             echo "The edition-specific reading guide was not included in the PDF build." >&2
             exit 1
