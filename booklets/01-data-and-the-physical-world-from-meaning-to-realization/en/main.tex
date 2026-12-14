@@ -92,7 +92,7 @@
   pdfkeywords={\BookletPDFKeywords}
 }
 % Start each top-level section on a fresh page, matching the Persian edition's reading rhythm.
-\pretocmd{\section}{\ifdim\pagetotal>0pt\clearpage\fi}{}{%
+\pretocmd{\section}{\clearpage}{}{%
   \PackageWarningNoLine{booklet}{Could not patch section page-break behavior}%
 }
 \pretocmd{\subsection}{\Needspace{5\baselineskip}}{}{}
