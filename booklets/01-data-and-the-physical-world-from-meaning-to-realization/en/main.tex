@@ -80,6 +80,8 @@
 \addbibresource{../references/paper.bib}
 \usepackage[breaklinks=true,pdfpagelabels=true]{hyperref}
 \input{../../configs/pagestyles}
+% Keep the English running head compact; full chapter titles collide with the book title.
+\renewcommand{\chaptermark}[1]{\markboth{\chaptername\ \thechapter}{}}
 \usepackage{pdfpages}
 \hypersetup{
   colorlinks=true,
