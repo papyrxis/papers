@@ -499,7 +499,6 @@ def _ensure_visual_assets() -> bool:
     image_dir.mkdir(parents=True, exist_ok=True)
     assets = [
         ("hippocampus-location.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Hippocampus.svg/960px-Hippocampus.svg.png", 600, 400),
-        ("photo-51.jpg", "https://digital.sciencehistory.org/downloads/deriv/f3120uz/download_medium", 1100, 1100),
         ("schrodinger-portrait.jpg", "https://upload.wikimedia.org/wikipedia/commons/0/0c/Erwin_Schr%C3%B6dinger_profile.jpg", 1000, 1300),
         ("dna-double-helix.jpg", "https://upload.wikimedia.org/wikipedia/commons/1/13/DNA_Double_Helix_by_NHGRI.jpg", 1100, 800),
         ("ponderosa-pine.jpg", "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/images/Dendro%201.jpg", 900, 600),
