@@ -98,7 +98,10 @@
 \pretocmd{\subsection}{\Needspace{5\baselineskip}}{}{}
 \pretocmd{\subsubsection}{\Needspace{4\baselineskip}}{}{}
 \begin{document}
+
+% FRONT MATTER — keep the same sequence as the Persian edition.
 \frontmatter
+\frontmatterpagenumber
 \input{../../shared/cover/cover}
 \BookletCoverWithTOC{frontmatter/cover}{Cover}
 \input{../../shared/en/frontmatter/title}
@@ -107,21 +110,28 @@
 \tableofcontents
 \InputIfFileExists{frontmatter/how-to-read}{}{\input{../../shared/en/frontmatter/how-to-read}}
 \input{frontmatter/preface}
+
+% MAIN MATTER — four chapters, followed by the appendices.
 \mainmatter
+\mainmatterpagenumber
 \input{chapters/chapter01}
 \input{chapters/chapter02}
 \input{chapters/chapter03}
 \input{chapters/chapter04}
+
 \appendix
 \input{appendices}
+
+% BACK MATTER — preserve the Persian edition's reading order.
 \backmatter
 \input{backmatter/note}
 \input{backmatter/notation}
 \input{../../shared/en/backmatter/references}
-\InputIfFileExists{backmatter/further-reading}{}{}
-\InputIfFileExists{backmatter/glossary}{}{}
+\input{backmatter/further-reading}
+\input{backmatter/glossary}
 \input{../../shared/en/backmatter/about-arliz}
-\InputIfFileExists{backmatter/conclusion}{}{}
-\InputIfFileExists{backmatter/reader-reflection}{}{}
-\InputIfFileExists{backmatter/colophon}{}{}
+\input{backmatter/conclusion}
+\input{backmatter/reader-reflection}
+\input{backmatter/colophon}
+
 \end{document}
