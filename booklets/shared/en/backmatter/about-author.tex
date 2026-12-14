@@ -2,37 +2,35 @@
 \addcontentsline{toc}{chapter}{About the Author}
 \markboth{About the Author}{About the Author}
 
-\vspace*{-0.85cm}
+\vspace*{-0.55cm}
 \begin{center}
-  \includegraphics[width=0.29\textwidth]{../../shared/images/author-photo.jpg}
+  \includegraphics[width=0.36\textwidth]{../../shared/images/author-photo.jpg}
 \end{center}
-\vspace{-0.08cm}
 
+\vspace{0.12cm}
 \begin{minipage}{0.94\textwidth}
-  \scriptsize
-  \setlength{\parskip}{0.18em}
+  \small
+  \setlength{\parskip}{0.42em}
   \setlength{\parindent}{0pt}
 
-  I am \textbf{\BookletAuthor}, an independent developer who enjoys exploring how computers work and understanding the ideas behind the tools we use. My interests include systems programming, programming language design, operating systems and kernels, and developer tools: areas where it is worth looking beneath the surface to understand what is actually happening.
+  I am \textbf{\BookletAuthor}, an independent developer interested in understanding how systems work, from software and computer architecture to hardware and electronics. My interests include systems programming, programming language design, operating systems, developer tools, and the relationship between abstract models and physical implementations.
 
-  I am also interested in hardware and electronics. I find it fascinating how an idea can move beyond thought and code and become something tangible: data stored in memory, a signal moving through a circuit, or a device carrying out a task.
-
-  This booklet grew from that same curiosity. I wanted to begin with the meaning of data, follow the questions step by step, and explore how information takes shape and becomes present in the physical world. The goal is not simply to memorize definitions, but to build a clearer picture of the relationship between the conceptual and the physical.
+  In my work, I try to look beyond using a tool or technology and examine the layers beneath it: how its parts are built, which assumptions its models make, and where its real limitations lie. This approach connects my writing and projects, from study and experimentation to design and implementation.
 \end{minipage}
 
-\vspace{0.02cm}
+\vspace{0.15cm}
 \begin{center}
-  \textcolor{accent}{\rule{0.52\textwidth}{0.4pt}}
+  \textcolor{accent}{\rule{0.58\textwidth}{0.4pt}}
 \end{center}
-\vspace{0.02cm}
+\vspace{0.05cm}
 
 \begin{center}
-\tiny
-\begin{tabular}{@{}r l@{}}
+\scriptsize
+\begin{tabular}{@{}l l@{}}
   \textbf{Contact} & \href{mailto:\BookletEmail}{\BookletEmail} \\
-  \textbf{Handle} & \BookletAuthorHandle \\
-  \textbf{Project repository} & \href{https://github.com/papyrxis/arliz}{github.com/papyrxis/arliz} \\
+  \ifdefempty{\BookletAuthorHandle}{}{\textbf{Handle} & \BookletAuthorHandle \\}
+  \textbf{Publication repository} & \url{https://github.com/papyrxis/papers} \\
 \end{tabular}
 \end{center}
-\enlargethispage{2\baselineskip}
+
 \clearpage
