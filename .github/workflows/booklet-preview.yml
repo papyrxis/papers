@@ -94,6 +94,8 @@ jobs:
             cmake
             fonts-freefont-ttf
             fonts-vazirmatn
+            fonts-texgyre
+            tex-gyre
             git
             librsvg2-bin
             latexmk
