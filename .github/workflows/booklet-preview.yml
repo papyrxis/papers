@@ -197,6 +197,17 @@ jobs:
             exit 1
           fi
 
+          for chapter in chapter01 chapter02 chapter03 chapter04; do
+            grep -Fq "/en/chapters/${chapter}.tex" "$fls_file" || {
+              echo "${chapter}.tex was not included in the English PDF build." >&2
+              exit 1
+            }
+          done
+          grep -Fq "/en/frontmatter/how-to-read.tex" "$fls_file" || {
+            echo "The English reading guide was not included in the PDF build." >&2
+            exit 1
+          }
+
       - name: Verify Persian edition sources and references
         shell: bash
         run: |
@@ -242,26 +253,36 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
 
-      - name: Verify generated PDF
+      - name: Verify generated PDFs
         shell: bash
         run: |
           set -euo pipefail
-          pdf="build/01-data-and-the-physical-world-from-meaning-to-realization/fa/Mamashli-Data-and-the-Physical-World-FA.pdf"
-          test -s "$pdf"
-          pdfinfo "$pdf"
-          pages="$(pdfinfo "$pdf" | awk '/^Pages:/ {print $2}')"
-          test "${pages:-0}" -gt 0
+          root="build/01-data-and-the-physical-world-from-meaning-to-realization"
 
-          # Every page, including the SVG-derived cover, must use the same
-          # physical page size so the PDF prints as one consistently sized booklet.
-          distinct_page_sizes="$(pdfinfo -f 1 -l "$pages" "$pdf" \
-            | awk '/^Page[[:space:]]+[0-9]+[[:space:]]+size:/ { sub(/^.*size:[[:space:]]*/, ""); print }' \
-            | sort -u | wc -l)"
-          if [ "$distinct_page_sizes" -ne 1 ]; then
-            echo "PDF pages have inconsistent physical sizes:" >&2
-            pdfinfo -f 1 -l "$pages" "$pdf" | grep -E '^Page[[:space:]]+[0-9]+[[:space:]]+size:' >&2
-            exit 1
-          fi
+          for lang in en fa; do
+            case "$lang" in
+              en) output_name="Mamashli-Data-and-the-Physical-World-EN" ;;
+              fa) output_name="Mamashli-Data-and-the-Physical-World-FA" ;;
+            esac
+
+            pdf="$root/$lang/$output_name.pdf"
+            test -s "$pdf"
+            echo "PDF metadata ($lang):"
+            pdfinfo "$pdf"
+            pages="$(pdfinfo "$pdf" | awk '/^Pages:/ {print $2}')"
+            test "${pages:-0}" -gt 0
+
+            # Every page, including the SVG-derived cover, must use one
+            # consistent physical page size in each language edition.
+            distinct_page_sizes="$(pdfinfo -f 1 -l "$pages" "$pdf" \
+              | awk '/^Page[[:space:]]+[0-9]+[[:space:]]+size:/ { sub(/^.*size:[[:space:]]*/, ""); print }' \
+              | sort -u | wc -l)"
+            if [ "$distinct_page_sizes" -ne 1 ]; then
+              echo "PDF pages have inconsistent physical sizes ($lang):" >&2
+              pdfinfo -f 1 -l "$pages" "$pdf" | grep -E '^Page[[:space:]]+[0-9]+[[:space:]]+size:' >&2
+              exit 1
+            fi
+          done
 
       - name: Upload bilingual booklet preview
         uses: actions/upload-artifact@v4
