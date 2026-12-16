@@ -331,9 +331,9 @@ A small historical note is worth mentioning here. In his 1924 paper on telegraph
     \pgfmathsetmacro{\samplevalue}{-sin(36*\n)}
     \fill[dikwcoral] (\n,\samplevalue) circle (2.4pt);
   }
-  \node[anchor=west,font=\scriptsize,genixblue] at (0.25,1.37) {Original signal: 900 Hz};
-  \node[anchor=west,font=\scriptsize,dikwamber] at (4.1,1.37) {Alias in samples: 100 Hz};
-  \node[anchor=west,font=\scriptsize,dikwcoral] at (7.4,1.37) {Samples};
+  \node[anchor=west,font=\scriptsize,genixblue] at (0.25,1.37) {900 Hz input};
+  \node[anchor=west,font=\scriptsize,dikwamber] at (4.5,1.37) {100 Hz alias};
+  \node[anchor=west,font=\scriptsize,dikwcoral] at (8.5,1.37) {Samples};
 \end{tikzpicture}
 \caption{Sampling a 900 Hz signal at 1000 samples per second. The sample points lie exactly on a 100 Hz wave with inverted phase. From these samples alone, the original signal cannot be distinguished from its alias.}
 \label{fig:aliasing-900hz}
