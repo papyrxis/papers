@@ -80,8 +80,29 @@
 \addbibresource{../references/paper.bib}
 \usepackage[breaklinks=true,pdfpagelabels=true]{hyperref}
 \input{../../configs/pagestyles}
-% Keep the English running head compact; full chapter titles collide with the book title.
-\renewcommand{\chaptermark}[1]{\markboth{\chaptername\ \thechapter}{}}
+
+% Keep the English running-head fields inside separate half-width boxes so that
+% long chapter marks cannot spill into the book title on the A5 one-sided layout.
+\fancypagestyle{main}{%
+  \fancyhf{}
+  \fancyhead[LO,RE]{%
+    \parbox[b]{0.48\headwidth}{%
+      \raggedright\headerfont\color{primary}\nouppercase{\leftmark}%
+    }%
+  }
+  \fancyhead[RO,LE]{%
+    \parbox[b]{0.48\headwidth}{%
+      \raggedleft\headerfont\color{accent}\textsc{\BookletTitleShort}%
+    }%
+  }
+  \fancyfoot[C]{%
+    \footerfont\color{accent}%
+    \bkltDiamond\quad\pagenumberfont\thepage\quad\bkltDiamond%
+  }
+  \renewcommand{\headrulewidth}{0.6pt}
+  \renewcommand{\footrulewidth}{0pt}
+  \renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+}
 \usepackage{pdfpages}
 \hypersetup{
   colorlinks=true,
@@ -119,6 +140,8 @@
 % MAIN MATTER — four chapters, followed by the appendices.
 \mainmatter
 \mainmatterpagenumber
+% Reapply the compact mark after mainmatter activates the English page style.
+\renewcommand{\chaptermark}[1]{\markboth{\chaptername\ \thechapter}{}}
 \input{chapters/chapter01}
 \input{chapters/chapter02}
 \input{chapters/chapter03}
