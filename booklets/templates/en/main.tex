@@ -87,8 +87,28 @@
 \addbibresource{@BIB_PATH@}
 \usepackage[breaklinks=true,pdfpagelabels=true]{hyperref}
 \input{@BOOKLETS_CONFIGS_PATH@/pagestyles}
-% Keep running heads compact; full chapter titles can collide with the book title.
-\renewcommand{\chaptermark}[1]{\markboth{\chaptername\ \thechapter}{}}
+% Keep the English running-head fields inside separate half-width boxes so that
+% long chapter marks cannot spill into the book title on the A5 one-sided layout.
+\fancypagestyle{main}{%
+  \fancyhf{}
+  \fancyhead[LO,RE]{%
+    \parbox[b]{0.48\headwidth}{%
+      \raggedright\headerfont\color{primary}\nouppercase{\leftmark}%
+    }%
+  }
+  \fancyhead[RO,LE]{%
+    \parbox[b]{0.48\headwidth}{%
+      \raggedleft\headerfont\color{accent}\textsc{\BookletTitleShort}%
+    }%
+  }
+  \fancyfoot[C]{%
+    \footerfont\color{accent}%
+    \bkltDiamond\quad\pagenumberfont\thepage\quad\bkltDiamond%
+  }
+  \renewcommand{\headrulewidth}{0.6pt}
+  \renewcommand{\footrulewidth}{0pt}
+  \renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+}
 \usepackage{pdfpages}
 
 \hypersetup{
@@ -129,6 +149,8 @@
 % MAIN MATTER
 \mainmatter
 \mainmatterpagenumber
+% Reapply the compact chapter mark after mainmatter activates the main page style.
+\renewcommand{\chaptermark}[1]{\markboth{\chaptername\ \thechapter}{}}
 @CHAPTERS@
 
 \appendix
