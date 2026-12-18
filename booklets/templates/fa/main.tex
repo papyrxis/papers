@@ -102,6 +102,13 @@
 % Per-booklet chapters (generated from the edition config):
 @CHAPTERS@
 
+% Appendices and closing matter are outside the five numbered parts.
+% This unnumbered divider prevents the final part from visually absorbing them.
+\clearpage
+\part*{پیوست‌ها و مطالب پایانی}
+\addcontentsline{toc}{part}{پیوست‌ها و مطالب پایانی}
+\markboth{پیوست‌ها و مطالب پایانی}{پیوست‌ها و مطالب پایانی}
+
 \renewcommand{\appendixname}{پیوست}
 \appendix
 \input{appendices}
