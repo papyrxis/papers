@@ -1,6 +1,6 @@
 # Agent Instructions — Personal Resume and CV
 
-These instructions govern the personal resume sources retained in this repository. The resume is about the author, not a showcase page for one project. Keep it credible, readable and limited to one A4 page per language.
+These instructions govern the personal resume sources retained in this repository. The resume is about the author, not a showcase page for one project. Keep it credible, readable and limited to one or two A4 pages per language.
 
 ## Primary rule: the person comes first
 
@@ -49,10 +49,10 @@ The current source uses the name Mahdi Mamashli / مهدی ممشلی, while pub
 
 Use only contact channels the owner has deliberately published for professional contact. Do not add a street address, date of birth, identity number, private phone number, family information or other unnecessary personal details. Never expose secrets, tokens, private repository names or private customer information. Do not name or describe a private project in the public resume unless the owner explicitly approves that disclosure.
 
-## One-page requirement
+## Page-length requirement
 
-Maintain one A4 page per language edition:
-- English and Persian are separate one-page documents.
+Maintain one or two A4 pages per language edition:
+- English and Persian are separate documents, each limited to two A4 pages.
 - Keep factual claims, project maturity, dates and education status consistent.
 - Use a concise summary, evidence-based skills, independent-development experience, selected projects, education and a short writing/publishing statement.
 - Select up to five primary public projects with verifiable work by the author. A compact one- or two-line “Additional work” note may identify other meaningful public projects without turning the page into a repository dump.
@@ -112,6 +112,6 @@ Before completion, verify that:
 3. Persian reads naturally and uses English technical terms selectively;
 4. the two editions have factual parity;
 5. no private project, fork without original work, location or personal detail was included without approval;
-6. both documents are one A4 page without crowding;
+6. both documents are one or two A4 pages without crowding;
 7. links and PDF metadata are correct;
 8. build and visual verification are reported honestly.
