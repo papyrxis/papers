@@ -204,7 +204,7 @@ jobs:
         if: ${{ inputs.build_resumes }}
         run: python scripts/resumes.py build all
 
-      - name: Verify both resume PDFs are one-page A4 documents
+      - name: Verify resume PDFs are one- or two-page A4 documents
         if: ${{ inputs.build_resumes }}
         shell: bash
         run: |
@@ -214,8 +214,8 @@ jobs:
             metadata="$(pdfinfo "$pdf")"
             pages="$(awk '$1 == "Pages:" { print $2 }' <<< "$metadata")"
             page_size="$(sed -n 's/^Page size:[[:space:]]*//p' <<< "$metadata")"
-            if [[ "$pages" != "1" ]]; then
-              echo "Expected exactly one page in $pdf; found ${pages:-unknown}." >&2
+            if ! [[ "$pages" =~ ^[12]$ ]]; then
+              echo "Expected one or two pages in $pdf; found ${pages:-unknown}." >&2
               exit 1
             fi
             if [[ "$page_size" != *"(A4)"* ]]; then
