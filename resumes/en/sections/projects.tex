@@ -1,49 +1,42 @@
-% Five public, attributable projects selected across distinct areas of engineering.
+% Five public projects with attributable work; project maturity is stated plainly.
 \newcommand{\projgland}{%
   \proj{GlandJS}{TypeScript $\cdot$ Node.js $\cdot$ Event-driven}{%
-    \item Creator and primary developer of a modular server-side framework for Node.js and TypeScript. Its event-driven architecture combines dependency injection, module lifecycle management, and transport-independent HTTP adapters for Express, Fastify, Koa, Hono, and \texttt{node:http}.%
+    \item Designed and developed a modular server-side framework with dependency injection, lifecycle management, event-driven communication, and transport adapters.%
   }{glandjs/gland}%
+}
+
+\newcommand{\projcdin}{%
+  \proj{CDIN Editor}{C $\cdot$ Lua $\cdot$ Cross-platform}{%
+    \item Contributed fixes and integration tests for Windows ConPTY terminal input/output handling in a modular editor project; the product remains in active development.%
+  }{cdin-editor/cdin}%
 }
 
 \newcommand{\projidios}{%
   \proj{IDIOS}{Go $\cdot$ TypeScript $\cdot$ SQLite $\cdot$ Local-first}{%
-    \item Built a local-first workspace with CLI and Web/PWA clients for project and repository work, notes, reading, planning, and optional AI integrations.%
+    \item Building a local-first workspace with CLI and Web/PWA clients for project work, repository tracking, notes, reading, planning, and configurable AI providers and agents.%
   }{m-mdy-m/idios}%
 }
 
-\newcommand{\projqiks}{%
-  \proj{QIKS}{TypeScript $\cdot$ Caching $\cdot$ npm}{%
-    \item Developed a TypeScript caching library with LRU/LFU/MRU eviction, TTL expiration, namespaces, dependency invalidation, batch operations, and persistence utilities.%
-  }{medishen/qiks}%
+\newcommand{\projpipeline}{%
+  \proj{Pipeline}{Python $\cdot$ CI/CD $\cdot$ Automation}{%
+    \item Created a task runner and reusable CI toolkit that runs shared build, test, and release workflows locally, in GitHub Actions, and in GitLab CI.%
+  }{m-mdy-m/pipeline}%
 }
 
 \newcommand{\projlog}{%
   \proj{log.c}{C11 $\cdot$ C ABI $\cdot$ Systems}{%
-    \item Redesigned and extended an existing C logger with explicit logger instances, structured records, configurable console/file/callback sinks, and a versioned C ABI for language bindings, while preserving upstream attribution.%
+    \item Redesigned an rxi/log.c-derived logging library with explicit instances, structured records, configurable output sinks, language bindings, and a versioned C ABI, while preserving upstream attribution.%
   }{m-mdy-m/log.c}%
-}
-
-\newcommand{\projagas}{%
-  \proj{Agas}{TypeScript $\cdot$ Bun $\cdot$ HTTP $\cdot$ Docker}{%
-    \item Created an HTTP client for the terminal and JavaScript, with request history, saved and replayable requests, and formatted output; published through npm and Docker Hub.%
-  }{m-mdy-m/agas}%
 }
 
 \newcommand{\ResumeProjectsEN}{%
   \projgland
+  \projcdin
   \projidios
-  \projqiks
+  \projpipeline
   \projlog
-  \projagas
   \vspace{1pt}
   {\small\textbf{Additional work:}
-    modular editor architecture and development in C/Lua
-      (\href{https://github.com/cdin-editor/cdin}{CDIN; integration in progress});
-    build, release, and developer-workflow tools
-      (\href{https://github.com/m-mdy-m/pipeline}{Pipeline},
-       \href{https://github.com/m-mdy-m/gix}{GIX},
-       \href{https://github.com/m-mdy-m/psx}{PSX});
-    a Vim/Neovim file-tree plugin
-      (\href{https://github.com/m-mdy-m/ftx.vim}{FTX.vim});
-    and CLI, algorithm-analysis, C, and embedded projects.}%
+    QIKS, a TypeScript caching library; Agas, an HTTP client for the terminal and JavaScript;
+    GIX and PSX, Go-based developer tools; and FTX.vim, a Vim/Neovim file-tree plugin.}%
 }

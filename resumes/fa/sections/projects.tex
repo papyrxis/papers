@@ -1,13 +1,26 @@
-% پنج پروژهٔ عمومی و قابل‌استناد از حوزه‌های متفاوت؛ پروژه‌های خصوصی و Forkها در رزومهٔ عمومی نمی‌آیند.
+% پنج پروژهٔ عمومی با مشارکت قابل‌انتساب؛ وضعیت هر پروژه صریح بیان شده است.
 \newcommand{\projglandFA}{%
   \cventry
-    {\lr{TypeScript · Node.js · Event-Driven}}
-    {\lr{GlandJS} — فریمورک سمت سرور برای \lr{Node.js}}
+    {\lr{TypeScript · Node.js · Event-driven}}
+    {\lr{GlandJS} — فریمورک سمت سرور}
     {\href{https://github.com/glandjs/gland}{\lr{glandjs/gland}}}
     {}
     {%
       \begin{cvitems}
-        \item {خالق و توسعه‌دهندهٔ اصلی فریمورکی ماژولار برای ساخت اپلیکیشن‌های سمت سرور با \lr{Node.js} و \lr{TypeScript} هستم. معماری آن بر پایهٔ \lr{Event-Driven}، \lr{Dependency Injection}، مدیریت \lr{Module} و \lr{Lifecycle} و جداسازی منطق برنامه از لایهٔ انتقال است؛ اکوسیستم آن Adapterهای \lr{Express}، \lr{Fastify}، \lr{Koa}، \lr{Hono} و \lr{node:http} را دارد.}
+        \item {فریمورکی ماژولار برای ساخت برنامه‌های سمت سرور طراحی و توسعه داده‌ام که مدیریت وابستگی‌ها، چرخهٔ عمر ماژول‌ها، ارتباط رویدادمحور و اتصال به لایه‌های مختلف انتقال را فراهم می‌کند.}
+      \end{cvitems}%
+    }%
+}
+
+\newcommand{\projcdinFA}{%
+  \cventry
+    {\lr{C · Lua · Cross-platform}}
+    {\lr{CDIN Editor} — ویرایشگر ماژولار}
+    {\href{https://github.com/cdin-editor/cdin}{\lr{cdin-editor/cdin}}}
+    {}
+    {%
+      \begin{cvitems}
+        \item {در توسعهٔ یک ویرایشگر ماژولار و چندسکویی مشارکت داشته‌ام؛ از جمله رفع اشکال و افزودن آزمون‌های یکپارچه برای ورودی و خروجی ترمینال ویندوز با \lr{ConPTY}. پروژه همچنان در حال توسعه است.}
       \end{cvitems}%
     }%
 }
@@ -16,24 +29,24 @@
   \cventry
     {\lr{Go · TypeScript · SQLite · Local-first}}
     {\lr{IDIOS} — محیط کاری یکپارچه}
-    {\href{https://github.com/m-mdy-m/idios}{\lr{github.com/m-mdy-m/idios}}}
+    {\href{https://github.com/m-mdy-m/idios}{\lr{m-mdy-m/idios}}}
     {}
     {%
       \begin{cvitems}
-        \item {یک محیط کاری \lr{Local-first} با رابط‌های \lr{CLI} و \lr{Web/PWA} ساخته‌ام که مدیریت پروژه‌ها، ریپازیتوری‌ها و کارهای توسعه، یادداشت‌ها، مطالعه، برنامه‌ریزی و اتصال اختیاری به ابزارهای \lr{AI} را در یک برنامه گرد هم می‌آورد.}
+        \item {در حال ساخت محیط کاری \lr{Local-first} با رابط‌های \lr{CLI} و \lr{Web/PWA} برای مدیریت پروژه و مخزن‌های کد، یادداشت‌ها، مطالعه و برنامه‌ریزی؛ همراه با امکان اتصال به ارائه‌دهندگان هوش مصنوعی و ایجنت‌ها.}
       \end{cvitems}%
     }%
 }
 
-\newcommand{\projqiksFA}{%
+\newcommand{\projpipelineFA}{%
   \cventry
-    {\lr{TypeScript · Caching · npm}}
-    {\lr{QIKS} — کتابخانهٔ مدیریت Cache}
-    {\href{https://github.com/medishen/qiks}{\lr{medishen/qiks}}}
+    {\lr{Python · CI/CD · Automation}}
+    {\lr{Pipeline} — ابزار اجرای کارها و گردش‌کار ساخت}
+    {\href{https://github.com/m-mdy-m/pipeline}{\lr{m-mdy-m/pipeline}}}
     {}
     {%
       \begin{cvitems}
-        \item {کتابخانه‌ای برای مدیریت Cache در برنامه‌های \lr{TypeScript} توسعه داده‌ام که سیاست‌های جایگزینی \lr{LRU/LFU/MRU}، انقضای مبتنی بر \lr{TTL}، فضای نام، ابطال وابستگی‌ها و ابزارهای مدیریت گروهی و ذخیره‌سازی را ارائه می‌کند.}
+        \item {ابزاری برای تعریف و اجرای گردش‌کارهای ساخت، آزمون و انتشار توسعه داده‌ام که یک پیکربندی مشترک را به‌صورت محلی و در \lr{GitHub Actions} و \lr{GitLab CI} اجرا می‌کند.}
       \end{cvitems}%
     }%
 }
@@ -41,25 +54,12 @@
 \newcommand{\projlogFA}{%
   \cventry
     {\lr{C11 · C ABI · Systems}}
-    {\lr{log.c} — کتابخانهٔ Logging برای \lr{C}}
+    {\lr{log.c} — کتابخانهٔ ثبت رویداد}
     {\href{https://github.com/m-mdy-m/log.c}{\lr{m-mdy-m/log.c}}}
     {}
     {%
       \begin{cvitems}
-        \item {کتابخانهٔ اولیه را با حفظ انتساب به پروژهٔ اصلی بازطراحی و توسعه داده‌ام: نمونه‌های مستقل Logger، رکوردهای ساخت‌یافته، خروجی قابل‌تنظیم برای Console و File و Callback و یک \lr{C ABI} نسخه‌بندی‌شده برای اتصال زبان‌های دیگر.}
-      \end{cvitems}%
-    }%
-}
-
-\newcommand{\projagasFA}{%
-  \cventry
-    {\lr{TypeScript · Bun · HTTP · Docker}}
-    {\lr{Agas} — کلاینت \lr{HTTP} برای ترمینال و \lr{JavaScript}}
-    {\href{https://github.com/m-mdy-m/agas}{\lr{m-mdy-m/agas}}}
-    {}
-    {%
-      \begin{cvitems}
-        \item {ابزاری برای ارسال درخواست‌های \lr{HTTP} از ترمینال و استفاده در برنامه‌های \lr{JavaScript} ساخته‌ام؛ با قابلیت ذخیره و اجرای دوبارهٔ درخواست‌ها، تاریخچه و نمایش قالب‌بندی‌شدهٔ پاسخ. پکیج آن در \lr{npm} و Image آن در \lr{Docker Hub} منتشر شده است.}
+        \item {کتابخانه‌ای برگرفته از \lr{rxi/log.c} را با حفظ انتساب به منبع اولیه بازطراحی کرده‌ام؛ با نمونه‌های مستقل، رکوردهای ساخت‌یافته، خروجی‌های قابل‌تنظیم، اتصال به زبان‌های دیگر و \lr{C ABI} نسخه‌بندی‌شده.}
       \end{cvitems}%
     }%
 }
@@ -67,19 +67,15 @@
 \newcommand{\ResumeProjectsFA}{%
   \begin{cventries}
     \projglandFA
+    \projcdinFA
     \projidiosFA
-    \projqiksFA
+    \projpipelineFA
     \projlogFA
-    \projagasFA
   \end{cventries}%
   \vspace{1pt}
-  {\small\textbf{دیگر پروژه‌ها و ابزارها:}
-    معماری و توسعهٔ ویرایشگر ماژولار \lr{CDIN} با \lr{C} و \lr{Lua}؛
-    ابزارهای ساخت و انتشار و مدیریت گردش کار توسعه
-      (\href{https://github.com/m-mdy-m/pipeline}{\lr{Pipeline}}،
-       \href{https://github.com/m-mdy-m/gix}{\lr{GIX}}،
-       \href{https://github.com/m-mdy-m/psx}{\lr{PSX}})؛
-    افزونهٔ مدیریت فایل برای \lr{Vim/Neovim}
-      (\href{https://github.com/m-mdy-m/ftx.vim}{\lr{FTX.vim}})؛
-    و ابزارهای \lr{CLI}، تحلیل الگوریتم و پروژه‌های \lr{C} و \lr{Embedded}.}%
+  {\small\textbf{دیگر پروژه‌ها:}
+    \lr{QIKS}، کتابخانهٔ Cache برای \lr{TypeScript}؛
+    \lr{Agas}، ابزار ارسال درخواست \lr{HTTP} از ترمینال و \lr{JavaScript}؛
+    \lr{GIX} و \lr{PSX}، ابزارهای توسعه با \lr{Go}؛
+    و افزونهٔ مدیریت فایل \lr{FTX.vim} برای \lr{Vim/Neovim}.}%
 }
