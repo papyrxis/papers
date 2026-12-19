@@ -142,26 +142,6 @@ jobs:
             install -y --no-install-recommends "${packages[@]}"
           fc-cache -f
 
-      - name: Install pinned Estedad typeface
-        shell: bash
-        run: |
-          set -euo pipefail
-          font_dir=/usr/local/share/fonts/estedad
-          font_base=https://raw.githubusercontent.com/aminabedi68/Estedad/69e879f78a4a1c7c4594baf7da13ba1c9f65ffd3/fonts/ttf
-          sudo install -d -m 0755 "$font_dir"
-          for weight in Regular Medium SemiBold Bold; do
-            curl --fail --silent --show-error --location --retry 3 \
-              "$font_base/Estedad-$weight.ttf" \
-              --output "$RUNNER_TEMP/Estedad-$weight.ttf"
-            sudo install -m 0644 "$RUNNER_TEMP/Estedad-$weight.ttf" "$font_dir/Estedad-$weight.ttf"
-          done
-          curl --fail --silent --show-error --location --retry 3 \
-            "https://raw.githubusercontent.com/aminabedi68/Estedad/69e879f78a4a1c7c4594baf7da13ba1c9f65ffd3/OFL.txt" \
-            --output "$RUNNER_TEMP/Estedad-OFL.txt"
-          sudo install -m 0644 "$RUNNER_TEMP/Estedad-OFL.txt" "$font_dir/OFL.txt"
-          sudo fc-cache -f "$font_dir"
-          fc-match Estedad-Regular
-
       - name: Cache Python package downloads
         uses: actions/cache@v4
         with:
