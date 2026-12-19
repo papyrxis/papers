@@ -41,6 +41,7 @@
 {%
   \scriptsize
   \renewcommand{\arraystretch}{1.05}%
+  \renewcommand{\cvskill}[2]{\textbf{#1} & {#2} \\[\TokenRTLSkillRowSep]}%
   \begin{tabularx}{\linewidth}{@{}>{\raggedleft\arraybackslash}p{2.2cm}@{\hspace{0.65em}}>{\begin{latin}\raggedright\arraybackslash}X<{\end{latin}}@{}}
     \ifcsdef{SkillLanguages}{\cvskill{زبان‌ها}{\SkillLanguages}}{}
     \ifcsdef{SkillBackend}{\cvskill{بک‌اند}{\SkillBackend}}{}
