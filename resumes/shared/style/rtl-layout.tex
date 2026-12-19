@@ -19,8 +19,8 @@
 
 \newcommand{\cvsection}[1]{%
   \vspace{\TokenRTLSectionSpaceAbove}%
-  {\large\bfseries #1}%
-  \par\vspace{2pt}%
+  {\fontsize{11.5pt}{14pt}\selectfont\bfseries #1}%
+  \par\vspace{2.5pt}%
   {\color{ResumeAccent}\rule{\linewidth}{\TokenSectionRuleThickness}}%
   \par\vspace{\TokenRTLSectionSpaceBelow}%
 }
@@ -53,7 +53,9 @@
 \newenvironment{cvitems}{%
   \begin{itemize}[%
     nosep,
-    leftmargin=\TokenRTLItemLeftMargin,
+    rightmargin=\TokenRTLItemLeftMargin,
+    leftmargin=0pt,
+    labelsep=0.45em,
     itemsep=\TokenRTLItemSep,
     topsep=\TokenRTLItemTopSep,
     parsep=\TokenRTLItemParsep
@@ -63,19 +65,18 @@
 }
 
 \newenvironment{cvparagraph}{%
-  \setlength{\parskip}{3pt}%
+  \setlength{\parskip}{2.5pt}%
 }{%
   \par\vspace{\TokenRTLParaAfterSkip}%
 }
 
-% Used as rows inside the direct tabularx in the Persian resume. tabularx
-% collects its own body, so it must not be wrapped in another environment.
+% Used as rows inside the direct tabularx in the Persian resume.
 \newcommand{\cvskill}[2]{\textbf{#1} & {\small #2} \\[\TokenRTLSkillRowSep]}
 
 \newcommand{\makecvheader}{%
   \begin{center}%
-    {\fontsize{18pt}{22pt}\bfseries\selectfont \ResumeAuthorName}\\[3pt]%
-    {\small\bfseries \ResumePosition}\\[2pt]%
+    {\fontsize{19pt}{23pt}\bfseries\selectfont \ResumeAuthorName}\\[3pt]%
+    {\small\bfseries \ResumePosition}\\[2.5pt]%
     {\footnotesize\color{ResumeSubtle}\ResumeLocation}\\[4pt]%
     {\footnotesize\color{ResumeSubtle}%
       \href{\LinkEmail}{\lr{\ResumeEmail}}%
