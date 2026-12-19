@@ -47,13 +47,16 @@
 \cvsection{مهارت‌های کلیدی}
 {%
   \small
-  \renewcommand{\arraystretch}{1.12}%
+  \renewcommand{\arraystretch}{1.05}%
   \begin{tabularx}{\linewidth}{@{}>{\raggedleft\arraybackslash}p{2.2cm}@{\hspace{0.65em}}>{\begin{latin}\raggedright\arraybackslash}X<{\end{latin}}@{}}
     \ifcsdef{SkillLanguages}{\cvskill{زبان‌ها}{\SkillLanguages}}{}
     \ifcsdef{SkillBackend}{\cvskill{بک‌اند}{\SkillBackend}}{}
-    \ifcsdef{SkillDatabases}{\cvskill{پایگاه داده‌ها}{\SkillDatabases}}{}
-    \ifcsdef{SkillSystems}{\cvskill{سیستم‌ها}{\SkillSystems}}{}
-    \ifcsdef{SkillArchitecture}{\cvskill{معماری}{\SkillArchitecture}}{}
+    \ifcsdef{SkillDatabases}{\cvskill{داده}{\SkillDatabases}}{}
+    \ifcsdef{SkillSystems}{%
+      \ifcsdef{SkillArchitecture}{%
+        \cvskill{سیستم و معماری}{\SkillSystems, \SkillArchitecture}%
+      }{\cvskill{سیستم‌ها}{\SkillSystems}}%
+    }{\ifcsdef{SkillArchitecture}{\cvskill{معماری}{\SkillArchitecture}}{}}%
     \ifcsdef{SkillDevOps}{%
       \ifcsdef{SkillEnvironment}{%
         \cvskill{زیرساخت و ابزارها}{\SkillDevOps, \SkillEnvironment}%
