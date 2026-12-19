@@ -1,68 +1,68 @@
 %!TEX TS-program = xelatex
 %!TEX encoding = UTF-8 Unicode
-\\documentclass[10pt,a4paper]{article}
-\\input{../shared/style/tokens.tex}
-\\input{../shared/meta.tex}
-\\input{../fa/meta.tex}
-\\input{../shared/style/rtl-layout.tex}
-\\input{../shared/colors.tex}
-\\input{../shared/theme.tex}
-\\input{../shared/links.tex}
-\\input{../shared/skills-data.tex}
-\\input{../shared/projects.tex}
-\\input{../shared/style/commands.tex}
-\\input{../fa/sections/summary.tex}
-\\input{../fa/sections/experience.tex}
-\\input{../fa/sections/education.tex}
-\\input{../fa/sections/projects.tex}
-\\input{../fa/sections/oss-writing.tex}
-\\hypersetup{
+\documentclass[10pt,a4paper]{article}
+\input{../shared/style/tokens.tex}
+\input{../shared/meta.tex}
+\input{../fa/meta.tex}
+\input{../shared/style/rtl-layout.tex}
+\input{../shared/colors.tex}
+\input{../shared/theme.tex}
+\input{../shared/links.tex}
+\input{../shared/skills-data.tex}
+\input{../shared/projects.tex}
+\input{../shared/style/commands.tex}
+\input{../fa/sections/summary.tex}
+\input{../fa/sections/experience.tex}
+\input{../fa/sections/education.tex}
+\input{../fa/sections/projects.tex}
+\input{../fa/sections/oss-writing.tex}
+\hypersetup{
   colorlinks=true,
   urlcolor=ResumeAccent,
-  pdftitle={\\ResumePDFTitle},
-  pdfauthor={\\ResumePDFAuthor},
-  pdfsubject={\\ResumePDFSubject},
-  pdfkeywords={\\ResumePDFKeywords}
+  pdftitle={\ResumePDFTitle},
+  pdfauthor={\ResumePDFAuthor},
+  pdfsubject={\ResumePDFSubject},
+  pdfkeywords={\ResumePDFKeywords}
 }
 % xepersian must remain the final package loaded.
-\\input{../shared/packages/rtl.tex}
-\\pagestyle{empty}
-\\setlength{\\parindent}{0pt}
-\\setlength{\\parskip}{1pt}
-\\begin{document}
-\\makecvheader
-\\cvsection{خلاصهٔ حرفه‌ای}
-\\begin{cvparagraph}
-\\small
-\\emergencystretch=2em
-\\FASummaryText
-\\end{cvparagraph}
-\\cvsection{مهارت‌های کلیدی}
+\input{../shared/packages/rtl.tex}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1pt}
+\begin{document}
+\makecvheader
+\cvsection{خلاصهٔ حرفه‌ای}
+\begin{cvparagraph}
+\small
+\emergencystretch=2em
+\FASummaryText
+\end{cvparagraph}
+\cvsection{مهارت‌های کلیدی}
 {%
-  \\scriptsize
-  \\renewcommand{\\arraystretch}{1.05}%
-  \\begin{tabularx}{\\linewidth}{@{}>{\\raggedleft\\arraybackslash}p{2.2cm}@{\\hspace{0.65em}}>{\\begin{latin}\\raggedright\\arraybackslash}X<{\\end{latin}}@{}}
-    \\ifcsdef{SkillLanguages}{\\cvskill{زبان‌ها}{\\SkillLanguages}}{}
-    \\ifcsdef{SkillBackend}{\\cvskill{بک‌اند}{\\SkillBackend}}{}
-    \\ifcsdef{SkillDatabases}{\\cvskill{داده}{\\SkillDatabases}}{}
-    \\ifcsdef{SkillSystems}{%
-      \\ifcsdef{SkillArchitecture}{%
-        \\cvskill{سیستم و معماری}{\\SkillSystems, \\SkillArchitecture}%
-      }{\\cvskill{سیستم‌ها}{\\SkillSystems}}%
-    }{\\ifcsdef{SkillArchitecture}{\\cvskill{معماری}{\\SkillArchitecture}}{}}%
-    \\ifcsdef{SkillDevOps}{%
-      \\ifcsdef{SkillEnvironment}{%
-        \\cvskill{زیرساخت و ابزارها}{\\SkillDevOps, \\SkillEnvironment}%
-      }{\\cvskill{زیرساخت}{\\SkillDevOps}}%
-    }{\\ifcsdef{SkillEnvironment}{\\cvskill{ابزارها}{\\SkillEnvironment}}{}}%
-  \\end{tabularx}%
+  \scriptsize
+  \renewcommand{\arraystretch}{1.05}%
+  \begin{tabularx}{\linewidth}{@{}>{\raggedleft\arraybackslash}p{2.2cm}@{\hspace{0.65em}}>{\begin{latin}\raggedright\arraybackslash}X<{\end{latin}}@{}}
+    \ifcsdef{SkillLanguages}{\cvskill{زبان‌ها}{\SkillLanguages}}{}
+    \ifcsdef{SkillBackend}{\cvskill{بک‌اند}{\SkillBackend}}{}
+    \ifcsdef{SkillDatabases}{\cvskill{داده}{\SkillDatabases}}{}
+    \ifcsdef{SkillSystems}{%
+      \ifcsdef{SkillArchitecture}{%
+        \cvskill{سیستم و معماری}{\SkillSystems, \SkillArchitecture}%
+      }{\cvskill{سیستم‌ها}{\SkillSystems}}%
+    }{\ifcsdef{SkillArchitecture}{\cvskill{معماری}{\SkillArchitecture}}{}}%
+    \ifcsdef{SkillDevOps}{%
+      \ifcsdef{SkillEnvironment}{%
+        \cvskill{زیرساخت و ابزارها}{\SkillDevOps, \SkillEnvironment}%
+      }{\cvskill{زیرساخت}{\SkillDevOps}}%
+    }{\ifcsdef{SkillEnvironment}{\cvskill{ابزارها}{\SkillEnvironment}}{}}%
+  \end{tabularx}%
 }
-\\cvsection{توسعهٔ مستقل نرم‌افزار}
-\\FAExperienceBlock
-\\cvsection{نمونه‌کارهای منتخب}
-\\ResumeProjectsFA
-\\cvsection{تحصیلات}
-{\\small\\FAEducationInline\\par\\vspace{1pt}}
-\\cvsection{نگارش و نشر فنی}
-\\FAOSSWritingBlock
-\\end{document}
+\cvsection{توسعهٔ مستقل نرم‌افزار}
+\FAExperienceBlock
+\cvsection{نمونه‌کارهای منتخب}
+\ResumeProjectsFA
+\cvsection{تحصیلات}
+{\small\FAEducationInline\par\vspace{1pt}}
+\cvsection{نگارش و نشر فنی}
+\FAOSSWritingBlock
+\end{document}
