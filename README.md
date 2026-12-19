@@ -20,7 +20,7 @@ Use the directory-specific agent instructions before drafting or revising conten
 | --- | --- | --- |
 | Research papers and standalone articles | [papers/AGENTS.md](papers/AGENTS.md) | Research integrity, argument structure, citations, figures, and article builds |
 | Books and booklets | [booklets/AGENTS.md](booklets/AGENTS.md) | Learning design, chapter structure, bilingual editions, references, and PDF quality |
-| Personal resume sources | [resumes/AGENTS.md](resumes/AGENTS.md) | Person-first positioning, one-page layout, evidence, privacy, and the legacy build boundary |
+| Personal resume sources | [resumes/AGENTS.md](resumes/AGENTS.md) | Person-first positioning, one- or two-page layout, evidence, privacy, and the legacy build boundary |
 
 The resume guide applies only when the owner explicitly requests work on the retained personal sources. The resumes remain outside the publication CLI and local Makefile targets; the owner-requested CI build compiles both language editions and publishes them only in the rolling latest-pre-release.
 
@@ -94,7 +94,7 @@ skipped rather than failing every push to `main`.
 
 ## CI and releases
 
-The reusable build workflow runs the Pipeline LaTeX preset, builds papers and booklets, and uploads a separate artifact for the English and Persian resumes after validating both as one-page PDFs. The rolling latest-pre-release includes both artifact sets; versioned stable releases consume publication PDFs only.
+The reusable build workflow runs the Pipeline LaTeX preset, builds papers and booklets, and uploads a separate artifact for the English and Persian resumes after validating both as one- or two-page A4 PDFs. The rolling latest-pre-release includes both artifact sets; versioned stable releases consume publication PDFs only.
 
 The rolling pre-release workflow needs a repository Actions secret named `RELEASE_TOKEN` to move its tag when a commit changes files under `.github/workflows/`. Use a fine-grained personal access token scoped to this repository with **Contents: write** and **Workflows: write**, or a classic PAT with `repo` and `workflow` scopes. The workflow uses this token only in its publication job; the build job keeps the default `GITHUB_TOKEN`.
 
