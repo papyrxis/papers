@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="148mm" height="210mm" viewBox="0 0 1480 2100">
+<rect width="1480" height="2100" fill="#101b2d"/>
+<rect x="76" y="76" width="1328" height="1948" rx="8" fill="none" stroke="#62c4c0" stroke-width="3"/>
+<path d="M170 500 H1310 M170 1600 H1310" stroke="#62c4c0" stroke-width="2" opacity=".65"/>
+<circle cx="1160" cy="370" r="118" fill="none" stroke="#62c4c0" stroke-width="3" opacity=".55"/>
+<circle cx="1160" cy="370" r="76" fill="none" stroke="#62c4c0" stroke-width="2" opacity=".65"/>
+<circle cx="1160" cy="370" r="24" fill="#62c4c0"/>
+<g fill="none" stroke="#62c4c0" stroke-width="3" opacity=".45">
+<path d="M170 740 C390 620 560 860 760 740 S1120 620 1310 740"/>
+<path d="M170 790 C390 670 560 910 760 790 S1120 670 1310 790"/>
+<path d="M170 840 C390 720 560 960 760 840 S1120 720 1310 840"/>
+</g>
+<g fill="#f3f5f7" text-anchor="middle" font-family="Vazirmatn, sans-serif">
+<text x="740" y="630" font-size="92" font-weight="700">جهان الکترون</text>
+<text x="740" y="735" font-size="52" fill="#62c4c0">از ماده تا مدار</text>
+<text x="740" y="1510" font-size="34" fill="#c6d0dc">پیش‌نویس ساختاری · ویرایش فارسی</text>
+<text x="740" y="1690" font-size="42">مهدی ممشلی</text>
+<text x="740" y="1770" font-size="30" fill="#c6d0dc">۱۴۰۵</text>
+</g>
+</svg>

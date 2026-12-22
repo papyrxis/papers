@@ -1,17 +1,19 @@
-
 %!TEX TS-program = pdflatex
 %!TEX encoding = UTF-8 Unicode
 \documentclass[11pt,oneside,openany]{book}
+
+% English typography: humanist serif body text, restrained sans-serif headings.
 \usepackage{tgpagella}
-\usepackage[scaled=0.92]{tgheros}
-\usepackage{beramono}
+\usepackage[scale=0.92]{tgheros}
+\usepackage{tgcursor}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{microtype}
 \usepackage{lettrine}
 \usepackage{etoolbox}
+
 \input{../../../configs/colors}
-% English edition palette: restrained ink, warm bronze, and quiet neutral tones.
+% Shared English palette: ink, warm bronze, and quiet neutral tones.
 \definecolor{enPrimary}{HTML}{26364A}
 \definecolor{enAccent}{HTML}{92764D}
 \definecolor{enText}{HTML}{292D33}
@@ -25,6 +27,7 @@
 \colorlet{headerrule}{enAccent}
 \colorlet{footercolor}{enMuted}
 \colorlet{footerrule}{enRule}
+
 \input{../../../configs/boxes}
 \input{meta}
 \usepackage[a5paper,margin=2.2cm,headheight=36pt]{geometry}
@@ -34,7 +37,8 @@
 \linespread{1.06}
 \setlength{\parskip}{0.22em}
 \setlength{\parindent}{1.15em}
-% Editorial hierarchy: humanist serif text with clean sans-serif headings.
+
+% Editorial hierarchy.
 \titleformat{\chapter}[display]
   {\normalfont\bfseries\color{enPrimary}}
   {\filright\Large\chaptertitlename\enspace\thechapter}
@@ -51,7 +55,8 @@
 \titleformat{\subsubsection}
   {\normalsize\bfseries\sffamily\color{enMuted}}
   {\thesubsubsection}{0.65em}{}
-% A deliberate, readable contents page with the same hierarchy as the Persian edition.
+
+% A deliberate, readable contents page.
 \renewcommand{\contentsname}{Contents}
 \setcounter{tocdepth}{2}
 \contentsmargin{2.2em}
@@ -73,14 +78,15 @@
   {\contentslabel{3.2em}}
   {}
   {\titlerule*[0.55pc]{.}\contentspage}
+
 \emergencystretch=3em
 \tolerance=4000
 \hbadness=4000
+
 \input{../../../configs/bibliography}
 \addbibresource{../references/paper.bib}
 \usepackage[breaklinks=true,pdfpagelabels=true]{hyperref}
 \input{../../configs/pagestyles}
-
 % Keep the English running-head fields inside separate half-width boxes so that
 % long chapter marks cannot spill into the book title on the A5 one-sided layout.
 \fancypagestyle{main}{%
@@ -104,6 +110,7 @@
   \renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
 }
 \usepackage{pdfpages}
+
 \hypersetup{
   colorlinks=true,
   linkcolor=enPrimary,
@@ -114,18 +121,20 @@
   pdfsubject={\BookletPDFSubject},
   pdfkeywords={\BookletPDFKeywords}
 }
-% Start each top-level section on a fresh page, matching the Persian edition's reading rhythm.
+
+% Keep top-level sections together with a fresh-page reading rhythm.
 \pretocmd{\section}{\clearpage}{}{%
   \PackageWarningNoLine{booklet}{Could not patch section page-break behavior}%
 }
 \pretocmd{\subsection}{\Needspace{5\baselineskip}}{}{}
 \pretocmd{\subsubsection}{\Needspace{4\baselineskip}}{}{}
+
 \providecommand{\frontmatterpagenumber}{}
 \providecommand{\mainmatterpagenumber}{}
 
 \begin{document}
 
-% FRONT MATTER — keep the same sequence as the Persian edition.
+% FRONT MATTER
 \frontmatter
 \frontmatterpagenumber
 \input{../../shared/cover/cover}
@@ -137,10 +146,10 @@
 \InputIfFileExists{frontmatter/how-to-read}{}{\input{../../shared/en/frontmatter/how-to-read}}
 \input{frontmatter/preface}
 
-% MAIN MATTER — four chapters, followed by the appendices.
+% MAIN MATTER
 \mainmatter
 \mainmatterpagenumber
-% Reapply the compact mark after mainmatter activates the English page style.
+% Reapply the compact chapter mark after mainmatter activates the main page style.
 \renewcommand{\chaptermark}[1]{\markboth{\chaptername\ \thechapter}{}}
 \input{chapters/chapter01}
 \input{chapters/chapter02}
@@ -150,7 +159,7 @@
 \appendix
 \input{appendices}
 
-% BACK MATTER — preserve the Persian edition's reading order.
+% BACK MATTER
 \backmatter
 \input{backmatter/note}
 \input{backmatter/notation}
@@ -159,7 +168,7 @@
 \input{backmatter/glossary}
 \input{../../shared/en/backmatter/about-arliz}
 \input{backmatter/conclusion}
-\input{backmatter/reader-reflection}
+\InputIfFileExists{backmatter/reader-reflection}{}{}
 \input{backmatter/colophon}
 
 \end{document}

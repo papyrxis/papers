@@ -6,6 +6,7 @@ on:
     paths:
       - ".github/workflows/booklet-preview.yml"
       - "booklets/01-data-and-the-physical-world-from-meaning-to-realization/**"
+      - "booklets/02-the-world-of-electronics-from-matter-to-circuit/**"
       - "booklets/shared/**"
       - "workspace.yml"
       - "configs/**"
@@ -93,6 +94,8 @@ jobs:
             cmake
             fonts-freefont-ttf
             fonts-vazirmatn
+            fonts-texgyre
+            tex-gyre
             git
             librsvg2-bin
             latexmk
@@ -146,7 +149,7 @@ jobs:
           echo "M_MDY_M_LOG_LIBRARY=$library" >> "$GITHUB_ENV"
           echo "LD_LIBRARY_PATH=$(dirname "$library"):${LD_LIBRARY_PATH:-}" >> "$GITHUB_ENV"
 
-      - name: Build English and Persian booklet editions
+      - name: Build available booklet editions
         env:
           PROJECT_VERSION: ${{ github.sha }}
           BUILD_DATE: ${{ github.run_started_at }}
@@ -154,16 +157,16 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          # Build Persian first: its compatibility step fetches the shared print images used by both editions.
-          for lang in fa en; do
-            case "$lang" in
-              en) output_name="Mamashli-Data-and-the-Physical-World-EN" ;;
-              fa) output_name="Mamashli-Data-and-the-Physical-World-FA" ;;
-            esac
 
-            if ! make booklet SLUG=01-data-and-the-physical-world-from-meaning-to-realization LANG="$lang"; then
-              echo "::group::${lang} TeX error details"
-              log_file="build/01-data-and-the-physical-world-from-meaning-to-realization/${lang}/${output_name}.log"
+          build_edition() {
+            local slug="$1"
+            local lang="$2"
+            local output_name="$3"
+            local output_dir="build/$slug/$lang"
+
+            if ! make booklet SLUG="$slug" LANG="$lang"; then
+              echo "::group::${slug} / ${lang} TeX error details"
+              local log_file="$output_dir/$output_name.log"
               if [[ -s "$log_file" ]]; then
                 echo "TeX errors and surrounding context:"
                 grep -n -B 8 -A 18 -E '^!|LaTeX Error:|Package .* Error:|Emergency stop|Fatal error|Undefined control sequence|Missing number|Runaway argument' "$log_file" || true
@@ -172,13 +175,20 @@ jobs:
                 tail -n 120 "$log_file"
               else
                 echo "Expected TeX log not found at: $log_file"
-                find "build/01-data-and-the-physical-world-from-meaning-to-realization/${lang}" -maxdepth 1 -type f -print 2>/dev/null || true
+                find "$output_dir" -maxdepth 1 -type f -print 2>/dev/null || true
               fi
               echo "::endgroup::"
-              exit 1
+              return 1
             fi
-            test -s "build/01-data-and-the-physical-world-from-meaning-to-realization/${lang}/${output_name}.pdf"
-          done
+            test -s "$output_dir/$output_name.pdf"
+          }
+
+          # Book 01 currently has both language editions.
+          build_edition "01-data-and-the-physical-world-from-meaning-to-realization" "fa" "Mamashli-Data-and-the-Physical-World-FA"
+          build_edition "01-data-and-the-physical-world-from-meaning-to-realization" "en" "Mamashli-Data-and-the-Physical-World-EN"
+
+          # Book 02 is intentionally Persian-only at this stage.
+          build_edition "02-the-world-of-electronics-from-matter-to-circuit" "fa" "Mamashli-The-World-of-Electronics-FA"
 
       - name: Verify English edition sources and references
         shell: bash
@@ -238,11 +248,40 @@ jobs:
             exit 1
           fi
 
+      - name: Verify Persian electronics booklet sources and references
+        shell: bash
+        run: |
+          set -euo pipefail
+          output_dir="build/02-the-world-of-electronics-from-matter-to-circuit/fa"
+          pdf_file="$output_dir/Mamashli-The-World-of-Electronics-FA.pdf"
+          fls_file="$output_dir/Mamashli-The-World-of-Electronics-FA.fls"
+          log_file="$output_dir/Mamashli-The-World-of-Electronics-FA.log"
+          test -s "$pdf_file"
+          test -s "$fls_file"
+          test -s "$log_file"
+
+          for number in $(seq -w 1 24); do
+            chapter="chapter${number}"
+            grep -Fq "/fa/chapters/${chapter}.tex" "$fls_file" || {
+              echo "${chapter}.tex was not included in the Persian electronics PDF." >&2
+              exit 1
+            }
+          done
+          grep -Fq "/fa/frontmatter/how-to-read.tex" "$fls_file" || {
+            echo "The Persian electronics reading guide was not included in the PDF build." >&2
+            exit 1
+          }
+
+          if grep -En 'LaTeX Warning: Reference .* undefined|LaTeX Warning: Citation .* undefined|There were undefined references' "$log_file"; then
+            echo "Unresolved references or citations remain in the Persian electronics PDF." >&2
+            exit 1
+          fi
+
       - name: Upload bilingual TeX diagnostics
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: booklet-01-bilingual-tex-diagnostics-${{ github.run_id }}
+          name: booklets-tex-diagnostics-${{ github.run_id }}
           path: |
             build/01-data-and-the-physical-world-from-meaning-to-realization/en/*.log
             build/01-data-and-the-physical-world-from-meaning-to-realization/en/*.bcf
@@ -252,6 +291,10 @@ jobs:
             build/01-data-and-the-physical-world-from-meaning-to-realization/fa/*.bcf
             build/01-data-and-the-physical-world-from-meaning-to-realization/fa/*.blg
             build/01-data-and-the-physical-world-from-meaning-to-realization/fa/*.fls
+            build/02-the-world-of-electronics-from-matter-to-circuit/fa/*.log
+            build/02-the-world-of-electronics-from-matter-to-circuit/fa/*.bcf
+            build/02-the-world-of-electronics-from-matter-to-circuit/fa/*.blg
+            build/02-the-world-of-electronics-from-matter-to-circuit/fa/*.fls
           if-no-files-found: warn
           retention-days: 7
 
@@ -259,39 +302,42 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          root="build/01-data-and-the-physical-world-from-meaning-to-realization"
 
-          for lang in en fa; do
-            case "$lang" in
-              en) output_name="Mamashli-Data-and-the-Physical-World-EN" ;;
-              fa) output_name="Mamashli-Data-and-the-Physical-World-FA" ;;
-            esac
-
-            pdf="$root/$lang/$output_name.pdf"
+          verify_pdf() {
+            local pdf="$1"
+            local label="$2"
             test -s "$pdf"
-            echo "PDF metadata ($lang):"
+            echo "PDF metadata ($label):"
             pdfinfo "$pdf"
+            local pages
             pages="$(pdfinfo "$pdf" | awk '/^Pages:/ {print $2}')"
             test "${pages:-0}" -gt 0
 
-            # Every page, including the SVG-derived cover, must use one
-            # consistent physical page size in each language edition.
+            local distinct_page_sizes
             distinct_page_sizes="$(pdfinfo -f 1 -l "$pages" "$pdf" \
               | awk '/^Page[[:space:]]+[0-9]+[[:space:]]+size:/ { sub(/^.*size:[[:space:]]*/, ""); print }' \
               | sort -u | wc -l)"
             if [ "$distinct_page_sizes" -ne 1 ]; then
-              echo "PDF pages have inconsistent physical sizes ($lang):" >&2
+              echo "PDF pages have inconsistent physical sizes ($label):" >&2
               pdfinfo -f 1 -l "$pages" "$pdf" | grep -E '^Page[[:space:]]+[0-9]+[[:space:]]+size:' >&2
-              exit 1
+              return 1
             fi
-          done
+          }
+
+          book01="build/01-data-and-the-physical-world-from-meaning-to-realization"
+          verify_pdf "$book01/en/Mamashli-Data-and-the-Physical-World-EN.pdf" "book 01 / en"
+          verify_pdf "$book01/fa/Mamashli-Data-and-the-Physical-World-FA.pdf" "book 01 / fa"
+
+          book02="build/02-the-world-of-electronics-from-matter-to-circuit"
+          verify_pdf "$book02/fa/Mamashli-The-World-of-Electronics-FA.pdf" "book 02 / fa"
 
       - name: Upload bilingual booklet preview
         uses: actions/upload-artifact@v4
         with:
-          name: booklet-01-bilingual-preview-${{ github.sha }}
+          name: booklets-preview-${{ github.sha }}
           path: |
             build/01-data-and-the-physical-world-from-meaning-to-realization/en/Mamashli-Data-and-the-Physical-World-EN.pdf
             build/01-data-and-the-physical-world-from-meaning-to-realization/fa/Mamashli-Data-and-the-Physical-World-FA.pdf
+            build/02-the-world-of-electronics-from-matter-to-circuit/fa/Mamashli-The-World-of-Electronics-FA.pdf
           if-no-files-found: error
           retention-days: 14
